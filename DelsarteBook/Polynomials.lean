@@ -3,6 +3,7 @@ import Delsarte.Polynomial
 import Delsarte.PolynomialSchemes.Basic
 import Delsarte.PolynomialSchemes.Metric
 import Delsarte.PolynomialSchemes.Codes
+import Delsarte.PolynomialSchemes.Designs
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Polynomial schemes and annihilators" =>
@@ -15,8 +16,8 @@ presentations of the eigenmatrices, the orthogonality of the resulting
 polynomials (Theorem 5.1), the MacWilliams inequality (Theorem 5.5), the Hamming
 bound and the generalized Lloyd theorem (Theorem 5.7), the characterization of
 P-polynomial schemes as metric schemes (Theorem 5.6), the distribution matrix of
-a code in a metric scheme (Theorems 5.9–5.14), and the elementary annihilator
-identity behind Theorem 5.20. The sum polynomials and their zeros,
+a code in a metric scheme (Theorems 5.9–5.14), and the Rao–Wilson and absolute
+bounds for designs in Q-polynomial schemes (Theorems 5.19–5.21). The sum polynomials and their zeros,
 Gaussian quadrature and the tight-design rank bounds still require proofs.
 
 # Polynomial presentations
@@ -187,6 +188,36 @@ Lean proof finds a common point of two spheres by walking along a geodesic.
 {docstring Delsarte.AssociationScheme.IsMetric.sphere_bounds}
 {docstring Delsarte.AssociationScheme.IsMetric.minDistGt_of_covering_eq}
 {docstring Delsarte.AssociationScheme.IsMetric.covering_eq_of_packing_eq}
+
+# Designs in Q-polynomial schemes
+
+In a Q-polynomial scheme a nonempty subset $`Y` is a $`\tau`-design when
+$`(aQ)_1 = \cdots = (aQ)_\tau = 0`. The theory of designs mirrors the theory of
+codes, with $`P` and $`Q` exchanged. The Wilson polynomial
+$`\Psi_e = \Phi_0 + \cdots + \Phi_e` plays the part of the Lloyd polynomial,
+and its square gives a certificate for the design linear program of Theorem 3.11.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.wilson}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.wilsonCertificate}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.strengthSet}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.rao_wilson}
+
+In the opposite direction, the annihilator polynomial
+$`\prod_{i} (z - z_i)`, over the classes $`i \neq 0` that occur in $`Y`, has
+degree $`s` (the degree of $`Y`). Its expansion in the basis $`\Phi_k` combines
+the restricted idempotents $`E_k|_Y`, $`k \le s`, into a nonzero multiple of the
+identity matrix of $`Y`. Since $`E_k` has rank $`\mu_k`, this gives the absolute
+bound.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.degreeSet}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.absolute_bound}
+
+When a design attains the Rao–Wilson bound, complementary slackness forces the
+Wilson polynomial to vanish at the nodes of the classes that occur, so the degree
+is at most $`e`. The MacWilliams inequality gives the reverse inequality, and
+both bounds are attained: the design is *tight*.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.tight_of_rao_wilson_eq}
 
 # Annihilators
 

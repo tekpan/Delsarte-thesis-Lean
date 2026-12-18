@@ -494,25 +494,35 @@
   {
     "result": "5.19",
     "title": "Rao-Wilson bound",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.rao_wilson",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.wilsonCertificate",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.dualValue_wilson_eq_zero",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.dualValue_wilson_zero"
+    ],
+    "note": "Proved by the second (linear-programming) proof of the thesis, for 2e-designs with 2e at most n in a Q-polynomial scheme."
   },
   {
     "result": "5.20",
     "title": "Annihilator matrix identity and absolute bound",
     "status": "partial",
     "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.absolute_bound",
       "Delsarte.PolynomialTheory.annihilator_kernel"
     ],
-    "note": "The entrywise annihilator kernel identity is proved; its characteristic-matrix expansion and rank bound remain pending."
+    "note": "The absolute bound |Y| at most mu(0) + ... + mu(s) is proved for every subset of a Q-polynomial scheme, by the rank argument applied to the restricted primitive idempotents. The identity (5.44) appears only inside that proof, in idempotent form."
   },
   {
     "result": "5.21",
     "title": "Tight designs and equality",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.rao_wilson",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.absolute_bound",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.tight_of_rao_wilson_eq"
+    ],
+    "note": "Both inequalities are proved. Equality in the Rao-Wilson bound implies s = e, equality in the absolute bound, and the Wilson condition. The converse implication is pending."
   },
   {
     "result": "5.22",

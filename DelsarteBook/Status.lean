@@ -249,16 +249,16 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 5.19: Rao-Wilson bound
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Proved by the second (linear-programming) proof of the thesis, for 2e-designs with 2e at most n in a Q-polynomial scheme.
 *
   * 5.20: Annihilator matrix identity and absolute bound
   * Partial
-  * The entrywise annihilator kernel identity is proved; its characteristic-matrix expansion and rank bound remain pending.
+  * The absolute bound |Y| at most mu(0) + ... + mu(s) is proved for every subset of a Q-polynomial scheme, by the rank argument applied to the restricted primitive idempotents. The identity (5.44) appears only inside that proof, in idempotent form.
 *
   * 5.21: Tight designs and equality
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Both inequalities are proved. Equality in the Rao-Wilson bound implies s = e, equality in the absolute bound, and the Wilson condition. The converse implication is pending.
 *
   * 5.22: Distribution of a tight design
   * Pending
