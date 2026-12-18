@@ -3,6 +3,7 @@ import Delsarte.Characters
 import Delsarte.Hamming.MacWilliams
 import Delsarte.Hamming.DualDistance
 import Delsarte.Hamming.Duality
+import Delsarte.Hamming.Cosets
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -148,3 +149,29 @@ that never mentions the scheme.
 The group isomorphism $`Y^\perp \cong X / Y` in Theorem 6.1, the
 existence of an inner product on every finite Abelian group, and the Golay
 classification remain pending.
+
+# Character sums and cosets of the dual code
+
+Corollary 6.8 looks at character sums over an additive code $`Y` weighted by a
+function of the Hamming weight,
+$`\delta(x) = \sum_{y \in Y} \alpha(w(y)) \langle y, x \rangle`. Its value
+depends on $`x` only through the weight distribution of the coset of
+$`Y^{\perp}` determined by $`x`.
+
+{docstring Delsarte.Hamming.InnerProduct.cosetWeight}
+
+The basic identity replaces $`\alpha` by a Krawtchouk number. Expanding
+$`K_k(w(y))` as a sum of characters over the words of weight $`k` (Theorem 4.1)
+and summing over $`Y` first (Theorem 6.2) counts the words $`x'` of weight $`k`
+with $`x' + x \in Y^{\perp}`. For $`x \in Y^{\perp}` this is the MacWilliams
+identity again.
+
+{docstring Delsarte.Hamming.InnerProduct.sum_krawtchouk_mul_natural}
+
+Any function of the weight is a combination of Krawtchouk numbers, by the
+inversion formula $`\sum_j K_i(j) K_j(k) = q^n \delta_{ik}`, so the identity
+extends to every weight function.
+
+{docstring Delsarte.Hamming.InnerProduct.eq_sum_krawtchouk}
+{docstring Delsarte.Hamming.InnerProduct.sum_weight_fun_mul_natural}
+{docstring Delsarte.Hamming.InnerProduct.sum_weight_fun_mul_natural_eq}
