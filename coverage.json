@@ -340,9 +340,13 @@
   {
     "result": "5.2",
     "title": "Sum-polynomial orthogonality",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.sum_multiplicity_mul_lloyd_mul",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_orthogonal",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_norm"
+    ],
+    "note": "The sum polynomials are orthogonal for the weight z times mu, with norms gamma times sigma squared, where gamma is minus the ratio of consecutive leading coefficients. Proved directly through the reproducing property of the sum polynomials rather than the recurrence sketched in the thesis."
   },
   {
     "result": "5.3",
@@ -466,9 +470,12 @@
   {
     "result": "5.15",
     "title": "Minimal-polynomial coefficients",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.IsMetric.coeff_eq_one",
+      "Delsarte.AssociationScheme.IsMetric.minimalPolynomial_coeff"
+    ],
+    "note": "Part (i) in metric schemes: the components of the minimal polynomial satisfy beta k = 1 for k at most d - 1 - r. Parts (ii) and (iii), on the linear-programming bound, are pending."
   },
   {
     "result": "5.16",
@@ -492,9 +499,13 @@
   {
     "result": "5.18",
     "title": "Characteristic Gram matrices and strength",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.isDesign_two_mul_iff",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.isDesign_two_mul_add_one_iff",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.maxStrength"
+    ],
+    "note": "Y is a 2e-design exactly when the characteristic matrices H0 to He are orthogonal with squared norm |Y|, and a 2e-design has strength 2e + 1 exactly when Ge transposed times H(e+1) vanishes. Uses Theorem 3.15 and the Krein conditions of Theorem 5.16."
   },
   {
     "result": "5.19",

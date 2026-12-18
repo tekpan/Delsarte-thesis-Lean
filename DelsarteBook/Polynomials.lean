@@ -5,6 +5,8 @@ import Delsarte.PolynomialSchemes.Metric
 import Delsarte.PolynomialSchemes.Codes
 import Delsarte.PolynomialSchemes.Designs
 import Delsarte.PolynomialSchemes.QPolynomial
+import Delsarte.PolynomialSchemes.SumPolynomials
+import Delsarte.PolynomialSchemes.Strength
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Polynomial schemes and annihilators" =>
@@ -14,12 +16,13 @@ tag := "polynomials"
 
 This chapter follows Chapter 5 of the thesis. It formalizes polynomial
 presentations of the eigenmatrices, the orthogonality of the resulting
-polynomials (Theorem 5.1), the MacWilliams inequality (Theorem 5.5), the Hamming
+polynomials (Theorem 5.1) and of the sum polynomials (Theorem 5.2), the MacWilliams inequality (Theorem 5.5), the Hamming
 bound and the generalized Lloyd theorem (Theorem 5.7), the characterization of
 P-polynomial schemes as metric schemes (Theorem 5.6), the distribution matrix of
-a code in a metric scheme (Theorems 5.9–5.14), and the Rao–Wilson and absolute
+a code in a metric scheme (Theorems 5.9–5.14 and 5.15(i)), the strength of a
+design read off its characteristic matrices (Theorem 5.18), and the Rao–Wilson and absolute
 bounds for designs in Q-polynomial schemes (Theorems 5.19–5.21), together with
-the Krein-parameter characterization of Q-polynomial schemes (Theorem 5.16). The sum polynomials and their zeros,
+the Krein-parameter characterization of Q-polynomial schemes (Theorem 5.16). The zeros of the sum polynomials,
 Gaussian quadrature and the tight-design rank bounds still require proofs.
 
 # Polynomial presentations
@@ -60,6 +63,21 @@ $`\deg \Phi_k = k`, the polynomials $`\Phi_0, \ldots, \Phi_d` span all
 polynomials of degree at most $`d`.
 
 {docstring Delsarte.PolynomialTheory.Presentation.exists_coeffs}
+
+# Sum polynomials
+
+The sum polynomials $`\Psi_k = \Phi_0 + \cdots + \Phi_k` have a
+*reproducing property*: for every polynomial $`g` of degree at most $`k`,
+$`\sum_i \mu_i \Psi_k(z_i) g(z_i) = |X| g(0)`. Indeed, expand $`g` in the basis
+$`\Phi_l` and use Theorem 5.1; the value $`\Phi_l(0) = v_l` appears on both sides.
+Applying it to $`g = z \Psi_j` with $`j < k` gives zero, because $`z_0 = 0`. So the
+sum polynomials are orthogonal for the weight $`z_i \mu_i`, which is Theorem 5.2.
+The thesis sketches a proof through a three-term recurrence; the reproducing
+property avoids the recurrence altogether and gives the norms as well.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.sum_multiplicity_mul_lloyd_mul}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_orthogonal}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_norm}
 
 # The MacWilliams inequality
 
@@ -191,6 +209,16 @@ Lean proof finds a common point of two spheres by walking along a geodesic.
 {docstring Delsarte.AssociationScheme.IsMetric.minDistGt_of_covering_eq}
 {docstring Delsarte.AssociationScheme.IsMetric.covering_eq_of_packing_eq}
 
+The relation of Theorem 5.9 with $`m = 0` reads $`\sum_k \beta_k B(x, k) = 1`,
+where the $`\beta_k` are the components of the minimal polynomial. Take a point
+$`x` at distance $`k` from a codeword $`y`, with $`k + r < d`. Any other codeword
+within distance $`r` of $`x` would be within distance $`d - 1` of $`y`, so the
+row $`B(x)` restricted to $`0, \ldots, r` is the unit vector at $`k`, and
+$`\beta_k = 1`. This is part (i) of Theorem 5.15.
+
+{docstring Delsarte.AssociationScheme.IsMetric.coeff_eq_one}
+{docstring Delsarte.AssociationScheme.IsMetric.minimalPolynomial_coeff}
+
 # The Krein characterization of Q-polynomial schemes
 
 The dual of Theorem 5.6 replaces intersection numbers by Krein parameters, the
@@ -218,6 +246,19 @@ and its square gives a certificate for the design linear program of Theorem 3.11
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.wilsonCertificate}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.strengthSet}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.rao_wilson}
+
+The maximum strength of a design is visible in its characteristic matrices
+$`H_k` (Section 3.5). By Theorem 3.15, $`H_i^T H_j = \delta_{ij} |Y| I` exactly
+when $`q_{i,j}^{(k)} (aQ)_k = 0` for all $`k \neq 0`. The Krein conditions say
+that $`q_{i,j}^{(k)}` vanishes for $`k > i + j` and not for $`k = i + j`. So
+$`Y` is a $`2e`-design exactly when $`H_0, \ldots, H_e` are pairwise orthogonal
+with $`H_i^T H_i = |Y| I`, and a $`2e`-design has strength $`2e + 1` exactly when
+$`H_i^T H_{e+1} = 0` for every $`i \le e`.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.GramOrth}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.isDesign_two_mul_iff}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.isDesign_two_mul_add_one_iff}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.maxStrength}
 
 In the opposite direction, the annihilator polynomial
 $`\prod_{i} (z - z_i)`, over the classes $`i \neq 0` that occur in $`Y`, has

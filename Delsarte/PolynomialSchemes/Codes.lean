@@ -21,6 +21,8 @@ indices `k ≠ 0` with `(aQ)_k ≠ 0`, where `a` is the distance distribution; i
   regular, and codes with `d ≥ 2r - 1` are completely regular.
 * Theorem 5.14: `v_0 + ⋯ + v_e ≤ |X| / |Y| ≤ v_0 + ⋯ + v_r`, and equality on the
   right forces the spheres of radius `r` around the codewords to be disjoint.
+* Theorem 5.15(i): if `d - 1 ≥ r`, the minimal polynomial has components
+  `β_0 = ⋯ = β_{d-1-r} = 1` in the basis of the orthogonal polynomials.
 -/
 
 namespace Delsarte.AssociationScheme
@@ -491,6 +493,88 @@ theorem covering_eq_of_packing_eq (D : S.CanonicalSpectralData) (Y : Finset X)
   obtain ⟨-, -, hr⟩ := hM.lloyd_perfect D Y hne e he hY heq
   have hr' : #(externalSet D (S.innerDistribution Y)) = e := hr
   exact ⟨hr', by rw [hr']; exact heq⟩
+
+/-- **Original Theorem 5.15(i), coefficient form.** Let `Y` have minimum distance at
+least `d`, and let `β` be supported on `0, …, r` with `Σ_k β_k B(x, k) = 1` for every
+`x` (by Theorem 5.9 with `m = 0`, the components of the minimal polynomial are such
+a `β`, with `r` the external distance). Then `β_k = 1` whenever `k + r < d`, that is,
+`β_0 = ⋯ = β_{d-1-r} = 1`. -/
+theorem coeff_eq_one (Y : Finset X) (hne : Y.Nonempty) (d : ℕ)
+    (hd : ∀ y ∈ Y, ∀ y' ∈ Y, y ≠ y' → d ≤ (S.relation y y').val) (r : ℕ)
+    (β : Fin (n + 1) → ℝ) (hβ : ∀ k : Fin (n + 1), r < k.val → β k = 0)
+    (hrel : ∀ x, ∑ k, β k * S.outerDistribution Y x k = 1)
+    (k : Fin (n + 1)) (hk : k.val + r < d) : β k = 1 := by
+  classical
+  obtain ⟨y0, hy0⟩ := hne
+  -- a point at distance `n` from `y0`, then one at distance `k` on a geodesic
+  have hcard := S.valency_count (Fin.last n) y0
+  obtain ⟨z, hz⟩ : ∃ z, S.relation y0 z = Fin.last n := by
+    have hpos := S.valency_pos (Fin.last n)
+    rw [← hcard] at hpos
+    obtain ⟨z, hz⟩ := Finset.card_pos.mp hpos
+    exact ⟨z, (Finset.mem_filter.mp hz).2⟩
+  obtain ⟨x, hx, -⟩ := hM.exists_between y0 z k.val (by rw [hz]; simp; omega)
+  have hxy : (S.relation x y0).val = k.val := by rw [hM.symm x y0]; exact hx
+  have hterm : ∀ i : Fin (n + 1),
+      β i * S.outerDistribution Y x i = if i = k then β k else 0 := by
+    intro i
+    by_cases hi : r < i.val
+    · rw [hβ i hi, zero_mul]
+      split_ifs with h
+      · subst h; rw [hβ i hi]
+      · rfl
+    · rw [outerDistribution_eq_card]
+      by_cases hik : i = k
+      · subst hik
+        have hset : ({y ∈ Y | S.relation x y = i} : Finset X) = {y0} := by
+          ext y
+          simp only [Finset.mem_filter, Finset.mem_singleton]
+          constructor
+          · rintro ⟨hy, hyi⟩
+            by_contra hne
+            have h1 := hd y0 hy0 y hy (Ne.symm hne)
+            have t := hM.triangle y0 x y
+            rw [hx, hyi] at t
+            omega
+          · rintro rfl
+            exact ⟨hy0, Fin.ext hxy⟩
+        simp [hset]
+      · have : #{y ∈ Y | S.relation x y = i} = 0 := by
+          rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+          intro y hy hyi
+          by_cases hyy : y = y0
+          · subst hyy
+            exact hik (Fin.ext (by rw [← hyi, hxy]))
+          · have h1 := hd y0 hy0 y hy (Ne.symm hyy)
+            have t := hM.triangle y0 x y
+            rw [hx, hyi] at t
+            omega
+        simp [this, hik]
+  have h := hrel x
+  rw [Finset.sum_congr rfl fun i _ => hterm i, Finset.sum_ite_eq'] at h
+  simpa using h
+
+/-- **Original Theorem 5.15(i).** In a metric scheme, for a code of minimum distance
+at least `d` and external distance `r`, there is a vector `β` with `β_r ≠ 0`,
+`β_k = 0` for `k > r` and `Σ_k β_k B(x, k) = 1` for all `x` (the minimal
+polynomial), and every such vector has `β_k = 1` for `k ≤ d - 1 - r`. -/
+theorem minimalPolynomial_coeff (D : S.CanonicalSpectralData) (Y : Finset X)
+    (hne : Y.Nonempty) (d : ℕ)
+    (hd : ∀ y ∈ Y, ∀ y' ∈ Y, y ≠ y' → d ≤ (S.relation y y').val)
+    (hr : #(externalSet D (S.innerDistribution Y)) ≤ n) :
+    ∃ β : Fin (n + 1) → ℝ,
+      (∀ k : Fin (n + 1), #(externalSet D (S.innerDistribution Y)) < k.val → β k = 0) ∧
+      β ⟨#(externalSet D (S.innerDistribution Y)), by omega⟩ ≠ 0 ∧
+      (∀ x, ∑ k, β k * S.outerDistribution Y x k = 1) ∧
+      ∀ k : Fin (n + 1), k.val + #(externalSet D (S.innerDistribution Y)) < d →
+        β k = 1 := by
+  obtain ⟨pres⟩ := hM.nonempty_pPolynomial D
+  obtain ⟨β, hβ, hβr, hrel⟩ := D.exists_outer_relation pres Y hne 0 (by omega)
+  simp only [zero_add, ↓reduceIte] at hβ hβr hrel
+  have hrel' : ∀ x, ∑ k, β k * S.outerDistribution Y x k = 1 :=
+    fun x => hrel Y hne rfl x
+  exact ⟨β, hβ, hβr, hrel', fun k hk =>
+    hM.coeff_eq_one Y hne d hd _ β hβ hrel' k hk⟩
 
 end IsMetric
 end

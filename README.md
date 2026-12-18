@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-19 are verified, 25 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 25 are pending. `coverage.json` is the source
+21 are verified, 26 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 22 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -50,12 +50,16 @@ of truth; the textbook's coverage chapter is generated from it.
   (Theorem 5.5), the equivalence of P-polynomial and metric schemes
   (Theorem 5.6), and the Hamming bound from the Lloyd-polynomial LP certificate
   with the generalized Lloyd theorem on perfect codes (Theorem 5.7).
+- The sum polynomials `Ψ_k = Φ_0 + ⋯ + Φ_k` are orthogonal for the weight
+  `z_i μ_i`, with their norms (Theorem 5.2).
 - Codes in metric schemes: the distribution matrix is determined by its first
   `r` columns (Theorem 5.9), the covering radius is at most the external
   distance (5.10), regularity and complete regularity (5.11–5.13), and the
-  sphere-packing and covering bounds with their equality cases (5.14).
+  sphere-packing and covering bounds with their equality cases (5.14), and the
+  leading components `β_0 = ⋯ = β_{d-1-r} = 1` of the minimal polynomial (5.15(i)).
 - Q-polynomial schemes are characterized by the Krein conditions (Theorem 5.16).
-- Designs in Q-polynomial schemes: the Rao–Wilson bound (Theorem 5.19), the
+- Designs in Q-polynomial schemes: the maximum strength is read off the
+  characteristic matrices (Theorem 5.18), the Rao–Wilson bound (Theorem 5.19), the
   absolute bound `|Y| ≤ μ_0 + ⋯ + μ_s` (5.20), and tight designs (5.21, first half).
 
 ## Versions
