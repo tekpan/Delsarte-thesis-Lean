@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: book-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a running build on the default branch, so a deploy always lands.
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
 
 jobs:
   build:
