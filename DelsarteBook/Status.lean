@@ -277,8 +277,8 @@ mathematical assertion in the dissertation.
   * A design of degree s and strength at least 2s - 2 in a Q-polynomial scheme carries an association scheme with the s classes occurring in it. The proof uses orthogonal idempotents built from the characteristic matrices instead of completing an orthogonal matrix.
 *
   * 5.26: Eigenmatrix of the subscheme
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For s at least 1, the idempotents J0 to Js are the nonzero orthogonal idempotents summing to I that span the subscheme algebra, and their expansions give Q prime: Phi at the nodes for k below s, and the annihilator minus the Wilson polynomial for k = s.
 :::
 
 # Original Chapter 6

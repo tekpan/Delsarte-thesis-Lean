@@ -606,9 +606,14 @@
   {
     "result": "5.26",
     "title": "Eigenmatrix of the subscheme",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.subscheme_eigenmatrix",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.subIdem_some_expansion",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.subIdem_none_expansion",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.designAnnihilator"
+    ],
+    "note": "For s at least 1, the idempotents J0 to Js are the nonzero orthogonal idempotents summing to I that span the subscheme algebra, and their expansions give Q prime: Phi at the nodes for k below s, and the annihilator minus the Wilson polynomial for k = s."
   },
   {
     "result": "6.1",
