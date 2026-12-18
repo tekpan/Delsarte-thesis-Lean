@@ -1,5 +1,7 @@
 import VersoManual
 import Delsarte.AssociationScheme.Subsets
+import Delsarte.AssociationScheme.CharacteristicMatrices
+import Delsarte.AssociationScheme.OptimalPrograms
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -84,3 +86,67 @@ step behind the Elias bound in coding theory.
 {docstring Delsarte.AssociationScheme.card_crown}
 {docstring Delsarte.AssociationScheme.sum_card_inter_crown}
 {docstring Delsarte.AssociationScheme.elias}
+
+# Optimal programs and the dual coefficients
+
+The value of a dual program minus the value of a primal program is a sum of
+nonnegative terms, the complementary slackness terms (3.15) and (3.16). Hence
+two programs have equal value exactly when all those terms vanish (the second
+half of original Theorem 3.4). The existence of optimal programs, which needs
+strong duality, is not formalized.
+
+{docstring Delsarte.LinearProgramming.duality_gap}
+{docstring Delsarte.LinearProgramming.slackness_of_optimal}
+{docstring Delsarte.LinearProgramming.optimal_of_slackness}
+
+Original Lemma 3.6 bounds the coefficients of an optimal dual program. The proof
+evaluates $`\sum_u b_u (\sum_i \beta_i A_i(u)) A_j(u)` in two ways. Slackness
+kills every term with $`u \ne 0`, leaving $`\gamma A_j(0)`. Expanding
+$`A_i(u) A_j(u)` with the structure constants of the scheme instead gives a sum
+of nonnegative terms, one of which is $`A_j(0) \beta_j \gamma`. For $`A = P`
+the structure constants are the intersection numbers. For $`A = Q` they are the
+Krein parameters, which are nonnegative by Lemma 2.4.
+
+{docstring Delsarte.LinearProgramming.dual_coeff_le_one}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.dual_coeff_le_one_P}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.dual_coeff_le_one_Q}
+
+# Characteristic matrices
+
+Original Section 3.5 splits an orthogonal matrix $`S` that diagonalizes the
+Bose-Mesner algebra into blocks $`S_k`, one for each eigenspace, normalized by
+$`S_k S_k^T = |X| E_k`. We call such a family a spectral frame. Every complete
+spectral system has one, by the spectral theorem applied to each $`E_k`.
+
+{docstring Delsarte.AssociationScheme.exists_orthonormal_factor}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.exists_spectralFrame}
+
+The characteristic matrices of a subset $`Y` are the restrictions
+$`H_k = S_k|_{Y \times C_k}`. Restricting $`S_k S_k^T = |X| E_k` to $`Y \times Y`
+and expanding $`E_k` in the adjacency matrices gives original Theorem 3.13.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_transpose}
+
+The vector $`H_k^T H_0 = S_k^T \phi_Y` has squared length
+$`|X| \phi_Y^T E_k \phi_Y`, which vanishes exactly when $`(aQ)_k` does. This is
+original Theorem 3.12.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.isDesign_iff_charMat}
+
+For Lemma 3.14, the squared Frobenius norm of $`H_i^T H_j` is the trace of
+$`(H_i H_i^T)(H_j H_j^T)`. That trace is $`|X|^2 \phi_Y^T (E_i \circ E_j) \phi_Y`,
+and the entrywise product expands in the idempotents with the Krein parameters
+as coefficients.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.norm_sq_charMat_mul}
+
+Theorem 3.15 follows by splitting off the term $`k = 0`, where
+$`q_{i,j}^{(0)} = \mu_i \delta_{i,j}` and $`(aQ)_0 = |Y|`. For $`i = j` one also
+needs $`\operatorname{tr}(H_i^T H_i) = |Y| \mu_i` and that $`S_i` has $`\mu_i`
+columns, so that $`\| H_i^T H_i - |Y| I \|^2` collapses to the remaining terms.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.card_col}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_eq_zero_iff}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_self_eq_iff}
