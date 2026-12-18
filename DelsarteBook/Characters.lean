@@ -13,6 +13,7 @@ import Delsarte.Hamming.CosetScheme
 import Delsarte.Perfect.Lenstra
 import Delsarte.Perfect.Golay
 import Delsarte.Perfect.DualWeights
+import Delsarte.Perfect.Binary
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -260,10 +261,50 @@ proofs.
 {docstring Delsarte.Perfect.prod_dualWeights_sub_one}
 {docstring Delsarte.Perfect.prod_card_sub_dualWeights}
 
-The remaining two ingredients of Theorem 6.6, Tietäväinen's nonexistence
-theorem and Pless's uniqueness of the Golay codes, are not yet formalized.
-The existence of an inner product on every finite Abelian group is proved
-in the section on Theorem 6.1 above.
+# Theorem 6.6 for binary codes
+
+For $`q = 2` the nonexistence half of Theorem 6.6 is proved in full. The
+argument follows van Lint (Introduction to Coding Theory, Theorem 7.5.1), with
+the small cases settled by a computation in the Lean kernel rather than by hand.
+
+{docstring Delsarte.Perfect.binary_perfect}
+
+Let $`W` be the set of nonzero dual weights, $`|W| = e`, and put $`N = n - 1`.
+
+*Sizes.* Since the sphere size is a power of two, $`2^e \prod w = e! \, 2^r`.
+The odd parts of the zeros therefore multiply to the odd part of $`e!`, which is
+smaller than $`e!`. Distinct positive integers have product at least the
+factorial of their number, so two zeros share an odd part, and one zero is at
+least twice another. In binary the identities at $`1` and $`n` coincide:
+$`2^e \prod (w - 1) = 2^e \prod (n - w) = N (N - 1) \cdots (N - e + 1)`. Each
+factor satisfies $`4 (w - 1)(n - w) \le N^2`, and the pair loses a definite
+factor, which forces $`N \le 6 e (e - 1)`.
+
+{docstring Delsarte.Perfect.exists_two_mul_le}
+{docstring Delsarte.Perfect.pair_ineq}
+
+*Parity.* The Lloyd number at $`2` gives
+$`2^e \prod (w - 2) = (N - 1) \cdots (N - e + 1) (N - 2e)`. Each product
+$`(w - 1)(w - 2)` is even, so $`2^{3e}` divides
+$`(N)_e (N - 1)_{e - 1} (N - 2e)`. Counting factors of two with Legendre's
+formula and the bound on binomial coefficients gives $`2^{e + 1} \le N^3`,
+which contradicts $`N \le 6 e (e - 1)` once $`e \ge 39`.
+
+{docstring Delsarte.Perfect.lloydNum_two}
+
+*Small cases.* For $`2 \le e \le 38` the kernel runs through every
+$`n \le 6 e (e - 1) + 1`. Only $`(e, n) = (3, 23)` passes the parity test with
+a sphere size that is a power of two.
+
+{docstring Delsarte.Perfect.BinaryCheck.good}
+
+The remaining parts of Theorem 6.6 are the alphabets with more than two
+letters, where Tietäväinen's argument also needs lemmas of van Lint and a
+computer search, and Pless's uniqueness of the Golay codes. They are not yet
+formalized.
+The inner product on the alphabet is assumed as a structure, with the
+standard instance on the integers modulo N. That every finite Abelian group
+carries one is not formalized.
 
 # Character sums and cosets of the dual code
 

@@ -311,7 +311,7 @@ mathematical assertion in the dissertation.
 *
   * 6.6: Perfect additive-code classification
   * Partial
-  * Lenstra's step is proved for additive codes over any finite Abelian alphabet: a perfect additive code of order e with 1 <= e < n forces the alphabet to have prime exponent p and order a power of p. The ternary and binary Golay codes are proved to be perfect. Lloyd's theorem is proved for perfect additive codes: the nonzero dual weights are exactly e integer zeros of the Lloyd polynomial, with the product identities at 0, 1 and n. Tietavainen's nonexistence theorem and Pless's uniqueness of the Golay codes are not yet formalized.
+  * Partial. Proved: Lenstra's step (the alphabet of a perfect additive code of order 1 <= e < n has prime-power size), the ternary and binary Golay codes are perfect, Lloyd's theorem for perfect additive codes with the product identities, and the full binary case: a binary perfect additive code with 1 < e < (n-1)/2 has (n, e) = (23, 3). Not yet formalized: alphabets with more than two letters (Tietavainen) and Pless's uniqueness of the Golay codes.
 *
   * 6.7: Coset diagonalization
   * Verified
