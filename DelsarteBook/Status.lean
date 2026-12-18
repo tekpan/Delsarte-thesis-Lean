@@ -140,8 +140,8 @@ mathematical assertion in the dissertation.
   * Current scope
 *
   * 4.1: Character sums and Krawtchouk polynomials
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For any inner product on a finite Abelian alphabet (taken as data, as in the thesis), the sum of the natural product over the words of weight k is the Krawtchouk number at the weight. A standard inner product on ZMod N is constructed.
 *
   * 4.2: Hamming eigenmatrices and self-duality
   * Partial
@@ -298,8 +298,8 @@ mathematical assertion in the dissertation.
   * Both subgroup-character-sum cases are proved, using mathlib character orthogonality.
 *
   * 6.3: MacWilliams identities
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * The weight distribution of the dual code: |Y| times the number of dual words of weight k equals the sum over i of A(i) K(k, i), for every additive code Y and any inner product on the alphabet.
 *
   * 6.4: Parameters of dual additive codes
   * Pending
