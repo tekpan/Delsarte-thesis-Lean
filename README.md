@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-9 are verified, 25 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 35 are pending. `coverage.json` is the source
+11 are verified, 24 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 34 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -47,9 +47,9 @@ of truth; the textbook's coverage chapter is generated from it.
   equation of their generating function.
 - Polynomial schemes: orthogonality of the polynomials of a P- or Q-polynomial
   scheme (Theorem 5.1), the MacWilliams inequality `s(aQ) ≥ ⌊t(a)/2⌋`
-  (Theorem 5.5), and for every P-polynomial scheme the Hamming bound from the
-  Lloyd-polynomial LP certificate and the generalized Lloyd theorem on perfect
-  codes (Theorem 5.7).
+  (Theorem 5.5), the equivalence of P-polynomial and metric schemes
+  (Theorem 5.6), and the Hamming bound from the Lloyd-polynomial LP certificate
+  with the generalized Lloyd theorem on perfect codes (Theorem 5.7).
 
 ## Versions
 

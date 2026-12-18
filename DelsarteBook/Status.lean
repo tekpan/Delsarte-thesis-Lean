@@ -197,12 +197,12 @@ mathematical assertion in the dissertation.
   * Both halves: s(aQ) is at least the floor of t(a)/2 for P-polynomial schemes and s(aP) is at least the floor of t(a)/2 for Q-polynomial schemes, with t(a) at most n.
 *
   * 5.6: Metric characterization of P-polynomial schemes
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Both directions for symmetric schemes. Metric means: the relation index is a distance with the nondegeneracy condition of Section 5.2.1. A metric scheme is P-polynomial for the nodes v(1) - P(1)(u).
 *
   * 5.7: Hamming bound and the Lloyd condition
-  * Partial
-  * Parts (i) and (ii) are proved for every P-polynomial scheme by the Lloyd-polynomial LP certificate and complementary slackness, for minimum distance above 2e with 2e at most n. The thesis states them for metric schemes; that these coincide with P-polynomial schemes is Theorem 5.6, still pending. The closed-form Hamming bound for H(n,q) is also proved.
+  * Verified
+  * Both parts for metric (equivalently P-polynomial) schemes, via the Lloyd-polynomial LP certificate and complementary slackness. The minimum distance is taken greater than 2e with 2e at most n, which holds for every nontrivial code. The closed-form Hamming bound for H(n,q) is also proved.
 *
   * 5.8: Distribution of a perfect code
   * Pending
