@@ -54,8 +54,8 @@ mathematical assertion in the dissertation.
   * For complex matrices: a partition of type (n, n) into nonempty blocks, with constant value on the diagonal, gives an association scheme, in general not symmetric, whose inverse relation is the conjugate value and whose complex Bose-Mesner algebra contains every block idempotent. The real form, giving symmetric schemes, is kept.
 *
   * 2.8: Duality of regular schemes
-  * Partial
-  * The duality is proved for the two families of regular schemes used in the thesis: translation schemes (Theorem 2.9) and schemes on additive codes (Theorem 6.11), with P prime equal to Q. The general statement for an abstract regular scheme is pending.
+  * Verified
+  * For every commutative scheme with a complex spectral frame S and a point e: if the row of e and a column e prime of S are all-one vectors and the partition of X by the relation to e is regular with respect to the conjugate transpose, then its relations form an association scheme on the columns with the same number of classes, whose Bose-Mesner algebra contains the dual idempotents. The value at (x prime, e prime) is the conjugate of row k of P divided by the order of X for x prime in block k (original (2.41)), so the relation to e prime recovers the blocks, block k has mu k points, and the column partition is again regular with respect to S. The two concrete families of the thesis are also proved separately: translation schemes (Theorem 2.9) and schemes on additive codes (Theorem 6.11).
 *
   * 2.9: Translation-scheme duality
   * Verified

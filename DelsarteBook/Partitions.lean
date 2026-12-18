@@ -5,6 +5,7 @@ import Delsarte.AssociationScheme.TranslationDuality
 import Delsarte.AssociationScheme.Complex.NormalConverse
 import Delsarte.AssociationScheme.Complex.MatrixPartitions
 import Delsarte.AssociationScheme.Complex.TranslationDuality
+import Delsarte.AssociationScheme.Complex.RegularDuality
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -111,6 +112,24 @@ are those of the scheme.
 {docstring Delsarte.ComplexMatrixPartition.exists_scheme}
 {docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.exists_spectralFrame}
 {docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.partition_of_scheme}
+
+# Duality of regular schemes
+
+Theorem 2.8 applies the construction above with the roles of rows and columns
+exchanged. Fix a point $`e` and partition the rows $`X` by the relation to
+$`e`. The scheme is regular with respect to $`e` and the frame matrix $`S` when
+the row of $`e` is all ones and, for the conjugate transpose, the set of values
+$`f'(x', y')` over $`x'` does not depend on the column $`y'`. Since
+$`A_i S_k = P_k(i) S_k`, the column $`e'` of ones gives
+$`f'(x', e') = |X|^{-1} \overline{P_k(\cdot)}` for $`x'` in block $`k`
+(original (2.41)). The rows of $`P` are distinct, so there are exactly
+$`n + 1` values, and the diagonal value is constant because it is the only value
+whose entries sum to one. Theorem 2.7 then gives the dual scheme.
+
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.IsRegular}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.value_col}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.regular_dual}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.regular_frame}
 
 # Duality of translation schemes
 

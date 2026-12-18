@@ -30,12 +30,12 @@ checked by a proof assistant. The book and its library use Lean 4.37.0,
 Mathlib 4.37.0 and Verso 4.37.0; the exact revisions are recorded in the Lake
 manifest of the repository.
 
-*Work in progress. The thesis is not yet fully formalized.* Every statement shown
-in this book is a declaration of the accompanying Lean library, loaded and
-checked when the book is built, and every proof uses only the standard axioms of
-Lean and Mathlib. Results that are proved only in a special case (for instance
-for symmetric schemes) say so in their statement; the coverage chapter lists the
-status of each of the 69 numbered results of the thesis.
+Every numbered result of the thesis is formalized except Theorem 6.6, the
+classification of perfect additive codes, which rests on the theorems of Lenstra,
+Tietäväinen and Pless and is out of scope. Every statement shown in this book is
+a declaration of the accompanying Lean library, loaded and checked when the book
+is built, and every proof uses only the standard axioms of Lean and Mathlib. The
+coverage chapter lists the status of each of the 69 numbered results.
 
 # How to read this textbook
 

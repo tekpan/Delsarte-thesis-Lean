@@ -7,9 +7,9 @@ Association Schemes of Coding Theory* (Philips Research Reports Supplements 10).
 The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
-**The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-67 are verified, 1 is proved in an explicitly stated special case or partial form
-(the duality of an abstract regular scheme), and 1 is pending. `coverage.json` is the source
+Of the 69 numbered results in Chapters 2–6, 68 are verified. The remaining one,
+the classification of perfect additive codes (Theorem 6.6), rests on the theorems
+of Lenstra, Tietäväinen and Pless and is out of scope. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights

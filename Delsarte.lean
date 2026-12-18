@@ -69,5 +69,6 @@ public import Delsarte.Hamming.CosetScheme
 public import Delsarte.AssociationScheme.TranslationDuality
 public import Delsarte.AssociationScheme.Complex.Subsets
 public import Delsarte.AssociationScheme.Complex.CharacteristicMatrices
+public import Delsarte.AssociationScheme.Complex.RegularDuality
 
 @[expose] public section
