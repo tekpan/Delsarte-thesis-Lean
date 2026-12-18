@@ -5,6 +5,7 @@ import Delsarte.Hamming.DualDistance
 import Delsarte.Hamming.Duality
 import Delsarte.Hamming.Cosets
 import Delsarte.Hamming.Perfect
+import Delsarte.Hamming.CosetCharacters
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -190,3 +191,35 @@ extends to every weight function.
 {docstring Delsarte.Hamming.InnerProduct.eq_sum_krawtchouk}
 {docstring Delsarte.Hamming.InnerProduct.sum_weight_fun_mul_natural}
 {docstring Delsarte.Hamming.InnerProduct.sum_weight_fun_mul_natural_eq}
+
+# The character matrix of an additive code
+
+Theorem 6.7 diagonalizes, all at once, the matrices on an additive code $`Y`
+whose entries depend only on the weight, $`E(y, y') = \alpha(w(y - y'))`. For a
+word $`x`, the vector $`\omega_x = (\langle y, x \rangle)_{y \in Y}` is an
+eigenvector with eigenvalue $`\delta(x)`, the character sum of Corollary 6.8.
+Substitute $`y' = y - u` and use $`w(-u) = w(u)`.
+
+{docstring Delsarte.Hamming.InnerProduct.charEigenvalue}
+{docstring Delsarte.Hamming.InnerProduct.weightMatrix_mul_natural}
+
+Summing over all words $`x` and using character orthogonality on $`F^n` gives
+$`E = q^{-n} \sum_x \delta(x)\, \omega_x \omega_x^{\dagger}`. Both
+$`\omega_x` and $`\delta(x)` depend only on the coset of $`x` modulo
+$`Y^{\perp}`, and each coset has $`|Y^{\perp}| = q^n / |Y|` elements. So one
+word from each coset suffices, which is the thesis's form
+$`E = m^{-1} \Omega \Lambda \Omega^{\dagger}`.
+
+{docstring Delsarte.Hamming.InnerProduct.natural_add_dual}
+{docstring Delsarte.Hamming.InnerProduct.sum_natural_mul_natural_neg}
+{docstring Delsarte.Hamming.InnerProduct.weightMatrix_eq_sum}
+{docstring Delsarte.Hamming.InnerProduct.weightMatrix_eq_sum_cosets}
+
+Theorem 6.12 reads the covering radius of $`Y^{\perp}` off the characters. If
+every coset of $`Y^{\perp}` has a word of weight at most $`k`, then a combination
+of rows vanishing on those words vanishes everywhere, and Fourier inversion kills
+it. If the coset of $`x_0` has no such word, then the row combination with
+coefficients $`\langle y, -x_0 \rangle` vanishes on every word of weight at
+most $`k`.
+
+{docstring Delsarte.Hamming.InnerProduct.linearIndependent_rows_iff}

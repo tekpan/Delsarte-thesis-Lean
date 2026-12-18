@@ -314,8 +314,8 @@ mathematical assertion in the dissertation.
   * Not formalized. The proof relies on the theorems of Lenstra, Tietavainen and Pless, which are far outside the scope of this project.
 *
   * 6.7: Coset diagonalization
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For an additive code over any Abelian alphabet with an inner product and any function of the weight: each character column is an eigenvector with eigenvalue the character sum of Corollary 6.8, and the weight matrix equals the inverse code size times the sum over one representative per coset of the dual, which is (6.13).
 *
   * 6.8: Coset weight-distribution identity
   * Verified
@@ -334,8 +334,8 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 6.12: Covering radius as characteristic-matrix rank
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * The rows of the character matrix restricted to words of weight at most k are linearly independent if and only if every word is within distance k of the dual code; so the least such k is the covering radius of the dual code.
 :::
 
 # What completion requires

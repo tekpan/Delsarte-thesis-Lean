@@ -717,9 +717,14 @@
   {
     "result": "6.7",
     "title": "Coset diagonalization",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.InnerProduct.weightMatrix_mul_natural",
+      "Delsarte.Hamming.InnerProduct.weightMatrix_eq_sum",
+      "Delsarte.Hamming.InnerProduct.weightMatrix_eq_sum_cosets",
+      "Delsarte.Hamming.InnerProduct.sum_natural_mul_natural_neg"
+    ],
+    "note": "For an additive code over any Abelian alphabet with an inner product and any function of the weight: each character column is an eigenvector with eigenvalue the character sum of Corollary 6.8, and the weight matrix equals the inverse code size times the sum over one representative per coset of the dual, which is (6.13)."
   },
   {
     "result": "6.8",
@@ -756,8 +761,10 @@
   {
     "result": "6.12",
     "title": "Covering radius as characteristic-matrix rank",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.InnerProduct.linearIndependent_rows_iff"
+    ],
+    "note": "The rows of the character matrix restricted to words of weight at most k are linearly independent if and only if every word is within distance k of the dual code; so the least such k is the covering radius of the dual code."
   }
 ]
