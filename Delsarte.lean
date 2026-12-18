@@ -7,6 +7,10 @@ public import Delsarte.AssociationScheme.SpectralAlgebra
 public import Delsarte.AssociationScheme.PrimitiveIdempotents
 public import Delsarte.AssociationScheme.CanonicalSpectrum
 public import Delsarte.AssociationScheme.ComplexSpectrum
+public import Delsarte.AssociationScheme.Complex.NormalConverse
+public import Delsarte.AssociationScheme.Complex.Orthogonality
+public import Delsarte.AssociationScheme.Complex.MatrixPartitions
+public import Delsarte.AssociationScheme.Complex.TranslationDuality
 public import Delsarte.AssociationScheme.Eigenmatrices
 public import Delsarte.AssociationScheme.Distribution
 public import Delsarte.AssociationScheme.Parameters

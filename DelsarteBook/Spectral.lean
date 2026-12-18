@@ -2,6 +2,7 @@ import VersoManual
 import Delsarte.AssociationScheme.Orthogonality
 import Delsarte.AssociationScheme.CanonicalSpectrum
 import Delsarte.AssociationScheme.ComplexSpectrum
+import Delsarte.AssociationScheme.Complex.Orthogonality
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -145,3 +146,21 @@ $`E_k` with such a matrix. Mathlib provides the Schur product theorem as
 
 *Exercise.* Show that $`q_{ij}^0 = \delta_{ij} \mu_i` and compare with
 `krein_zero`.
+
+# Nonsymmetric schemes
+
+For a scheme that is not symmetric, the same arguments run over the complex
+numbers, with transposes replaced by conjugate transposes. The primitive
+idempotents are Hermitian, the eigenmatrices on an inverse relation are complex
+conjugates, and the relation (2.25) becomes $`\mu_j P_i(j) = v_i \overline{Q_j(i)}`.
+The orthogonality relations of original Theorem 2.3 take the form
+$`P^* \Delta_\mu P = |X| \Delta_v` and $`Q^* \Delta_v Q = |X| \Delta_\mu`, and the
+Krein parameters are nonnegative real numbers by the same Schur product argument.
+
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.P_inverse}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.multiplicity_mul_P}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.orthogonality_P}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.orthogonality_Q}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.norm_Q_le}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.norm_P_le}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.krein_nonneg}

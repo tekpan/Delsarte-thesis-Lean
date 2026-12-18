@@ -8,7 +8,7 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-47 are verified, 21 are proved in an explicitly stated special case or partial form
+53 are verified, 15 are proved in an explicitly stated special case or partial form
 (mostly: for symmetric schemes), and 1 is pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
@@ -42,9 +42,14 @@ of truth; the textbook's coverage chapter is generated from it.
   over an additive code depend only on coset weight distributions of the dual
   (Corollary 6.8). The dual of an additive generalized Hadamard code is perfect
   (Theorem 6.5).
-- The converse of Theorem 2.1 (a commutative adjacency algebra gives a scheme) and
-  the correspondence between schemes and partitions of orthogonal matrices
-  (Lemma 2.5, Theorems 2.6 and 2.7, real case).
+- Theorem 2.1 in the thesis form (A1 and normal adjacency matrices spanning a
+  commutative algebra give a scheme; A2 is derived), and the correspondence between
+  schemes and partitions of real or complex orthogonal matrices (Lemma 2.5,
+  Theorems 2.6 and 2.7, including nonsymmetric schemes).
+- For nonsymmetric schemes: the orthogonality relations in conjugate-transpose
+  form (Theorem 2.3), the bounds (2.29), and nonnegativity of the Krein parameters
+  (Lemma 2.4). For translation schemes, the intersection numbers of the dual are the
+  Krein parameters, and its second eigenmatrix is `P`.
 - Characteristic matrices of a subset (Theorems 3.12–3.15), complementary
   slackness (Theorem 3.4(ii)) and the bound on optimal dual coefficients (Lemma 3.6).
 - The three-term recurrence (4.11) for Krawtchouk numbers, via the differential
