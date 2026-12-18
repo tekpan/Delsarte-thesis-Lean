@@ -8,6 +8,7 @@ public import Delsarte.AssociationScheme.PrimitiveIdempotents
 public import Delsarte.AssociationScheme.CanonicalSpectrum
 public import Delsarte.AssociationScheme.Eigenmatrices
 public import Delsarte.AssociationScheme.Distribution
+public import Delsarte.AssociationScheme.Parameters
 public import Delsarte.AssociationScheme.ConstructedBounds
 public import Delsarte.AssociationScheme.DesignPrograms
 public import Delsarte.AssociationScheme.Orthogonality

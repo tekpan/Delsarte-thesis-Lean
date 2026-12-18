@@ -517,13 +517,15 @@
   {
     "result": "6.4",
     "title": "Parameters of dual additive codes",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
+      "Delsarte.Hamming.externalDistance_eq_degree_dual",
       "Delsarte.Hamming.isDesign_iff_dual_weight",
       "Delsarte.Hamming.isOrthogonalArray_iff_dual_weight",
-      "Delsarte.Hamming.innerDistribution_addSubgroup"
+      "Delsarte.AssociationScheme.degree",
+      "Delsarte.AssociationScheme.externalDistance"
     ],
-    "note": "Second half proved: an additive code is an orthogonal array of strength tau (a design for 1, ..., tau) if and only if every nonzero dual word has weight greater than tau. The statement about external distance and degree is pending."
+    "note": "Both halves, for additive codes over an Abelian group with an inner product. The external distance of Y equals the degree of the dual code. The strength half is stated for every tau: Y is a design for 1, ..., tau if and only if every nonzero dual word has weight greater than tau, which is equivalent to maximum strength = dual minimum distance - 1."
   },
   {
     "result": "6.5",

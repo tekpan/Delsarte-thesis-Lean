@@ -302,8 +302,8 @@ mathematical assertion in the dissertation.
   * The weight distribution of the dual code: |Y| times the number of dual words of weight k equals the sum over i of A(i) K(k, i), for every additive code Y and any inner product on the alphabet.
 *
   * 6.4: Parameters of dual additive codes
-  * Partial
-  * Second half proved: an additive code is an orthogonal array of strength tau (a design for 1, ..., tau) if and only if every nonzero dual word has weight greater than tau. The statement about external distance and degree is pending.
+  * Verified
+  * Both halves, for additive codes over an Abelian group with an inner product. The external distance of Y equals the degree of the dual code. The strength half is stated for every tau: Y is a design for 1, ..., tau if and only if every nonzero dual word has weight greater than tau, which is equivalent to maximum strength = dual minimum distance - 1.
 *
   * 6.5: Perfect codes and additive tight designs
   * Pending

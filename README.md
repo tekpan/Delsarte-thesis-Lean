@@ -8,7 +8,7 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-4 are verified, 19 are proved in an explicitly stated special case or partial form
+5 are verified, 18 are proved in an explicitly stated special case or partial form
 (mostly: for symmetric schemes), and 46 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
@@ -33,8 +33,9 @@ of truth; the textbook's coverage chapter is generated from it.
 - The LP bound for designs (Theorem 3.11 and (3.29)) in dual-certificate form.
 - Characters: the natural product and Krawtchouk numbers (Theorem 4.1) and the
   MacWilliams identities for additive codes (Theorem 6.3), duality of additive
-  codes (`Y⊥⊥ = Y` and `|Y|·|Y⊥| = qⁿ`, Theorem 6.1), and the strength of an
-  additive code as one less than the minimum distance of its dual (Corollary 6.4).
+  codes (`Y⊥⊥ = Y` and `|Y|·|Y⊥| = qⁿ`, Theorem 6.1), and Corollary 6.4: the
+  external distance of an additive code is the degree of its dual, and its
+  strength is one less than the minimum distance of its dual.
 - The three-term recurrence (4.11) for Krawtchouk numbers, via the differential
   equation of their generating function.
 

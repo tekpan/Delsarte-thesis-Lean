@@ -108,17 +108,32 @@ symmetry of the inner product, the two codes coincide.
 
 {docstring Delsarte.Hamming.InnerProduct.dualCode_dualCode}
 
-# Strength and dual distance
+# Parameters of dual codes
 
 Original Corollary 6.4 reads the MacWilliams identities through the parameters
-of Chapter 5. Its second half says that the maximum strength of an additive code
-is one less than the minimum distance of its dual. The proof is a chain of three
-identifications. For an additive code the distance distribution is the weight
-distribution, because $`d(x, y) = w(y - x)` and $`Y` is closed under subtraction.
+of Chapter 5. Two of these parameters make sense in any association scheme: the
+degree $`s` counts the nonzero classes that occur in the inner distribution, and
+the external distance $`s'` counts the nonzero spectral indices that occur in
+its transform.
+
+{docstring Delsarte.AssociationScheme.degree}
+{docstring Delsarte.AssociationScheme.externalDistance}
+
+The first half of the corollary says that the external distance of an additive
+code is the degree of its dual. The proof is a chain of identifications. For an
+additive code the distance distribution is the weight distribution, because
+$`d(x, y) = w(y - x)` and $`Y` is closed under subtraction.
 
 {docstring Delsarte.Hamming.innerDistribution_addSubgroup}
 
-By the MacWilliams identities, $`(a Q)_k = |Y| A'_k`. A design for the index set
+By the MacWilliams identities the transform is $`(a Q)_k = |Y| A'_k`, and since
+$`Y^\perp` is itself additive, $`A'_k` is also its distance distribution.
+
+{docstring Delsarte.Hamming.transform_addSubgroup}
+{docstring Delsarte.Hamming.externalDistance_eq_degree_dual}
+
+The second half says that the maximum strength of an additive code is one less
+than the minimum distance of its dual. A design for the index set
 $`\{1, \dots, \tau\}` is a code whose transform $`a Q` vanishes there, and
 $`A'_k` is a count of words, so it vanishes exactly when $`Y^\perp` has no
 word of weight $`k`.
@@ -130,7 +145,6 @@ that never mentions the scheme.
 
 {docstring Delsarte.Hamming.isOrthogonalArray_iff_dual_weight}
 
-The first half of Corollary 6.4 (external distance of $`Y` equals degree of
-$`Y^\perp`), the group isomorphism $`Y^\perp \cong X / Y` in Theorem 6.1, the
+The group isomorphism $`Y^\perp \cong X / Y` in Theorem 6.1, the
 existence of an inner product on every finite Abelian group, and the Golay
 classification remain pending.
