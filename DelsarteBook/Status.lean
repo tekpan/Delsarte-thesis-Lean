@@ -237,8 +237,8 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 5.16: Krein characterization of Q-polynomial schemes
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Both directions, with the top condition required for i + j at most n. The thesis omits the proof; here it is given in full, using the symmetry of mu(k) times the Krein parameter in its three indices.
 *
   * 5.17: Ideal characterization
   * Pending
