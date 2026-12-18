@@ -1,6 +1,7 @@
 import VersoManual
 import Delsarte.Polynomial
 import Delsarte.PolynomialSchemes.Basic
+import Delsarte.PolynomialSchemes.Metric
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Polynomial schemes and annihilators" =>
@@ -11,10 +12,10 @@ tag := "polynomials"
 This chapter follows Chapter 5 of the thesis. It formalizes polynomial
 presentations of the eigenmatrices, the orthogonality of the resulting
 polynomials (Theorem 5.1), the MacWilliams inequality (Theorem 5.5), the Hamming
-bound and the generalized Lloyd theorem for P-polynomial schemes (Theorem 5.7),
-and the elementary annihilator identity behind Theorem 5.20. The three-term
-recurrence, the sum polynomials and their zeros, Gaussian quadrature, the metric
-characterization and the tight-design rank bounds still require proofs.
+bound and the generalized Lloyd theorem (Theorem 5.7), the characterization of
+P-polynomial schemes as metric schemes (Theorem 5.6), and the elementary
+annihilator identity behind Theorem 5.20. The sum polynomials and their zeros,
+Gaussian quadrature and the tight-design rank bounds still require proofs.
 
 # Polynomial presentations
 
@@ -94,6 +95,50 @@ of degree $`e` has at most $`e` roots, so the external distance is at most
 $`e`, and the MacWilliams inequality gives the reverse inequality.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_perfect}
+
+# Metric schemes
+
+For a symmetric scheme put $`\rho(x, y) = k` when $`(x, y) \in R_k`. The scheme
+is *metric* when $`\rho` is a distance and every pair at distance $`k \ge 1` has
+a point at distance $`1` from the first and $`k - 1` from the second; then
+$`\rho` is the path distance of the graph $`(X, R_1)`.
+
+{docstring Delsarte.AssociationScheme.IsMetric}
+
+In a metric scheme a neighbour of $`x` cannot be farther than $`k + 1` from a
+point at distance $`k`, and the nondegeneracy condition supplies a neighbour one
+step closer. In terms of intersection numbers this reads
+$`p_{1,k}^{(m)} = 0` for $`m > k + 1` and $`p_{1,k}^{(k+1)} \neq 0`.
+
+{docstring Delsarte.AssociationScheme.IsMetric.intersection_one_eq_zero}
+{docstring Delsarte.AssociationScheme.IsMetric.intersection_one_succ_ne_zero}
+
+The eigenvalue relation $`P_1(u) P_k(u) = \sum_m p_{1,k}^{(m)} P_m(u)` then
+expresses $`P_{k+1}(u)` as a polynomial of degree $`k + 1` in $`P_1(u)`, and the
+nodes $`z_u = v_1 - P_1(u)` are nonnegative (by $`|P_1(u)| \le v_1`) and
+distinct (because $`P` is invertible).
+
+{docstring Delsarte.AssociationScheme.IsMetric.exists_poly}
+{docstring Delsarte.AssociationScheme.IsMetric.nonempty_pPolynomial}
+
+Conversely, in a P-polynomial scheme $`\Phi_1` has degree one, so
+$`P_1(u) = v_1 + b z_u` with $`b \neq 0`. Expanding
+$`(v_1 + b z) \Phi_k(z)` in the basis $`\Phi_0, \ldots, \Phi_{k+1}` and
+comparing with the eigenvalue relation (the columns of $`P` are linearly
+independent) recovers exactly the two intersection-number conditions above.
+These imply nondegeneracy directly, and the triangle inequality by induction on
+the distance.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.PPolynomial.P_one_affine}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.PPolynomial.intersection_one}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.PPolynomial.isMetric}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.isMetric_iff_nonempty_pPolynomial}
+
+With Theorem 5.6 the results of the previous section apply to every metric
+scheme.
+
+{docstring Delsarte.AssociationScheme.IsMetric.hamming_bound}
+{docstring Delsarte.AssociationScheme.IsMetric.lloyd_perfect}
 
 # Annihilators
 

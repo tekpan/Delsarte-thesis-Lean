@@ -373,24 +373,27 @@
   {
     "result": "5.6",
     "title": "Metric characterization of P-polynomial schemes",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.IsMetric",
+      "Delsarte.AssociationScheme.IsMetric.nonempty_pPolynomial",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.PPolynomial.isMetric",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.isMetric_iff_nonempty_pPolynomial"
+    ],
+    "note": "Both directions for symmetric schemes. Metric means: the relation index is a distance with the nondegeneracy condition of Section 5.2.1. A metric scheme is P-polynomial for the nodes v(1) - P(1)(u)."
   },
   {
     "result": "5.7",
     "title": "Hamming bound and the Lloyd condition",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
-      "Delsarte.Code.packing_bound",
-      "Delsarte.Hamming.hamming_bound",
-      "Delsarte.Hamming.card_ball",
+      "Delsarte.AssociationScheme.IsMetric.hamming_bound",
+      "Delsarte.AssociationScheme.IsMetric.lloyd_perfect",
       "Delsarte.AssociationScheme.CanonicalSpectralData.hamming_bound",
       "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_perfect",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.dualValue_lloyd_eq_zero",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.dualValue_lloyd_zero"
+      "Delsarte.Hamming.hamming_bound"
     ],
-    "note": "Parts (i) and (ii) are proved for every P-polynomial scheme by the Lloyd-polynomial LP certificate and complementary slackness, for minimum distance above 2e with 2e at most n. The thesis states them for metric schemes; that these coincide with P-polynomial schemes is Theorem 5.6, still pending. The closed-form Hamming bound for H(n,q) is also proved."
+    "note": "Both parts for metric (equivalently P-polynomial) schemes, via the Lloyd-polynomial LP certificate and complementary slackness. The minimum distance is taken greater than 2e with 2e at most n, which holds for every nontrivial code. The closed-form Hamming bound for H(n,q) is also proved."
   },
   {
     "result": "5.8",
