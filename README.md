@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-4 are verified, 17 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 48 are pending. `coverage.json` is the source
+4 are verified, 18 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 47 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -32,7 +32,8 @@ of truth; the textbook's coverage chapter is generated from it.
 - The Johnson scheme `J(n,v)` as a symmetric association scheme, with its valencies.
 - The LP bound for designs (Theorem 3.11 and (3.29)) in dual-certificate form.
 - Characters: the natural product and Krawtchouk numbers (Theorem 4.1) and the
-  MacWilliams identities for additive codes (Theorem 6.3).
+  MacWilliams identities for additive codes (Theorem 6.3), and the strength of an
+  additive code as one less than the minimum distance of its dual (Corollary 6.4).
 
 ## Versions
 
@@ -68,8 +69,8 @@ book rendering and an HTML link check. After changing a status in
 - `Delsarte/Hamming/`: the Hamming scheme (`Scheme`), Krawtchouk numbers
   (`Krawtchouk`), primitive idempotents and eigenmatrices (`Spectrum`), the LP
   bound and the length-13 example (`LPBound`), orthogonal arrays
-  (`OrthogonalArray`), characters and MacWilliams identities (`MacWilliams`), the
-  Hamming bound (`SpherePacking`). `Delsarte/Johnson/`: the Johnson scheme.
+  (`OrthogonalArray`), characters and MacWilliams identities (`MacWilliams`), dual
+  distance and strength (`DualDistance`), the Hamming bound (`SpherePacking`). `Delsarte/Johnson/`: the Johnson scheme.
 - `Delsarte/LinearProgramming.lean`, `Delsarte/Bounds.lean`: weak duality and the
   clique bound. `Delsarte/Code/`: packing and Singleton bounds, and a rational
   LP certificate for a Johnson-type matrix. `Delsarte/Characters.lean`,

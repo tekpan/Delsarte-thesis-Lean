@@ -231,7 +231,8 @@ $`E_S U_L = E_S` whenever $`S \subseteq L`.
 
 # What is not yet formalized here
 
-Original Theorem 4.1 (the character-sum formula for Krawtchouk numbers) and the
-self-duality part of Theorem 4.2 need an Abelian group structure on the alphabet;
-they are pending. Theorem 4.3 (the parity extension of binary LP problems) and the
-three-term recurrence (4.11) are also pending. See {ref "coverage"}[the coverage chapter].
+Original Theorem 4.1 and the MacWilliams identities are proved in
+{ref "characters"}[the chapter on characters], where the alphabet carries an
+Abelian group structure. Theorem 4.3 (the parity extension of binary LP
+problems) and the three-term recurrence (4.11) are pending. See
+{ref "coverage"}[the coverage chapter].

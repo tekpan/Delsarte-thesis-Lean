@@ -513,9 +513,13 @@
   {
     "result": "6.4",
     "title": "Parameters of dual additive codes",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.Hamming.isDesign_iff_dual_weight",
+      "Delsarte.Hamming.isOrthogonalArray_iff_dual_weight",
+      "Delsarte.Hamming.innerDistribution_addSubgroup"
+    ],
+    "note": "Second half proved: an additive code is an orthogonal array of strength tau (a design for 1, ..., tau) if and only if every nonzero dual word has weight greater than tau. The statement about external distance and degree is pending."
   },
   {
     "result": "6.5",
