@@ -1,6 +1,7 @@
 import VersoManual
 import Delsarte.Characters
 import Delsarte.Hamming.MacWilliams
+import Delsarte.Hamming.DualDistance
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -83,6 +84,29 @@ In the language of association schemes, the identity says that the weight
 distribution of $`Y^\perp` is $`|Y|^{-1} a Q`, where $`a` is the distance
 distribution of $`Y` and $`Q` is the second eigenmatrix of the Hamming scheme.
 
-The duality theorem 6.1 ($`Y^{\perp\perp} = Y`), the existence of an inner
-product on every finite Abelian group, and the Golay classification remain
-pending.
+# Strength and dual distance
+
+Original Corollary 6.4 reads the MacWilliams identities through the parameters
+of Chapter 5. Its second half says that the maximum strength of an additive code
+is one less than the minimum distance of its dual. The proof is a chain of three
+identifications. For an additive code the distance distribution is the weight
+distribution, because $`d(x, y) = w(y - x)` and $`Y` is closed under subtraction.
+
+{docstring Delsarte.Hamming.innerDistribution_addSubgroup}
+
+By the MacWilliams identities, $`(a Q)_k = |Y| A'_k`. A design for the index set
+$`\{1, \dots, \tau\}` is a code whose transform $`a Q` vanishes there, and
+$`A'_k` is a count of words, so it vanishes exactly when $`Y^\perp` has no
+word of weight $`k`.
+
+{docstring Delsarte.Hamming.isDesign_iff_dual_weight}
+
+Combined with Theorem 4.4, this becomes a statement about orthogonal arrays
+that never mentions the scheme.
+
+{docstring Delsarte.Hamming.isOrthogonalArray_iff_dual_weight}
+
+The first half of Corollary 6.4 (external distance of $`Y` equals degree of
+$`Y^\perp`), the duality theorem 6.1 ($`Y^{\perp\perp} = Y`), the existence of
+an inner product on every finite Abelian group, and the Golay classification
+remain pending.
