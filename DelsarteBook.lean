@@ -31,8 +31,9 @@ Mathlib 4.37.0 and Verso 4.37.0; the exact revisions are recorded in the Lake
 manifest of the repository.
 
 Every numbered result of the thesis is formalized except Theorem 6.6, the
-classification of perfect additive codes, which rests on the theorems of Lenstra,
-Tietäväinen and Pless and is out of scope. Every statement shown in this book is
+classification of perfect additive codes, which is partial: Lenstra's reduction
+to prime-power alphabets is proved, Tietäväinen's and Pless's theorems are in
+progress. Every statement shown in this book is
 a declaration of the accompanying Lean library, loaded and checked when the book
 is built, and every proof uses only the standard axioms of Lean and Mathlib. The
 coverage chapter lists the status of each of the 69 numbered results.

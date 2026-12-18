@@ -809,9 +809,14 @@
   {
     "result": "6.6",
     "title": "Perfect additive-code classification",
-    "status": "pending",
-    "declarations": [],
-    "note": "Not formalized. The proof relies on the theorems of Lenstra, Tietavainen and Pless, which are far outside the scope of this project."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.Perfect.IsPerfect",
+      "Delsarte.Perfect.agree_of_weight",
+      "Delsarte.Perfect.nsmul_eq_zero",
+      "Delsarte.Perfect.prime_power_of_perfect"
+    ],
+    "note": "Lenstra's step is proved for additive codes over any finite Abelian alphabet: a perfect additive code of order e with 1 <= e < n forces the alphabet to have prime exponent p and order a power of p. Tietavainen's nonexistence theorem and Pless's uniqueness of the Golay codes are not yet formalized."
   },
   {
     "result": "6.7",

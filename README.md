@@ -8,8 +8,9 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 Of the 69 numbered results in Chapters 2–6, 68 are verified. The remaining one,
-the classification of perfect additive codes (Theorem 6.6), rests on the theorems
-of Lenstra, Tietäväinen and Pless and is out of scope. `coverage.json` is the source
+the classification of perfect additive codes (Theorem 6.6), is partial: Lenstra's
+reduction to prime-power alphabets is proved, while Tietäväinen's nonexistence
+theorem and Pless's uniqueness of the Golay codes are in progress. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights

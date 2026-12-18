@@ -10,6 +10,7 @@ import Delsarte.Hamming.CosetCharacters
 import Delsarte.Hamming.RestrictedScheme
 import Delsarte.Hamming.RestrictedDimension
 import Delsarte.Hamming.CosetScheme
+import Delsarte.Perfect.Lenstra
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -183,11 +184,40 @@ Hence the dual is a perfect code of order $`e`.
 {docstring Delsarte.Hamming.scheme_isMetric}
 {docstring Delsarte.Hamming.dual_isPerfect_of_tight}
 
-The existence of an inner product on every finite Abelian group (assumed
-here as a structure) and the Golay classification (Theorem 6.6) are not
-formalized. The classification rests on the
-theorems of Lenstra, Tietäväinen and Pless, which are far outside this
-formalization.
+# Toward Theorem 6.6: perfect codes over prime-power alphabets
+
+Theorem 6.6 says that for orders $`1 < e < (n-1)/2` the only perfect additive
+codes are the ternary Golay code with $`(n, q, e) = (11, 3, 2)` and the binary
+Golay code with $`(n, q, e) = (23, 2, 3)`. Its proof combines three theorems from
+the literature. The first, due to Lenstra, reduces to prime-power alphabets.
+For additive codes it is short.
+
+{docstring Delsarte.Perfect.IsPerfect}
+{docstring Delsarte.Perfect.lt_hammingNorm}
+
+Lenstra's key remark: take a word $`g` of weight $`e + 1` and a codeword $`c`
+within distance $`e` of it. Then $`c` agrees with $`g` on the support of $`g`
+and has at most $`e` nonzero coordinates outside it. Indeed $`c \ne 0`, so
+$`w(c) \ge 2e + 1`. Let $`O` count the nonzero coordinates of $`c` outside the
+support of $`g` and $`B` the coordinates in that support where $`c` and $`g`
+differ. Then $`O + B \le d(g, c) \le e` and $`2e + 1 \le w(c) \le O + e + 1`,
+so $`B = 0`.
+
+{docstring Delsarte.Perfect.agree_of_weight}
+
+Let $`a_2` have prime order $`p`. For any nonzero $`a`, consider words of weight
+$`e + 1` built from $`a` and $`a_2`, and the codewords close to them. A
+difference of two such codewords is a codeword of weight at most $`2e`, hence
+zero, and comparing coordinates gives $`p a = 0`. So every element has order
+$`p`, and by Cauchy's theorem $`|F|` is a power of $`p`.
+
+{docstring Delsarte.Perfect.nsmul_eq_zero}
+{docstring Delsarte.Perfect.prime_power_of_perfect}
+
+The remaining two ingredients of Theorem 6.6, Tietäväinen's nonexistence
+theorem and Pless's uniqueness of the Golay codes, are not yet formalized.
+The existence of an inner product on every finite Abelian group is proved
+in the section on Theorem 6.1 above.
 
 # Character sums and cosets of the dual code
 

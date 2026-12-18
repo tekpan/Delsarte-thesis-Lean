@@ -310,8 +310,8 @@ mathematical assertion in the dissertation.
   * An additive code of strength 2e and degree e has a dual code whose distinct words are at distance greater than 2e and which covers every word within distance e, that is, a perfect code of order e. The proof combines Corollary 6.4, Theorem 6.1 and Theorem 5.10 for the metric Hamming scheme.
 *
   * 6.6: Perfect additive-code classification
-  * Pending
-  * Not formalized. The proof relies on the theorems of Lenstra, Tietavainen and Pless, which are far outside the scope of this project.
+  * Partial
+  * Lenstra's step is proved for additive codes over any finite Abelian alphabet: a perfect additive code of order e with 1 <= e < n forces the alphabet to have prime exponent p and order a power of p. Tietavainen's nonexistence theorem and Pless's uniqueness of the Golay codes are not yet formalized.
 *
   * 6.7: Coset diagonalization
   * Verified
