@@ -10,6 +10,7 @@ import Delsarte.OrthogonalZeros
 import Delsarte.PolynomialSchemes.Strength
 import Delsarte.PolynomialSchemes.Subscheme
 import Delsarte.PolynomialSchemes.Ideal
+import Delsarte.PolynomialSchemes.AnnihilatorLP
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Polynomial schemes and annihilators" =>
@@ -22,13 +23,12 @@ This chapter follows Chapter 5 of the thesis. For codes in P-polynomial
 their zeros and Gaussian quadrature (Theorems 5.1–5.4), the MacWilliams inequality
 (5.5), the characterization of P-polynomial schemes as metric schemes (5.6), the
 Hamming bound, the Lloyd theorem and the distance distribution of perfect codes
-(5.7, 5.8), and the distribution matrix of a code (5.9–5.14, 5.15(i)). For designs
+(5.7, 5.8), and the distribution matrix of a code (5.9–5.15). For designs
 in Q-polynomial schemes it covers the Krein characterization (5.16), the strength
 read off the characteristic matrices (5.18), the Rao–Wilson and absolute bounds with
 the characterization and inner distribution of tight designs (5.19–5.22), the
-annihilator coefficients (5.23(i)), regularity (5.24), the subscheme theorem
-(5.25) and its eigenmatrix (5.26), and the ideal characterization (5.17). The
-linear-programming parts of 5.15 and 5.23 still require proofs.
+annihilator coefficients (5.23), regularity (5.24), the subscheme theorem
+(5.25) and its eigenmatrix (5.26), and the ideal characterization (5.17).
 
 # Polynomial presentations
 
@@ -264,6 +264,21 @@ $`\beta_k = 1`. This is part (i) of Theorem 5.15.
 {docstring Delsarte.AssociationScheme.IsMetric.coeff_eq_one}
 {docstring Delsarte.AssociationScheme.IsMetric.minimalPolynomial_coeff}
 
+Parts (ii) and (iii) come from linear programming. Every code is a design for the
+spectral indices outside $`L`, so $`b = |Y|^{-1} a Q` is a program of $`(P, M)`,
+$`M = \{0\} \cup L`, with value $`|X| / |Y|`. The minimal polynomial vanishes on
+$`L` and takes the value $`|X| / |Y|` at $`z_0`. When its components are
+nonnegative, $`\beta / \beta_0` is a dual program with value
+$`|X| / (\beta_0 |Y|)`. Weak duality gives $`\beta_0 \le 1`. Complementary
+slackness turns $`\beta_0 = 1` into $`a_1 = \cdots = a_r = 0`. Lemma 3.6 bounds
+every $`\beta_k` by $`1`, and, because $`p_{r, d-r}^{(d)} > 0` in a metric scheme,
+shows that $`\beta_{d-r} \neq 1`.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.exists_minimalPolynomial}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.minimalPolynomial_lp}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.minimalPolynomial_eq_one_iff}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.minimalPolynomial_coeff_ne_one}
+
 # The Krein characterization of Q-polynomial schemes
 
 The dual of Theorem 5.6 replaces intersection numbers by Krein parameters, the
@@ -364,6 +379,17 @@ $`H_k^T` on the left and $`H_k` on the right leaves $`\alpha_k = 1`, which is pa
 (i) of Theorem 5.23.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.annihilator_coeff_eq_one}
+
+Parts (ii) and (iii) are the duals of those of Theorem 5.15. The inner
+distribution is a program of the clique problem $`(Q, \{0\} \cup M)` with value
+$`|Y|`, and the annihilator polynomial gives a dual program. In part (iii) the
+Krein condition $`q_{s, t+1-s}^{(t+1)} \neq 0` takes the place of the
+intersection number.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.exists_annihilator}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.annihilator_lp}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.annihilator_eq_one_iff}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.annihilator_coeff_ne_one}
 
 Theorem 5.24 is the dual of Theorem 5.12. The row $`B(x)` of a point
 $`x \in Y` lives on the $`s + 1` classes that occur in $`Y`, and the design
