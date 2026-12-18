@@ -183,9 +183,9 @@ Hence the dual is a perfect code of order $`e`.
 {docstring Delsarte.Hamming.scheme_isMetric}
 {docstring Delsarte.Hamming.dual_isPerfect_of_tight}
 
-The group isomorphism $`Y^\perp \cong X / Y` in Theorem 6.1, the
-existence of an inner product on every finite Abelian group, and the Golay
-classification (Theorem 6.6) remain pending. The classification rests on the
+The existence of an inner product on every finite Abelian group (assumed
+here as a structure) and the Golay classification (Theorem 6.6) are not
+formalized. The classification rests on the
 theorems of Lenstra, Tietäväinen and Pless, which are far outside this
 formalization.
 

@@ -356,7 +356,7 @@
   {
     "result": "4.2",
     "title": "Hamming eigenmatrices and self-duality",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.Hamming.scheme",
       "Delsarte.Hamming.spectralData",
@@ -365,9 +365,14 @@
       "Delsarte.Hamming.adjacency_eq_sum",
       "Delsarte.Hamming.idempotent_apply",
       "Delsarte.Hamming.valency_eq",
-      "Delsarte.Hamming.multiplicity_eq"
+      "Delsarte.Hamming.multiplicity_eq",
+      "Delsarte.Hamming.scheme_isTranslationInvariant",
+      "Delsarte.Hamming.InnerProduct.lam_naturalChar",
+      "Delsarte.Hamming.InnerProduct.dualRel_naturalChar_eq_iff",
+      "Delsarte.Hamming.InnerProduct.naturalChar_bijective",
+      "Delsarte.Hamming.krawtchouk_vec_injective"
     ],
-    "note": "P = Q = K for H(n,q): the primitive idempotents are built explicitly as sums of tensor idempotents. Self-duality with respect to the character matrix is pending."
+    "note": "P = Q = K for H(n,q): the primitive idempotents are built explicitly as sums of tensor idempotents. Self-duality: H(n,q) is a translation scheme, and under the bijection from X to its character group given by the natural product, the dual relations of Theorem 2.9 are exactly the Hamming distance relations, because the character of z has eigenvalue K(i, w(z)) on class i and distinct weights have distinct Krawtchouk vectors."
   },
   {
     "result": "4.3",

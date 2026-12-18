@@ -144,8 +144,8 @@ mathematical assertion in the dissertation.
   * For any inner product on a finite Abelian alphabet (taken as data, as in the thesis), the sum of the natural product over the words of weight k is the Krawtchouk number at the weight. A standard inner product on ZMod N is constructed.
 *
   * 4.2: Hamming eigenmatrices and self-duality
-  * Partial
-  * P = Q = K for H(n,q): the primitive idempotents are built explicitly as sums of tensor idempotents. Self-duality with respect to the character matrix is pending.
+  * Verified
+  * P = Q = K for H(n,q): the primitive idempotents are built explicitly as sums of tensor idempotents. Self-duality: H(n,q) is a translation scheme, and under the bijection from X to its character group given by the natural product, the dual relations of Theorem 2.9 are exactly the Hamming distance relations, because the character of z has eigenvalue K(i, w(z)) on class i and distinct weights have distinct Krawtchouk vectors.
 *
   * 4.3: Binary parity extension of the LP
   * Verified

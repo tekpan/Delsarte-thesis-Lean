@@ -3,6 +3,7 @@ import Delsarte.Hamming.OrthogonalArray
 import Delsarte.Hamming.SpherePacking
 import Delsarte.Hamming.KrawtchoukRecurrence
 import Delsarte.Hamming.BinaryParity
+import Delsarte.Hamming.SelfDual
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -144,6 +145,21 @@ Krawtchouk polynomials:
 {docstring Delsarte.Hamming.sum_krawtchouk_mul_krawtchouk}
 {docstring Delsarte.Hamming.sum_valency_krawtchouk_mul}
 
+# Self-duality
+
+The second half of Theorem 4.2 says that $`H(n, q)` is self-dual with respect to
+$`0` and the character matrix $`S(x, x') = \langle x, x' \rangle`. The Hamming
+scheme is a translation scheme, so Theorem 2.9 gives a dual scheme on the
+characters of $`X`. The natural product identifies $`X` with its character group,
+and the character $`\langle z, \cdot \rangle` has eigenvalue $`K_i(w(z))` on the
+class $`i` (Theorem 4.1). By the inversion formula, distinct weights have distinct
+Krawtchouk vectors, so the dual relations are again the distance relations.
+
+{docstring Delsarte.Hamming.scheme_isTranslationInvariant}
+{docstring Delsarte.Hamming.InnerProduct.lam_naturalChar}
+{docstring Delsarte.Hamming.InnerProduct.naturalChar_bijective}
+{docstring Delsarte.Hamming.InnerProduct.dualRel_naturalChar_eq_iff}
+
 # The linear programming bound for codes
 
 A code with minimum distance at least $`\delta` is an $`M`-clique for
@@ -282,9 +298,9 @@ Both maps keep the sum, so the two problems have the same program values.
 {docstring Delsarte.Hamming.parityPuncture_isProgram}
 {docstring Delsarte.Hamming.parity_extension}
 
-# What is not yet formalized here
+# Where the rest of Chapter 4 lives
 
 Original Theorem 4.1 and the MacWilliams identities are proved in
 {ref "characters"}[the chapter on characters], where the alphabet carries an
-Abelian group structure. The self-duality of the Hamming scheme with respect to
-the character matrix is pending. See {ref "coverage"}[the coverage chapter].
+Abelian group structure. See {ref "coverage"}[the coverage chapter] for the
+status of every result.

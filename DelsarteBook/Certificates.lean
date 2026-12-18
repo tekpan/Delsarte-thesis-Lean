@@ -9,8 +9,8 @@ tag := "certificates"
 
 The numerical example on printed page 50 requires separating a rational LP
 objective from an integer code-size bound. This chapter checks an explicit
-six-by-six rational program. Identification of the matrix with the spectrum
-of a constructed Johnson scheme remains part of the pending Theorem 4.6.
+six-by-six rational program. The eigenmatrices of the Johnson scheme itself (Theorem 4.6) are computed in
+{ref "johnson"}[the Johnson chapter].
 
 # Specify the matrix
 

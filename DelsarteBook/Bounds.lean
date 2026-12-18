@@ -32,9 +32,9 @@ The proof first keeps the zeroth nonnegative term of the dual pairing.
 The proof then discards every nonpositive off-diagonal term of the primal pairing.
 The zeroth coefficient equals one on both sides.
 
-This establishes weak duality, not strong duality. Existence of optimal programs
-and equality of primal and dual optima in the general bounded case of original
-Theorem 3.4 remain pending.
+This establishes weak duality. Existence of optimal programs and equality of
+primal and dual optima (original Theorem 3.4) are proved, with Farkas' lemma, in
+{ref "subsets"}[the chapter on outer distributions].
 
 # Apply the certificate to an actual clique
 

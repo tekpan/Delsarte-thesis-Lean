@@ -51,6 +51,7 @@ public import Delsarte.Hamming.OrthogonalArray
 public import Delsarte.Hamming.MacWilliams
 public import Delsarte.Hamming.Duality
 public import Delsarte.Hamming.AbelianDuality
+public import Delsarte.Hamming.SelfDual
 public import Delsarte.Hamming.Cosets
 public import Delsarte.Hamming.CosetCharacters
 public import Delsarte.Hamming.SpherePacking
