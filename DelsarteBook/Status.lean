@@ -290,8 +290,8 @@ mathematical assertion in the dissertation.
   * Current scope
 *
   * 6.1: Annihilator duality
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * For X = F^n with the natural product of an inner product on F: the dual of an additive code is an additive code, Y perp perp = Y, and the cardinality identity |Y| |Y perp| = q^n. The group isomorphism with X/Y and general finite Abelian groups are pending.
 *
   * 6.2: Character sums over a subgroup
   * Verified
