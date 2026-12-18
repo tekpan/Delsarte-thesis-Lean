@@ -1,0 +1,56 @@
+name: Build library and textbook
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: book-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the Lean library (Mathlib cache, warnings as errors)
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          build: true
+
+      - name: Audit axioms and coverage references
+        run: lake env lean scripts/Audit.lean
+
+      - name: Check the coverage ledger rendering
+        run: python3 scripts/coverage.py --check
+
+      - name: Render the Verso textbook
+        run: lake exe delsarte-book
+
+      - name: Check the generated HTML
+        run: python3 scripts/check_html.py
+
+      - name: Upload the textbook as a Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _out/html-multi
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

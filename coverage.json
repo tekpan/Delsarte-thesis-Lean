@@ -1,0 +1,504 @@
+[
+  {
+    "result": "2.1",
+    "title": "Adjacency-algebra characterization",
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.adjacency_mul",
+      "Delsarte.AssociationScheme.adjacency_commute",
+      "Delsarte.AssociationScheme.adjacency_linearIndependent"
+    ],
+    "note": "Forward adjacency identities and linear independence; the converse and full algebra characterization remain pending."
+  },
+  {
+    "result": "2.2",
+    "title": "Primitive orthogonal idempotents",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "2.3",
+    "title": "Eigenmatrix orthogonality",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "2.4",
+    "title": "Krein nonnegativity",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "2.5",
+    "title": "Dimension of a matrix partition",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "2.6",
+    "title": "A scheme gives a regular symmetric partition",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "2.7",
+    "title": "Converse partition construction",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "2.8",
+    "title": "Duality of regular schemes",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "2.9",
+    "title": "Translation-scheme duality",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.1",
+    "title": "Outer-distribution Gram matrix",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.2",
+    "title": "Rank of the outer distribution",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.3",
+    "title": "Nonnegative transformed distribution and zero criteria",
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.innerDistribution_transform_nonneg",
+      "Delsarte.AssociationScheme.innerDistribution_transform_zero_iff"
+    ],
+    "note": "Nonnegativity and the projection zero criterion with explicit spectral data; the canonical spectral construction remains pending."
+  },
+  {
+    "result": "3.4",
+    "title": "Strong LP duality and complementary slackness",
+    "status": "partial",
+    "declarations": [
+      "Delsarte.LinearProgramming.weak_duality"
+    ],
+    "note": "Weak duality only; no general existence or strong-duality theorem is claimed."
+  },
+  {
+    "result": "3.5",
+    "title": "Boundedness of primal programs",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.6",
+    "title": "Optimal dual coefficients",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.7",
+    "title": "Elias averaging",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.8",
+    "title": "The clique LP bound",
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.clique_bound"
+    ],
+    "note": "Dual-certificate bound with explicit spectral data; the eigenmatrix existence theorem remains pending."
+  },
+  {
+    "result": "3.9",
+    "title": "Clique-coclique product bound",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.10",
+    "title": "Projection characterization of designs",
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.isDesign_iff_projection"
+    ],
+    "note": "Projection characterization with explicit spectral data; construction of the canonical scheme projections remains pending."
+  },
+  {
+    "result": "3.11",
+    "title": "The design LP bound",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.12",
+    "title": "Characteristic-matrix design criterion",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.13",
+    "title": "Characteristic matrices and adjacency matrices",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.14",
+    "title": "Characteristic-matrix norm identity",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "3.15",
+    "title": "Orthogonality criterion for characteristic matrices",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "4.1",
+    "title": "Character sums and Krawtchouk polynomials",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "4.2",
+    "title": "Hamming eigenmatrices and self-duality",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "4.3",
+    "title": "Binary parity extension of the LP",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "4.4",
+    "title": "Orthogonal arrays and designs",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "4.5",
+    "title": "Johnson inclusion-matrix product",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "4.6",
+    "title": "Johnson eigenmatrices",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "4.7",
+    "title": "Ordinary block designs and Johnson designs",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.1",
+    "title": "Orthogonal polynomials of a scheme",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.2",
+    "title": "Sum-polynomial orthogonality",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.3",
+    "title": "Zeros of the sum polynomial",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.4",
+    "title": "Gaussian quadrature",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.5",
+    "title": "The MacWilliams parameter inequality",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.6",
+    "title": "Metric characterization of P-polynomial schemes",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.7",
+    "title": "Hamming bound and the Lloyd condition",
+    "status": "partial",
+    "declarations": [
+      "Delsarte.Code.packing_bound"
+    ],
+    "note": "Geometric disjoint-ball counting; the closed volume, spectral LP certificate, and Lloyd condition remain pending."
+  },
+  {
+    "result": "5.8",
+    "title": "Distribution of a perfect code",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.9",
+    "title": "Span of outer-distribution columns",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.10",
+    "title": "Covering radius and external distance",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.11",
+    "title": "Constancy of outer-distribution rows",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.12",
+    "title": "Regularity from minimum distance",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.13",
+    "title": "Complete regularity",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.14",
+    "title": "Packing and covering bounds and equality",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.15",
+    "title": "Minimal-polynomial coefficients",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.16",
+    "title": "Krein characterization of Q-polynomial schemes",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.17",
+    "title": "Ideal characterization",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.18",
+    "title": "Characteristic Gram matrices and strength",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.19",
+    "title": "Rao-Wilson bound",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.20",
+    "title": "Annihilator matrix identity and absolute bound",
+    "status": "partial",
+    "declarations": [
+      "Delsarte.PolynomialTheory.annihilator_kernel"
+    ],
+    "note": "The entrywise annihilator kernel identity is proved; its characteristic-matrix expansion and rank bound remain pending."
+  },
+  {
+    "result": "5.21",
+    "title": "Tight designs and equality",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.22",
+    "title": "Distribution of a tight design",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.23",
+    "title": "Annihilator coefficients",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.24",
+    "title": "Regularity from strength",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.25",
+    "title": "The subscheme theorem",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "5.26",
+    "title": "Eigenmatrix of the subscheme",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.1",
+    "title": "Annihilator duality",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.2",
+    "title": "Character sums over a subgroup",
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Characters.sum_subgroup"
+    ],
+    "note": "Both subgroup-character-sum cases are proved, using mathlib character orthogonality."
+  },
+  {
+    "result": "6.3",
+    "title": "MacWilliams identities",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.4",
+    "title": "Parameters of dual additive codes",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.5",
+    "title": "Perfect codes and additive tight designs",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.6",
+    "title": "Perfect additive-code classification",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.7",
+    "title": "Coset diagonalization",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.8",
+    "title": "Coset weight-distribution identity",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.9",
+    "title": "Dimensions of the restricted span and algebra",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.10",
+    "title": "Criterion for a restricted scheme",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.11",
+    "title": "Duality of restricted and coset schemes",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  },
+  {
+    "result": "6.12",
+    "title": "Covering radius as characteristic-matrix rank",
+    "status": "pending",
+    "declarations": [],
+    "note": "No complete Lean proof is claimed in this version."
+  }
+]

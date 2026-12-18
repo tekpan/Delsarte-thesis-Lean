@@ -1,0 +1,25 @@
+name = "delsarte"
+defaultTargets = ["Delsarte", "DelsarteBook", "delsarte-book"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Delsarte"
+
+[[lean_lib]]
+name = "DelsarteBook"
+
+[[lean_exe]]
+name = "delsarte-book"
+root = "BookMain"
