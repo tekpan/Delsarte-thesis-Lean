@@ -1,0 +1,224 @@
+import VersoManual
+import Delsarte.Hamming.OrthogonalArray
+open Verso.Genre Manual InlineLean
+open Delsarte
+
+#doc (Manual) "The Hamming scheme" =>
+%%%
+tag := "hamming"
+%%%
+
+The Hamming scheme is the meeting point of association schemes and coding theory.
+This chapter follows original Section 4.1, but the eigenmatrices are computed by a
+route that avoids characters altogether: we write down the primitive idempotents
+as explicit tensor products and verify every axiom of a complete spectral system.
+The general theorems of the previous chapters then apply verbatim, and classical
+facts about Krawtchouk polynomials drop out as corollaries.
+
+Throughout, `ι` is a finite type of coordinates with $`n = |ι|`, and `F` is a finite
+alphabet with $`q = |F| \ge 2` letters. The points are the words `x : ι → F`.
+
+# Two-point homogeneity
+
+Rather than verifying the intersection-number axiom by a direct count, we prove a
+structural statement: the relations are the orbits of a group acting on pairs.
+
+{docstring Delsarte.AssociationScheme.HomogeneousRelation}
+
+If every pair $`(x, y)` can be moved to every other pair $`(x', y')` with the same
+relation index by a relation-preserving permutation, then the number of
+intermediate points $`z` with $`r(x,z) = i` and $`r(z,y) = j` depends only on
+$`r(x,y)`, because the permutation transports the intermediate points bijectively.
+
+{docstring Delsarte.AssociationScheme.HomogeneousRelation.count_eq}
+{docstring Delsarte.AssociationScheme.ofHomogeneous}
+{docstring Delsarte.AssociationScheme.ofHomogeneous_isSymmetric}
+
+For the Hamming distance, the required permutations are the *isometries* of
+$`F^n`: a permutation of the coordinates followed by a permutation of the
+alphabet in each coordinate. Given two pairs at the same distance, first permute
+the coordinates so that the sets of disagreeing coordinates correspond, then fix
+each coordinate by an alphabet permutation that sends the old pair of letters to
+the new one.
+
+{docstring Delsarte.Hamming.exists_isometry}
+{docstring Delsarte.Hamming.scheme}
+{docstring Delsarte.Hamming.scheme_adjacency_apply}
+
+# Krawtchouk numbers
+
+The Krawtchouk polynomial of original (4.7) is
+
+$$`K_k(u) = \sum_{h + l = k} (-1)^h \binom{u}{h} (q-1)^l \binom{n-u}{l}.`
+
+We only need its values at the integers $`0 \le u \le n`, so we define it as an
+integer-valued function of natural numbers. This keeps exact numerical
+certificates within reach of the kernel.
+
+{docstring Delsarte.Hamming.krawtchouk}
+{docstring Delsarte.Hamming.krawtchouk_zero_right}
+{docstring Delsarte.Hamming.coeff_krawtchouk_generating}
+
+The value $`K_k(i)` is the coefficient of $`z^k` in
+$`(1 - z)^i (1 + (q - 1)z)^{n - i}`. Expanding the product
+$`\prod_t (1 + c_t z)` coefficientwise gives the following counting identity,
+which is the combinatorial heart of the whole chapter.
+
+{docstring Delsarte.Hamming.sum_powersetCard_prod_eq_krawtchouk}
+
+Small values can be checked by evaluation in the kernel:
+
+```lean
+open Delsarte.Hamming in
+example : krawtchouk 3 2 1 0 = 3 := by
+  decide +kernel
+
+open Delsarte.Hamming in
+example : krawtchouk 3 2 1 2 = -1 := by
+  decide +kernel
+
+open Delsarte.Hamming in
+example : krawtchouk 13 2 2 5 = -2 := by
+  decide +kernel
+```
+
+# Tensor idempotents
+
+On a single coordinate, the $`q \times q` matrices $`J/q` and $`I - J/q` are
+complementary orthogonal idempotents. For a set $`T` of coordinates, let
+$`E_T` be the tensor product that uses $`I - J/q` on $`T` and $`J/q` off
+$`T`; entrywise,
+
+$$`E_T(x, y) = \prod_{t \in T} \bigl(\delta_{x_t y_t} - q^{-1}\bigr) \prod_{t \notin T} q^{-1}.`
+
+{docstring Delsarte.Hamming.tensorIdempotent}
+
+Matrix multiplication of tensor products factors coordinatewise. In Lean this is
+the identity $`\sum_{z} \prod_t f_t(z_t) = \prod_t \sum_{c} f_t(c)`, which is
+Mathlib's `Fintype.prod_sum`. The one-coordinate multiplication table then gives
+orthogonality, and expanding $`\prod_t (I - J/q + J/q) = I` gives completeness.
+
+{docstring Delsarte.Hamming.sum_factor_mul_factor}
+{docstring Delsarte.Hamming.tensorIdempotent_mul}
+{docstring Delsarte.Hamming.sum_tensorIdempotent}
+
+# The primitive idempotents and Theorem 4.2
+
+Grouping the tensor idempotents by the size of $`T` gives
+$`E_j = \sum_{|T| = j} E_T`. Each $`E_j` is symmetric and idempotent, distinct
+ones are orthogonal, and they sum to the identity. The counting identity of the
+previous section evaluates the entries.
+
+{docstring Delsarte.Hamming.idempotent}
+{docstring Delsarte.Hamming.idempotent_mul}
+{docstring Delsarte.Hamming.idempotent_apply}
+
+So $`q^n E_j = \sum_i K_j(i) A_i`: the matrix $`E_j` lies in the Bose–Mesner
+algebra, and its expansion coefficients are Krawtchouk numbers. Conversely, the
+same identity (now summed over sets $`S` of size $`i`) expresses the distance
+matrices in the $`E_j`:
+
+{docstring Delsarte.Hamming.adjacency_eq_sum}
+
+These are exactly the axioms of a complete system of primitive idempotents, so we
+obtain the spectral data of $`H(n, q)` by construction.
+
+{docstring Delsarte.Hamming.spectralData}
+{docstring Delsarte.Hamming.spectralData_Q}
+{docstring Delsarte.Hamming.spectralData_P}
+
+The general theory now yields the valencies and multiplicities, and three
+classical identities for Krawtchouk numbers, without any computation specific to
+Krawtchouk polynomials:
+
+* $`v_i K_j(i) = v_j K_i(j)` is the relation $`\mu_j P_i(j) = v_i Q_j(i)`;
+* $`\sum_j K_i(j) K_j(k) = q^n \delta_{ik}` is $`PQ = |X| I`;
+* $`\sum_i v_i K_r(i) K_s(i) = q^n v_s \delta_{rs}` is original Theorem 2.3.
+
+{docstring Delsarte.Hamming.valency_eq}
+{docstring Delsarte.Hamming.multiplicity_eq}
+{docstring Delsarte.Hamming.valency_mul_krawtchouk}
+{docstring Delsarte.Hamming.sum_krawtchouk_mul_krawtchouk}
+{docstring Delsarte.Hamming.sum_valency_krawtchouk_mul}
+
+# The linear programming bound for codes
+
+A code with minimum distance at least $`\delta` is an $`M`-clique for
+$`M = \{0, \delta, \delta + 1, \dots, n\}` (original (4.12)). Its distance
+distribution is its inner distribution in $`H(n, q)`.
+
+{docstring Delsarte.Hamming.MinDistGE}
+{docstring Delsarte.Hamming.innerDistribution_apply}
+{docstring Delsarte.Hamming.innerDistribution_krawtchouk_nonneg}
+
+These *Delsarte inequalities* say that the Krawtchouk transform of the distance
+distribution is a nonnegative vector, because it is $`|X|/|Y|` times a quadratic
+form of a positive semidefinite matrix. Weak LP duality turns any nonnegative
+dual vector into an upper bound:
+
+{docstring Delsarte.Hamming.lp_bound}
+
+The argument is two lines. If $`a` is the distance distribution and
+$`f(i) = \sum_k \beta_k K_k(i)`, then
+
+$$`\beta_0 |Y| = \beta_0 \sum_i a_i K_0(i) \le \sum_k \beta_k \sum_i a_i K_k(i) = \sum_i a_i f(i) \le a_0 f(0) = f(0),`
+
+where the first step uses $`K_0 = 1` and $`\sum_i a_i = |Y|`, the inequality
+uses $`\beta_k \ge 0` together with the Delsarte inequalities, and the last
+inequality uses $`a_i \ge 0`, $`a_0 = 1`, $`a_i = 0` for $`0 < i < \delta`, and
+$`f(i) \le 0` for $`i \ge \delta`.
+
+# A worked example: length 13, distance 5
+
+Original Section 4.1 solves the LP problem for binary codes of length 13 and
+minimum distance 5 and finds the value 64. An optimal dual solution is
+$`\beta = (1, \tfrac35, \tfrac15, \tfrac1{10}, 0, \dots, 0, \tfrac1{10}, \tfrac15, \tfrac35)`.
+We store ten times this vector as integers, check the finitely many inequalities
+by kernel evaluation, and feed the certificate to the general bound.
+
+{docstring Delsarte.Hamming.cert13}
+{docstring Delsarte.Hamming.cert13_feasible}
+{docstring Delsarte.Hamming.cert13_value}
+{docstring Delsarte.Hamming.card_le_64}
+
+```lean
+open Delsarte.Hamming in
+example (C : Finset (Fin 13 → Fin 2))
+    (hC : MinDistGE C 5) : C.card ≤ 64 :=
+  card_le_64 C hC
+```
+
+*Exercise.* Change the certificate so that one of the inequalities fails and
+observe which step of the proof the kernel rejects.
+
+# Orthogonal arrays
+
+Since $`P = Q` for the Hamming scheme, codes and designs are formally dual.
+Original Theorem 4.4 identifies the designs with a classical object.
+
+{docstring Delsarte.Hamming.IsOrthogonalArray}
+{docstring Delsarte.Hamming.strengthSet}
+
+The proof is a short computation with tensor idempotents. The averaging operator
+$`U_L` that replaces a word by the uniform average over all words that agree with
+it on $`L` is the tensor product of $`I` on $`L` and $`J/q` off $`L`. Since
+$`I = (I - J/q) + J/q`, it expands as $`U_L = \sum_{S \subseteq L} E_S`.
+
+{docstring Delsarte.Hamming.averaging_eq_sum}
+{docstring Delsarte.Hamming.averaging_mulVec_apply}
+
+The orthogonal-array condition on $`L` says $`U_L \chi_Y = E_\emptyset \chi_Y`.
+The design condition says $`E_j \chi_Y = 0` for $`1 \le j \le \tau`. Two
+multiplication rules connect them: $`E_S E_{|S|} = E_S`, and
+$`E_S U_L = E_S` whenever $`S \subseteq L`.
+
+{docstring Delsarte.Hamming.tensorIdempotent_mul_idempotent}
+{docstring Delsarte.Hamming.tensorIdempotent_mul_averaging}
+{docstring Delsarte.Hamming.isDesign_iff_isOrthogonalArray}
+
+# What is not yet formalized here
+
+Original Theorem 4.1 (the character-sum formula for Krawtchouk numbers) and the
+self-duality part of Theorem 4.2 need an Abelian group structure on the alphabet;
+they are pending. Theorem 4.3 (the parity extension of binary LP problems) and the
+three-term recurrence (4.11) are also pending. See {ref "coverage"}[the coverage chapter].

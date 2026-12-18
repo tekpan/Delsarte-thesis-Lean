@@ -13,23 +13,42 @@
   {
     "result": "2.2",
     "title": "Primitive orthogonal idempotents",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.canonicalSpectralData",
+      "Delsarte.AssociationScheme.CanonicalSpectralData",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.projection_apply",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.multiplicity_eq_rank"
+    ],
+    "note": "For symmetric schemes the primitive idempotents are constructed from the scheme axioms alone, with the entry formula (2.17) and multiplicity equal to rank. The complex (non-symmetric) case is pending."
   },
   {
     "result": "2.3",
     "title": "Eigenmatrix orthogonality",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.orthogonality_P",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.orthogonality_Q",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.multiplicity_mul_P",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.P_principal",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.Q_principal",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.P_mul_P",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.abs_Q_le",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.abs_P_le"
+    ],
+    "note": "Both orthogonality relations, the identity (2.25) relating P, Q, valencies and multiplicities, the principal row and column (2.18), the eigenvalue form of the intersection numbers (2.19) and the bounds (2.29), for symmetric schemes. The conjugate-transpose form for non-symmetric schemes is pending."
   },
   {
     "result": "2.4",
     "title": "Krein nonnegativity",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.krein_nonneg",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.krein_comm",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.krein_zero",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.hadamard_projection"
+    ],
+    "note": "Krein parameters defined by (2.26) and proved nonnegative via the Schur product theorem, for symmetric schemes."
   },
   {
     "result": "2.5",
@@ -69,16 +88,22 @@
   {
     "result": "3.1",
     "title": "Outer-distribution Gram matrix",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.outer_gram",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.outer_gram_apply"
+    ],
+    "note": "The Gram identity for the outer distribution matrix, for symmetric schemes."
   },
   {
     "result": "3.2",
     "title": "Rank of the outer distribution",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.rank_outerDistribution",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.norm_sq_outer_mul_Q"
+    ],
+    "note": "rank B = number of nonzero transformed inner-distribution entries, for symmetric schemes."
   },
   {
     "result": "3.3",
@@ -86,9 +111,11 @@
     "status": "partial",
     "declarations": [
       "Delsarte.AssociationScheme.innerDistribution_transform_nonneg",
-      "Delsarte.AssociationScheme.innerDistribution_transform_zero_iff"
+      "Delsarte.AssociationScheme.innerDistribution_transform_zero_iff",
+      "Delsarte.Hamming.innerDistribution_krawtchouk_nonneg",
+      "Delsarte.AssociationScheme.constructed_transform_nonneg"
     ],
-    "note": "Nonnegativity and the projection zero criterion with explicit spectral data; the canonical spectral construction remains pending."
+    "note": "Nonnegativity of the transformed inner distribution and the projection zero criterion; for symmetric schemes the spectral data are constructed, so no extra input remains. The complex case is pending."
   },
   {
     "result": "3.4",
@@ -102,9 +129,12 @@
   {
     "result": "3.5",
     "title": "Boundedness of primal programs",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.program_Q_le_valency",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.program_P_le_multiplicity"
+    ],
+    "note": "Every program is bounded entrywise by the valencies (and dually by the multiplicities), for symmetric schemes."
   },
   {
     "result": "3.6",
@@ -116,25 +146,36 @@
   {
     "result": "3.7",
     "title": "Elias averaging",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.elias",
+      "Delsarte.AssociationScheme.card_crown",
+      "Delsarte.AssociationScheme.sum_card_inter_crown"
+    ],
+    "note": "The Elias averaging argument over crowns, proved for symmetric schemes."
   },
   {
     "result": "3.8",
     "title": "The clique LP bound",
     "status": "partial",
     "declarations": [
-      "Delsarte.AssociationScheme.clique_bound"
+      "Delsarte.AssociationScheme.clique_bound",
+      "Delsarte.Hamming.lp_bound",
+      "Delsarte.Hamming.card_le_64",
+      "Delsarte.AssociationScheme.constructed_clique_bound"
     ],
-    "note": "Dual-certificate bound with explicit spectral data; the eigenmatrix existence theorem remains pending."
+    "note": "The dual-certificate LP bound, unconditional for symmetric schemes, and specialised to codes in H(n,q) with the Krawtchouk eigenmatrix, including the length-13, distance-5 example (at most 64 words). Strong duality (optimality of the bound) is pending."
   },
   {
     "result": "3.9",
     "title": "Clique-coclique product bound",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.clique_coclique_bound",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.clique_coclique_bound",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.sum_transform_mul_transform_div"
+    ],
+    "note": "The product of the sizes of an M-clique and an N-clique is at most the number of points when M and N meet only in 0, for symmetric schemes."
   },
   {
     "result": "3.10",
@@ -190,9 +231,18 @@
   {
     "result": "4.2",
     "title": "Hamming eigenmatrices and self-duality",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.Hamming.scheme",
+      "Delsarte.Hamming.spectralData",
+      "Delsarte.Hamming.spectralData_P",
+      "Delsarte.Hamming.spectralData_Q",
+      "Delsarte.Hamming.adjacency_eq_sum",
+      "Delsarte.Hamming.idempotent_apply",
+      "Delsarte.Hamming.valency_eq",
+      "Delsarte.Hamming.multiplicity_eq"
+    ],
+    "note": "P = Q = K for H(n,q): the primitive idempotents are built explicitly as sums of tensor idempotents. Self-duality with respect to the character matrix is pending."
   },
   {
     "result": "4.3",
@@ -204,9 +254,13 @@
   {
     "result": "4.4",
     "title": "Orthogonal arrays and designs",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.isDesign_iff_isOrthogonalArray",
+      "Delsarte.Hamming.IsOrthogonalArray",
+      "Delsarte.Hamming.averaging_eq_sum"
+    ],
+    "note": "A nonempty code is a design of H(n,q) for the index set 1, ..., tau if and only if it is an orthogonal array of strength tau (for tau at most n)."
   },
   {
     "result": "4.5",

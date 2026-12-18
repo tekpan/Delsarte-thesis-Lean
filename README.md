@@ -1,94 +1,85 @@
-# Delsarte's Association Schemes and Coding Theory
+# Delsarte's Association Schemes and Coding Theory in Lean 4
 
-An English **Verso textbook and Lean mathematical library** based on P. Delsarte's
-1973 thesis. 
+A Lean 4 mathematical library and an English **Verso textbook** for graduate
+students, based on P. Delsarte's 1973 thesis *An Algebraic Approach to the
+Association Schemes of Coding Theory* (Philips Research Reports Supplements 10).
 
-**The complete formalization is not finished.** Of the 69 numbered results,
-original Theorem 6.2 is verified, seven have partial or conditional implementations,
-and 61 remain pending. Unnumbered assertions and external classifications are
-additional obligations. See `coverage.json` and the rendered coverage chapter.
+The textbook is built by GitHub Actions and published with GitHub Pages
+(repository Settings → Pages → Source: **GitHub Actions**).
+
+**The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
+2 are verified, 16 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 51 are pending. `coverage.json` is the source
+of truth; the textbook's coverage chapter is generated from it.
+
+## Highlights
+
+- Association schemes, the Bose–Mesner algebra, and (for symmetric schemes) the
+  construction of the primitive idempotents from the scheme axioms alone.
+- Eigenmatrices `P` and `Q`: multiplicities, `μ_j P_i(j) = v_i Q_j(i)`, both
+  orthogonality relations, `|P_i(k)| ≤ v_i`, `|Q_k(i)| ≤ μ_k`, and nonnegativity
+  of the Krein parameters via the Schur product theorem.
+- Subsets: inner and outer distributions, the Gram identity and rank of the outer
+  distribution, boundedness of programs, the clique–coclique bound, the Elias
+  averaging argument, the LP clique bound, and designs.
+- The Hamming scheme `H(n,q)`: two-point homogeneity, Krawtchouk numbers, an
+  explicit tensor-product construction of the primitive idempotents and
+  `P = Q = K` (Theorem 4.2), Krawtchouk symmetry/inversion/orthogonality as
+  corollaries, the Delsarte inequalities and LP bound for codes, a kernel-checked
+  certificate that binary codes of length 13 and minimum distance 5 have at most
+  64 words, and orthogonal arrays as designs (Theorem 4.4).
 
 ## Versions
 
-- Lean: `leanprover/lean4:v4.35.0`
-- Verso: `v4.35.0`
-- mathlib: `v4.35.0`
+- Lean `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`, Verso `v4.37.0`
 - Exact transitive revisions: `lake-manifest.json`
 
-Project builds treat warnings as errors, including warnings about admitted proofs.
-The mathematical library contains no admitted proofs or project-defined axioms.
-`scripts/Audit.lean` checks the transitive axiom dependencies of every theorem in
-the `Delsarte` namespace. Only the standard Lean foundations `propext`,
-`Classical.choice`, and `Quot.sound` are allowed. The exact rational feasibility
-certificates use `decide +kernel`, not a computational proof oracle.
+Builds treat warnings as errors. There is no `sorry` and no project axiom:
+`scripts/Audit.lean` checks that every theorem in the `Delsarte` namespace depends
+only on `propext`, `Classical.choice` and `Quot.sound`. Numerical certificates are
+checked with `decide +kernel`, not `native_decide`.
 
-## Build and read
+## Build and read locally
 
 ```sh
-lake build
-lake exe textbook
+lake exe cache get          # Mathlib build cache
+lake build                  # library + book (first build compiles Verso natively)
+lake exe delsarte-book      # renders to _out/html-multi
 python3 -m http.server 8000 --directory _out/html-multi
 ```
 
-Open <http://localhost:8000>. The single-page version is generated in
-`_out/html-single`. Serve the HTML over HTTP so that Verso's search and hover
-assets can be fetched.
-
-For a fresh checkout, avoid fetching all of mathlib's unrelated compiled modules:
-
-```sh
-MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-lake exe cache get Mathlib.Tactic Mathlib.Data.Matrix.Mul \
-  Mathlib.Data.Fintype.Card Mathlib.LinearAlgebra.Matrix.PosDef \
-  Mathlib.Algebra.Order.Star.Real Mathlib.InformationTheory.Hamming \
-  Mathlib.Algebra.Group.AddChar
-lake build
-```
-
-The first executable build also compiles native dependencies; subsequent builds
-reuse them.
-
-## Check the mathematics and coverage
-
-```sh
-./scripts/check.sh
-```
-
-This builds the library and textbook, audits theorem axioms, checks all 69 ledger
-entries and their generated Verso rendering, and renders the book.
-To update the coverage chapter after an honest status change:
-
-```sh
-python3 scripts/coverage.py
-```
-
-Do not mark an original theorem verified merely because a special case is proved,
-or because a structure assumes the required conclusion. In particular,
-`AssociationScheme.SpectralData` is explicit input to the current positivity and
-clique-bound theorems; constructing that input for every symmetric scheme is
-still pending.
+`./scripts/check.sh` runs the full check: build, axiom audit, coverage ledger,
+book rendering and an HTML link check. After changing a status in
+`coverage.json`, regenerate the coverage chapter with `python3 scripts/coverage.py`.
 
 ## Layout
 
-- `Delsarte/AssociationScheme/Basic.lean`: combinatorial scheme axioms, adjacency
-  multiplication, inverse relations, linear independence, and valencies.
-- `Delsarte/AssociationScheme/Distribution.lean`: characteristic vectors, inner
-  distributions, symmetric idempotent positivity, and conditional transformed
-  distribution positivity.
-- `Delsarte/LinearProgramming.lean`: finite weak duality over ordered rings.
-- `Delsarte/Bounds.lean`: the conditional clique certificate bound.
-- `Delsarte/Code/Hamming.lean`: ball disjointness, packing counts, and puncturing
-  proof of Singleton's bound.
-- `Delsarte/Polynomial.lean`: degree-exact polynomial presentations and the
-  entrywise annihilator kernel identity.
-- `Delsarte/Characters.lean`: the subgroup character-sum theorem (original 6.2).
-- `Delsarte/Code/Certificates.lean`: exact rational primal and dual certificates
-  for the explicitly defined `J(5,12)` Eberlein matrix, with universal upper bound.
-- `DelsarteBook/`: English explanations and checked declaration displays.
-- `TextbookTemplate.lean`: book root, retaining the template's entry-point name.
-- `TextbookTemplateMain.lean`: HTML renderer.
-- `coverage.json`: source of truth for numbered-result status.
+- `Delsarte/AssociationScheme/`: scheme axioms and adjacency algebra (`Basic`,
+  `Algebra`), joint diagonalization and primitive idempotents (`JointSpectrum`,
+  `SpectralAlgebra`, `PrimitiveIdempotents`, `CanonicalSpectrum`), eigenmatrices
+  (`Eigenmatrices`, `Orthogonality`), subsets (`Distribution`, `Subsets`,
+  `ConstructedBounds`, `DesignPrograms`), and schemes from homogeneous relations
+  (`Homogeneous`).
+- `Delsarte/Hamming/`: the Hamming scheme (`Scheme`), Krawtchouk numbers
+  (`Krawtchouk`), primitive idempotents and eigenmatrices (`Spectrum`), the LP
+  bound and the length-13 example (`LPBound`), orthogonal arrays
+  (`OrthogonalArray`).
+- `Delsarte/LinearProgramming.lean`, `Delsarte/Bounds.lean`: weak duality and the
+  clique bound. `Delsarte/Code/`: packing and Singleton bounds, and a rational
+  LP certificate for a Johnson-type matrix. `Delsarte/Characters.lean`,
+  `Delsarte/Polynomial.lean`: character sums and annihilator polynomials.
+- `DelsarteBook.lean`, `DelsarteBook/`: the Verso textbook; `BookMain.lean`
+  renders it.
+- `.github/workflows/book.yml`: CI build, audit, rendering and Pages deployment.
 
-The earlier TeX companion is not copied in as if prose proofs were Lean proofs.
-The original template's unused natural-number example and extraction extension
-are preserved in the repository but are not included in the textbook.
+## Related formalizations
+
+- [TauCeti](https://github.com/TauCetiProject/TauCeti) contains association schemes,
+  Hamming and Johnson schemes and Krawtchouk polynomials in Lean 4.
+- [Google DeepMind formal-papers](https://google-deepmind.github.io/formal-papers/)
+  contains association schemes, Krein conditions, Krawtchouk polynomials and
+  Delsarte LP bounds in Lean 4.
+
+This library does not depend on either project: both pin different Mathlib
+revisions, and depending on them would make the build much heavier. Their
+approaches are good references for future work here.

@@ -44,4 +44,6 @@ Theorem 3.4 remain pending.
 The result combines the actual pair counts with spectral nonnegativity and
 weak duality. The required spectral data and dual inequalities are visible
 hypotheses of the theorem. No feasibility, eigenmatrix, or optimality assumption
-is hidden in the phrase “linear-programming bound”.
+is hidden in the phrase “linear-programming bound”. For codes in the Hamming
+scheme the spectral data are constructed explicitly, and the bound becomes the
+classical Delsarte LP bound with Krawtchouk numbers; see {ref "hamming"}[the Hamming chapter].

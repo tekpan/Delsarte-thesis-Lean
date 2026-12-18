@@ -74,8 +74,8 @@ example {X I R : Type*} [Fintype X] [Fintype I]
 
 These results establish the adjacency multiplication, commutativity, and linear
 independence steps in the forward direction of original Theorem 2.1.
-The converse characterization and the primitive-idempotent construction in
-Theorem 2.2 remain pending; see the coverage chapter.
+The converse characterization is pending. The primitive idempotents of original
+Theorem 2.2 are constructed for symmetric schemes in {ref "spectral"}[the chapter on eigenmatrices].
 
 # Valencies
 

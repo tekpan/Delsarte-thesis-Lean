@@ -23,5 +23,6 @@ public import Delsarte.Hamming.Scheme
 public import Delsarte.Hamming.Krawtchouk
 public import Delsarte.Hamming.Spectrum
 public import Delsarte.Hamming.LPBound
+public import Delsarte.Hamming.OrthogonalArray
 
 @[expose] public section

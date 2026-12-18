@@ -26,7 +26,9 @@ unrelated distance definition is not introduced.
 
 The last statement sums the actual cardinalities of the disjoint balls.
 A separate formula for the volume of a Hamming ball is still required to
-obtain the familiar closed binomial expression. The Lloyd polynomial and
+obtain the familiar closed binomial expression. (The number of words at distance
+exactly $`i` from a given word is the valency $`\binom{n}{i}(q-1)^i`, proved in
+{ref "hamming"}[the Hamming chapter].) The Lloyd polynomial and
 perfect-code classification are not consequences of disjointness alone and
 remain pending.
 
