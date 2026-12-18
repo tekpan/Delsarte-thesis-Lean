@@ -116,6 +116,17 @@ Testing the formula on $`L_k` and $`L_k^2` gives uniqueness and positivity.
 {docstring Delsarte.PolynomialTheory.christoffel_pos}
 {docstring Delsarte.PolynomialTheory.Presentation.sumPoly_quadrature}
 
+The Christoffel numbers have a closed form (5.9). Let $`\psi_0, \ldots, \psi_{e-1}`
+be orthogonal of degrees less than $`e`, with norms $`\sigma_j^2`. They span
+all polynomials of degree less than $`e`, so the kernel
+$`K(x, y) = \sum_j \psi_j(x)\psi_j(y)/\sigma_j^2` reproduces them. Apply the
+quadrature to $`K(p_k, \cdot) L_k`, of degree less than $`2e - 1`: the left side
+is $`w_k K(p_k, p_k)`, the right side is $`L_k(p_k) = 1`. For sum polynomials,
+$`\psi_j = \Psi_j`.
+
+{docstring Delsarte.PolynomialTheory.christoffel_mul_sum}
+{docstring Delsarte.PolynomialTheory.Presentation.sumPoly_christoffel}
+
 # The MacWilliams inequality
 
 For a vector $`a` let $`t(a)` be the largest $`t` with

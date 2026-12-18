@@ -372,7 +372,7 @@
   {
     "result": "5.4",
     "title": "Gaussian quadrature",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.PolynomialTheory.christoffel",
       "Delsarte.PolynomialTheory.quadrature",
@@ -380,9 +380,12 @@
       "Delsarte.PolynomialTheory.christoffel_pos",
       "Delsarte.PolynomialTheory.Presentation.sumPoly_quadrature",
       "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_quadrature",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.wilson_quadrature"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.wilson_quadrature",
+      "Delsarte.PolynomialTheory.christoffel_mul_sum",
+      "Delsarte.PolynomialTheory.Presentation.sumPoly_christoffel",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_christoffel"
     ],
-    "note": "Gaussian quadrature of degree 2e - 1 on the zeros of the sum polynomial, with Christoffel numbers defined through the Lagrange basis of the zeros; they are positive and the unique solution. The expression (5.9) of the Christoffel numbers through the normalized sum polynomials is not formalized."
+    "note": "Gaussian quadrature of degree 2e - 1 on the zeros of the sum polynomial, with Christoffel numbers defined through the Lagrange basis of the zeros; they are positive and the unique solution. The formula (5.9), the reciprocal of a Christoffel number as the sum over j less than e of the squared values of the normalized sum polynomials, is proved through the reproducing kernel."
   },
   {
     "result": "5.5",
