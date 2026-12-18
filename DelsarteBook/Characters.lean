@@ -3,6 +3,7 @@ import Delsarte.Characters
 import Delsarte.Hamming.MacWilliams
 import Delsarte.Hamming.DualDistance
 import Delsarte.Hamming.Duality
+import Delsarte.Hamming.AbelianDuality
 import Delsarte.Hamming.Cosets
 import Delsarte.Hamming.Perfect
 import Delsarte.Hamming.CosetCharacters
@@ -112,6 +113,25 @@ $`|Y^{\perp\perp}| = |Y|`. Since $`Y \subseteq Y^{\perp\perp}` by the
 symmetry of the inner product, the two codes coincide.
 
 {docstring Delsarte.Hamming.InnerProduct.dualCode_dualCode}
+
+The theorem holds in every finite Abelian group $`X` with an inner product.
+The inner product identifies $`X` with its character group: it is injective by
+nondegeneracy, and both groups have the same order. A character of $`X / Y` is
+a character of $`X` that is trivial on $`Y`, so $`Y^\perp` is isomorphic to the
+character group of $`X / Y`. Every finite Abelian group is isomorphic to its
+character group (noncanonically), by the structure theorem and the self-duality
+of the cyclic groups.
+
+{docstring Delsarte.Hamming.nonempty_addEquiv_addChar}
+{docstring Delsarte.Hamming.InnerProduct.dual}
+{docstring Delsarte.Hamming.InnerProduct.dual_dual}
+{docstring Delsarte.Hamming.InnerProduct.nonempty_dual_addEquiv_quotient}
+
+The natural product on $`F^n` is an inner product, and its dual is the dual code.
+
+{docstring Delsarte.Hamming.InnerProduct.naturalInner}
+{docstring Delsarte.Hamming.InnerProduct.mem_naturalInner_dual}
+{docstring Delsarte.Hamming.InnerProduct.nonempty_naturalDual_addEquiv}
 
 # Parameters of dual codes
 

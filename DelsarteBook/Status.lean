@@ -290,8 +290,8 @@ mathematical assertion in the dissertation.
   * Current scope
 *
   * 6.1: Annihilator duality
-  * Partial
-  * For X = F^n with the natural product of an inner product on F: the dual of an additive code is an additive code, Y perp perp = Y, and the cardinality identity |Y| |Y perp| = q^n. The group isomorphism with X/Y and general finite Abelian groups are pending.
+  * Verified
+  * For every finite Abelian group with an inner product: Y perp perp = Y, and Y perp is isomorphic to X/Y. The proof identifies Y perp with the character group of X/Y and uses that a finite Abelian group is isomorphic to its character group (structure theorem plus self-duality of ZMod n, from Mathlib). The natural product on F to the n is such an inner product, which gives the coding statement, together with the counting form of the cardinality identity.
 *
   * 6.2: Character sums over a subgroup
   * Verified
