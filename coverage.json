@@ -325,22 +325,27 @@
   {
     "result": "4.6",
     "title": "Johnson eigenmatrices",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.Johnson.eberlein",
-      "Delsarte.Johnson.rho",
       "Delsarte.Johnson.eq_rho_of_mul",
-      "Delsarte.Johnson.P_eq_sum_inclEigenvalue",
-      "Delsarte.Johnson.exists_P_eq_eberlein"
+      "Delsarte.Johnson.exists_P_eq_eberlein",
+      "Delsarte.Johnson.inclusion_mulVec_injective",
+      "Delsarte.Johnson.sum_multiplicity_eq",
+      "Delsarte.Johnson.eigenmatrices"
     ],
-    "note": "The first eigenmatrix: for any canonical spectral data of J(n, v), the idempotents can be numbered with the principal one first so that P k (i) = E k (i), the Eberlein number (4.33). The eigenvalues (4.29) of the matrices C r come from the least nonzero index of each character. The multiplicities (4.32) and the formula for Q are pending."
+    "note": "For any canonical spectral data of J(n, v) with 2n ≤ v, the idempotents can be numbered with the principal one first so that P k (i) = E k (i), the Eberlein number (4.33), the multiplicities are (v choose i) - (v choose i-1), and Q i (k) = μ i E k (i) / v k. Kantor's rank theorem is proved, not assumed."
   },
   {
     "result": "4.7",
     "title": "Ordinary block designs and Johnson designs",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Johnson.inclusion_transpose_mulVec",
+      "Delsarte.Johnson.isDesign_iff",
+      "Delsarte.Johnson.exists_numbering_isDesign_iff"
+    ],
+    "note": "In the numbering of Theorem 4.6, a nonempty code is a design for the idempotents 1, ..., τ exactly when every τ-subset lies in the same number of codewords."
   },
   {
     "result": "5.1",

@@ -1,6 +1,8 @@
 import VersoManual
 import Delsarte.Johnson.Scheme
 import Delsarte.Johnson.Eberlein
+import Delsarte.Johnson.Multiplicities
+import Delsarte.Johnson.Designs
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -102,11 +104,49 @@ idempotent has index $`0`, because $`C_0` is the all-one matrix.
 {docstring Delsarte.Johnson.P_eq_sum_inclEigenvalue}
 {docstring Delsarte.Johnson.exists_P_eq_eberlein}
 
-# What remains
+# Kantor's theorem and the multiplicities
 
-The multiplicities $`\mu_i = \binom{v}{i} - \binom{v}{i-1}` and the matching
-formula for $`Q` (the rest of Theorem 4.6) need Kantor's rank theorem. The
-$`\{1, \dots, \tau\}`-designs are the classical $`\tau`-designs
-(Theorem 4.7). Both are pending. The rational certificate in
-{ref "certificates"}[the certificates chapter] uses the Eberlein matrix of
-$`J(5, 12)` as an explicitly specified matrix.
+Let $`A_r` be the inclusion matrix of $`r`-subsets in $`n`-subsets, so that
+$`C_r = A_r A_r^{\mathsf T}`. The thesis quotes Kantor's theorem: for $`r \le n`
+and $`n + r \le v`, the columns of $`A_r` are independent. The Lean proof
+expands $`|A_r f|^2` with the counting identity of Lemma 4.5. It becomes
+$`\sum_t \binom{v-2r}{v-n-t} \sum_{|\tau| = t} \bigl(\sum_{\xi \supseteq \tau} f(\xi)\bigr)^2`.
+Every term is nonnegative, and the term $`t = r` alone is
+$`\binom{v-2r}{n-r} \sum_\xi f(\xi)^2`.
+
+{docstring Delsarte.Johnson.inclusion}
+{docstring Delsarte.Johnson.inclusion_mul_transpose}
+{docstring Delsarte.Johnson.sum_sq_inclusion_ge}
+{docstring Delsarte.Johnson.inclusion_mulVec_injective}
+{docstring Delsarte.Johnson.rank_incl}
+
+So $`C_r` has rank $`\binom{v}{r}`. Since
+$`C_r = \sum_{i \le r} \rho_{r,i} E_i` with every coefficient nonzero, its range
+is the range of the projection $`E_0 + \cdots + E_r`, whose rank is its trace
+$`\mu_0 + \cdots + \mu_r`. Taking differences gives (4.32), and the general
+relation $`\mu_i P_k(i) = v_k Q_i(k)` gives the second eigenmatrix.
+
+{docstring Delsarte.Johnson.sum_multiplicity_eq}
+{docstring Delsarte.Johnson.eigenmatrices}
+
+# Designs: Theorem 4.7
+
+A classical $`\tau`-design $`S_\lambda(\tau, n, v)` is a set $`Y` of
+$`n`-subsets such that every $`\tau`-subset lies in exactly $`\lambda` members of
+$`Y`. The count is the $`\xi` entry of $`A_\tau^{\mathsf T} \phi_Y`. If $`Y`
+is a $`\{1, \ldots, \tau\}`-design, only the principal term of
+$`C_\tau \phi_Y = \sum_i \rho_{\tau,i} E_i \phi_Y` survives, so
+$`A_\tau (A_\tau^{\mathsf T} \phi_Y)` is constant, and Kantor's theorem makes
+$`A_\tau^{\mathsf T} \phi_Y` constant. Conversely, a constant
+$`A_\tau^{\mathsf T} \phi_Y` makes $`C_\tau \phi_Y` constant. Every
+non-principal idempotent kills it, and $`\rho_{\tau,k} \neq 0` for $`k \le \tau`.
+
+{docstring Delsarte.Johnson.inclusion_transpose_mulVec}
+{docstring Delsarte.Johnson.isDesign_iff}
+{docstring Delsarte.Johnson.exists_numbering_isDesign_iff}
+
+The rational certificate in {ref "certificates"}[the certificates chapter] uses
+the Eberlein matrix of $`J(5, 12)` as an explicitly specified matrix. Theorem 4.6
+identifies it with the second eigenmatrix of the scheme constructed here.
+
+{docstring Delsarte.Johnson.Q_eq_johnsonQ}

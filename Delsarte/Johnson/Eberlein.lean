@@ -445,11 +445,12 @@ theorem P_eq_sum_inclEigenvalue (j k : Fin (n + 1)) :
       zero_mul]
   · simp
 
-/-- **Original Theorem 4.6, first eigenmatrix.** For `2n ≤ v`, the primitive idempotents
-of `J(n, v)` can be numbered so that the principal one is `0` and
-`P_k(i) = E_k(i)`, the Eberlein number (4.33). -/
-theorem exists_P_eq_eberlein :
+/-- The numbering of the primitive idempotents of `J(n, v)` by the least nonzero
+eigenvalue index: the principal idempotent is `0`, the `i`th idempotent has eigenvalue
+`ρ_{r,i}` on `C_r` (4.29), and `P_k(i) = E_k(i)`. -/
+theorem exists_numbering :
     ∃ σ : Equiv.Perm (Fin (n + 1)), σ 0 = 0 ∧
+      (∀ i : Fin (n + 1), ∀ r ≤ n, inclEigenvalue hn D r (σ i) = rho n (Fintype.card α) r i) ∧
       ∀ i k : Fin (n + 1), D.P (σ i) k = eberlein n (Fintype.card α) k i := by
   classical
   have hchar : ∀ j : Fin (n + 1), ∃ i : Fin (n + 1),
@@ -483,11 +484,23 @@ theorem exists_P_eq_eberlein :
     split_ifs at hne with h0
     · exact Fin.ext (by simp only [Fin.val_zero]; omega)
     · exact absurd rfl hne
-  refine ⟨(Equiv.ofBijective f hbij).symm, ?_, fun i k => ?_⟩
+  have hσ : ∀ i, f ((Equiv.ofBijective f hbij).symm i) = i := fun i =>
+    Equiv.ofBijective_apply_symm_apply f hbij i
+  refine ⟨(Equiv.ofBijective f hbij).symm, ?_, fun i r hr => ?_, fun i k => ?_⟩
   · rw [Equiv.symm_apply_eq]; exact hf0.symm
+  · rw [hf _ r hr, hσ]
   · rw [hP]
     congr
     exact Equiv.ofBijective_apply_symm_apply f hbij i
+
+/-- **Original Theorem 4.6, first eigenmatrix.** For `2n ≤ v`, the primitive idempotents
+of `J(n, v)` can be numbered so that the principal one is `0` and
+`P_k(i) = E_k(i)`, the Eberlein number (4.33). -/
+theorem exists_P_eq_eberlein :
+    ∃ σ : Equiv.Perm (Fin (n + 1)), σ 0 = 0 ∧
+      ∀ i k : Fin (n + 1), D.P (σ i) k = eberlein n (Fintype.card α) k i := by
+  obtain ⟨σ, h0, -, hP⟩ := exists_numbering hn D
+  exact ⟨σ, h0, hP⟩
 
 end Scheme
 
