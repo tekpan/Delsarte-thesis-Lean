@@ -2,6 +2,7 @@ import VersoManual
 import DelsarteBook.References
 import DelsarteBook.AssociationSchemes
 import DelsarteBook.Spectral
+import DelsarteBook.Partitions
 import DelsarteBook.Distributions
 import DelsarteBook.Subsets
 import DelsarteBook.Bounds
@@ -74,6 +75,7 @@ that it builds with the pinned toolchain alone; it does not import either projec
 
 {include 1 DelsarteBook.AssociationSchemes}
 {include 1 DelsarteBook.Spectral}
+{include 1 DelsarteBook.Partitions}
 {include 1 DelsarteBook.Distributions}
 {include 1 DelsarteBook.Subsets}
 {include 1 DelsarteBook.Bounds}

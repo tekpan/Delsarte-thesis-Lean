@@ -6,9 +6,11 @@
     "declarations": [
       "Delsarte.AssociationScheme.adjacency_mul",
       "Delsarte.AssociationScheme.adjacency_commute",
-      "Delsarte.AssociationScheme.adjacency_linearIndependent"
+      "Delsarte.AssociationScheme.adjacency_linearIndependent",
+      "Delsarte.isScheme_iff_algebra",
+      "Delsarte.AssociationScheme.ofAlgebra"
     ],
-    "note": "Forward adjacency identities and linear independence; the converse and full algebra characterization remain pending."
+    "note": "Both directions for relations satisfying A1 and A2: the relations form a scheme if and only if the real span of the adjacency matrices is a commutative algebra. Deriving A2 from normality of the algebra, as in the thesis, is pending."
   },
   {
     "result": "2.2",
@@ -53,23 +55,32 @@
   {
     "result": "2.5",
     "title": "Dimension of a matrix partition",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.MatrixPartition.card_le_card_values",
+      "Delsarte.MatrixPartition.blockIdem_eq_sum"
+    ],
+    "note": "For real matrices S with S S transpose = S transpose S = |X| I and a partition into nonempty blocks. The complex case is pending."
   },
   {
     "result": "2.6",
     "title": "A scheme gives a regular symmetric partition",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.partition_of_scheme",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.toMatrix"
+    ],
+    "note": "For symmetric schemes and the real orthogonal matrix assembled from a spectral frame: the partition is symmetric of type (n, n) and its relations are those of the scheme. Regularity is the valency property. The complex case is pending."
   },
   {
     "result": "2.7",
     "title": "Converse partition construction",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.MatrixPartition.exists_scheme",
+      "Delsarte.MatrixPartition.sum_value"
+    ],
+    "note": "For real matrices: a symmetric partition of type (n, n) into nonempty blocks gives a symmetric association scheme whose Bose-Mesner algebra contains every block idempotent. The complex case is pending."
   },
   {
     "result": "2.8",
