@@ -173,7 +173,8 @@
     "declarations": [
       "Delsarte.AssociationScheme.clique_coclique_bound",
       "Delsarte.AssociationScheme.CanonicalSpectralData.clique_coclique_bound",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.sum_transform_mul_transform_div"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.sum_transform_mul_transform_div",
+      "Delsarte.Hamming.hamming_bound"
     ],
     "note": "The product of the sizes of an M-clique and an N-clique is at most the number of points when M and N meet only in 0, for symmetric schemes."
   },
@@ -336,9 +337,11 @@
     "title": "Hamming bound and the Lloyd condition",
     "status": "partial",
     "declarations": [
-      "Delsarte.Code.packing_bound"
+      "Delsarte.Code.packing_bound",
+      "Delsarte.Hamming.hamming_bound",
+      "Delsarte.Hamming.card_ball"
     ],
-    "note": "Geometric disjoint-ball counting; the closed volume, spectral LP certificate, and Lloyd condition remain pending."
+    "note": "Part (i) for the Hamming scheme: the closed-form Hamming bound, derived from the clique-coclique bound with the valencies of H(n,q); also the geometric disjoint-ball count. Part (i) for general metric schemes and the Lloyd condition of part (ii) are pending."
   },
   {
     "result": "5.8",

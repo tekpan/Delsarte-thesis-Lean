@@ -25,5 +25,7 @@ public import Delsarte.Hamming.Spectrum
 public import Delsarte.Hamming.LPBound
 public import Delsarte.Hamming.OrthogonalArray
 public import Delsarte.Hamming.MacWilliams
+public import Delsarte.Hamming.SpherePacking
+public import Delsarte.Johnson.Scheme
 
 @[expose] public section

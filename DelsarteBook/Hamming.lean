@@ -1,5 +1,6 @@
 import VersoManual
 import Delsarte.Hamming.OrthogonalArray
+import Delsarte.Hamming.SpherePacking
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -190,6 +191,18 @@ example (C : Finset (Fin 13 → Fin 2))
 
 *Exercise.* Change the certificate so that one of the inequalities fails and
 observe which step of the proof the kernel rejects.
+
+# The Hamming bound, the Delsarte way
+
+The clique–coclique bound of {ref "subsets"}[the previous chapter] gives the
+sphere-packing bound with no geometry beyond the triangle inequality. A code of
+minimum distance $`2e + 1` uses only the relations $`M = \{0, 2e+1, \dots, n\}`;
+a Hamming ball of radius $`e` uses only $`M' = \{0, 1, \dots, 2e\}`. These meet
+only in $`0`, so $`|C| \cdot |B_e| \le q^n`, and the valency formula evaluates the
+size of the ball (original (5.18)).
+
+{docstring Delsarte.Hamming.card_ball}
+{docstring Delsarte.Hamming.hamming_bound}
 
 # Orthogonal arrays
 

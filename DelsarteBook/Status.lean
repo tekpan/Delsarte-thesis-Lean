@@ -202,7 +202,7 @@ mathematical assertion in the dissertation.
 *
   * 5.7: Hamming bound and the Lloyd condition
   * Partial
-  * Geometric disjoint-ball counting; the closed volume, spectral LP certificate, and Lloyd condition remain pending.
+  * Part (i) for the Hamming scheme: the closed-form Hamming bound, derived from the clique-coclique bound with the valencies of H(n,q); also the geometric disjoint-ball count. Part (i) for general metric schemes and the Lloyd condition of part (ii) are pending.
 *
   * 5.8: Distribution of a perfect code
   * Pending
