@@ -8,7 +8,7 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-53 are verified, 15 are proved in an explicitly stated special case or partial form
+61 are verified, 7 are proved in an explicitly stated special case or partial form
 (mostly: for symmetric schemes), and 1 is pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 

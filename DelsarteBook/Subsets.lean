@@ -3,6 +3,7 @@ import Delsarte.AssociationScheme.Subsets
 import Delsarte.AssociationScheme.CharacteristicMatrices
 import Delsarte.AssociationScheme.OptimalPrograms
 import Delsarte.StrongDuality
+import Delsarte.AssociationScheme.Complex.Subsets
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -182,3 +183,36 @@ columns, so that $`\| H_i^T H_i - |Y| I \|^2` collapses to the remaining terms.
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.card_col}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_eq_zero_iff}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_self_eq_iff}
+
+# Chapter 3 without symmetry
+
+Every result above also holds for commutative schemes that are not symmetric.
+The primitive idempotents are then complex Hermitian matrices, and $`Q` is a
+complex matrix. The inner distribution is still real, and so is its transform
+$`(aQ)_k = |X| \chi^* E_k \chi / |Y|`. This number is nonnegative because
+$`E_k` is positive semidefinite.
+
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.transform_nonneg}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.transform_eq_zero_iff}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.outer_gram}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.rank_outerDistribution}
+
+The bounds on programs use $`\|P_k(i)\| \le v_i` and $`\|Q_i(k)\| \le \mu_k`,
+taking real parts in the identity $`\sum_k (bQ)_k (v_i - P_k(i)) = |X| (v_i - b_i)`.
+
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.program_Q_le_valency}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.program_P_le_multiplicity}
+
+The Elias count only needs the number of points in relation $`i` to a fixed
+point, which is the valency of the inverse relation, and so equals $`v_i`.
+
+{docstring Delsarte.AssociationScheme.elias_general}
+
+The clique–coclique bound pairs $`aQ` with the conjugate of $`bQ`, using
+$`\mu_k P_i(k) = v_i \overline{Q_k(i)}`.
+
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.sum_transform_mul_star_div}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.clique_coclique_bound}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.isDesign_iff_projection}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.design_isProgram}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.design_bound}

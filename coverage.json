@@ -148,34 +148,39 @@
   {
     "result": "3.1",
     "title": "Outer-distribution Gram matrix",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.outer_gram",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.outer_gram_apply"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.outer_gram_apply",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.outer_gram"
     ],
-    "note": "The Gram identity for the outer distribution matrix, for symmetric schemes."
+    "note": "Bᴴ B equals the size of Y over the size of X times Pᴴ Δ P with Δ the transformed inner distribution, for every commutative scheme (complex P); the symmetric real form is also proved."
   },
   {
     "result": "3.2",
     "title": "Rank of the outer distribution",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.rank_outerDistribution",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.norm_sq_outer_mul_Q"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.norm_sq_outer_mul_Q",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.rank_outerDistribution"
     ],
-    "note": "rank B = number of nonzero transformed inner-distribution entries, for symmetric schemes."
+    "note": "The rank of the outer distribution matrix, taken over the complex numbers, is the number of nonzero transformed inner-distribution entries, for every commutative scheme; the symmetric real form is also proved."
   },
   {
     "result": "3.3",
     "title": "Nonnegative transformed distribution and zero criteria",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.innerDistribution_transform_nonneg",
       "Delsarte.AssociationScheme.innerDistribution_transform_zero_iff",
       "Delsarte.Hamming.innerDistribution_krawtchouk_nonneg",
-      "Delsarte.AssociationScheme.constructed_transform_nonneg"
+      "Delsarte.AssociationScheme.constructed_transform_nonneg",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.transform_nonneg",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.transform_eq_zero_iff",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.transform_eq"
     ],
-    "note": "Nonnegativity of the transformed inner distribution and the projection zero criterion; for symmetric schemes the spectral data are constructed, so no extra input remains. The complex case is pending."
+    "note": "For every commutative scheme the transformed inner distribution with the complex second eigenmatrix is a nonnegative real number, and it vanishes exactly when the primitive idempotent annihilates the characteristic vector."
   },
   {
     "result": "3.4",
@@ -198,12 +203,14 @@
   {
     "result": "3.5",
     "title": "Boundedness of primal programs",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.program_Q_le_valency",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.program_P_le_multiplicity"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.program_P_le_multiplicity",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.program_Q_le_valency",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.program_P_le_multiplicity"
     ],
-    "note": "Every program is bounded entrywise by the valencies (and dually by the multiplicities), for symmetric schemes."
+    "note": "Every program is bounded entrywise by the valencies (and dually by the multiplicities), for every commutative scheme, using the norm bounds on the complex eigenmatrices."
   },
   {
     "result": "3.6",
@@ -220,13 +227,16 @@
   {
     "result": "3.7",
     "title": "Elias averaging",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.elias",
       "Delsarte.AssociationScheme.card_crown",
-      "Delsarte.AssociationScheme.sum_card_inter_crown"
+      "Delsarte.AssociationScheme.sum_card_inter_crown",
+      "Delsarte.AssociationScheme.elias_general",
+      "Delsarte.AssociationScheme.sum_card_inter_crown_general",
+      "Delsarte.AssociationScheme.card_relation_to"
     ],
-    "note": "The Elias averaging argument over crowns, proved for symmetric schemes."
+    "note": "The Elias averaging argument over crowns, for every association scheme."
   },
   {
     "result": "3.8",
@@ -244,36 +254,41 @@
   {
     "result": "3.9",
     "title": "Clique-coclique product bound",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.clique_coclique_bound",
       "Delsarte.AssociationScheme.CanonicalSpectralData.clique_coclique_bound",
       "Delsarte.AssociationScheme.CanonicalSpectralData.sum_transform_mul_transform_div",
-      "Delsarte.Hamming.hamming_bound"
+      "Delsarte.Hamming.hamming_bound",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.clique_coclique_bound",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.sum_transform_mul_star_div"
     ],
-    "note": "The product of the sizes of an M-clique and an N-clique is at most the number of points when M and N meet only in 0, for symmetric schemes."
+    "note": "The product of the sizes of an M-clique and an N-clique is at most the number of points when M and N meet only in 0, for every commutative scheme."
   },
   {
     "result": "3.10",
     "title": "Projection characterization of designs",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.isDesign_iff_projection",
-      "Delsarte.AssociationScheme.constructed_design_iff"
+      "Delsarte.AssociationScheme.constructed_design_iff",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.isDesign_iff_projection"
     ],
-    "note": "Projection characterization for any spectral data, and for symmetric schemes with the minimal projections constructed from the scheme axioms. The complex case is pending."
+    "note": "Projection characterization of designs for every commutative scheme, with the complex primitive idempotents constructed from the scheme axioms."
   },
   {
     "result": "3.11",
     "title": "The design LP bound",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.design_isProgram",
       "Delsarte.AssociationScheme.constructed_design_isProgram",
       "Delsarte.AssociationScheme.design_bound",
-      "Delsarte.AssociationScheme.designDistribution"
+      "Delsarte.AssociationScheme.designDistribution",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.design_isProgram",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.design_bound"
     ],
-    "note": "For a T-design the normalized transformed distribution is a program of (P, N minus T) with objective |X|/|Y|, giving the design LP bound in dual-certificate form; proved for symmetric schemes."
+    "note": "For a T-design the normalized transformed distribution is a program of (P, N minus T) with objective the size of X over the size of Y, and the design LP bound in dual-certificate form, for every commutative scheme."
   },
   {
     "result": "3.12",

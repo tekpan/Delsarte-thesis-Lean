@@ -71,48 +71,48 @@ mathematical assertion in the dissertation.
   * Current scope
 *
   * 3.1: Outer-distribution Gram matrix
-  * Partial
-  * The Gram identity for the outer distribution matrix, for symmetric schemes.
+  * Verified
+  * Bᴴ B equals the size of Y over the size of X times Pᴴ Δ P with Δ the transformed inner distribution, for every commutative scheme (complex P); the symmetric real form is also proved.
 *
   * 3.2: Rank of the outer distribution
-  * Partial
-  * rank B = number of nonzero transformed inner-distribution entries, for symmetric schemes.
+  * Verified
+  * The rank of the outer distribution matrix, taken over the complex numbers, is the number of nonzero transformed inner-distribution entries, for every commutative scheme; the symmetric real form is also proved.
 *
   * 3.3: Nonnegative transformed distribution and zero criteria
-  * Partial
-  * Nonnegativity of the transformed inner distribution and the projection zero criterion; for symmetric schemes the spectral data are constructed, so no extra input remains. The complex case is pending.
+  * Verified
+  * For every commutative scheme the transformed inner distribution with the complex second eigenmatrix is a nonnegative real number, and it vanishes exactly when the primitive idempotent annihilates the characteristic vector.
 *
   * 3.4: Strong LP duality and complementary slackness
   * Verified
   * Complete. Weak duality, existence of a maximal program by compactness, existence of a minimal dual program and equality of the extremal values via Farkas lemma, and part (ii): two programs have equal value if and only if the complementary slackness conditions hold. Specialised to the P and Q problems of a scheme.
 *
   * 3.5: Boundedness of primal programs
-  * Partial
-  * Every program is bounded entrywise by the valencies (and dually by the multiplicities), for symmetric schemes.
+  * Verified
+  * Every program is bounded entrywise by the valencies (and dually by the multiplicities), for every commutative scheme, using the norm bounds on the complex eigenmatrices.
 *
   * 3.6: Optimal dual coefficients
   * Verified
   * Proved for every pair of primal and dual programs of equal value, for both P (intersection numbers) and Q (Krein parameters), in symmetric schemes. By strong duality, every maximal program and minimal dual program have equal value, so the hypothesis covers all extremal pairs.
 *
   * 3.7: Elias averaging
-  * Partial
-  * The Elias averaging argument over crowns, proved for symmetric schemes.
+  * Verified
+  * The Elias averaging argument over crowns, for every association scheme.
 *
   * 3.8: The clique LP bound
   * Verified
   * The dual-certificate LP bound, unconditional for symmetric schemes, and the optimal form: an M-clique has at most g(Q, M) points, the common extremal value of the problem and its dual. Specialised to codes in H(n,q) with the Krawtchouk eigenmatrix, including the length-13, distance-5 example (at most 64 words).
 *
   * 3.9: Clique-coclique product bound
-  * Partial
-  * The product of the sizes of an M-clique and an N-clique is at most the number of points when M and N meet only in 0, for symmetric schemes.
+  * Verified
+  * The product of the sizes of an M-clique and an N-clique is at most the number of points when M and N meet only in 0, for every commutative scheme.
 *
   * 3.10: Projection characterization of designs
-  * Partial
-  * Projection characterization for any spectral data, and for symmetric schemes with the minimal projections constructed from the scheme axioms. The complex case is pending.
+  * Verified
+  * Projection characterization of designs for every commutative scheme, with the complex primitive idempotents constructed from the scheme axioms.
 *
   * 3.11: The design LP bound
-  * Partial
-  * For a T-design the normalized transformed distribution is a program of (P, N minus T) with objective |X|/|Y|, giving the design LP bound in dual-certificate form; proved for symmetric schemes.
+  * Verified
+  * For a T-design the normalized transformed distribution is a program of (P, N minus T) with objective the size of X over the size of Y, and the design LP bound in dual-certificate form, for every commutative scheme.
 *
   * 3.12: Characteristic-matrix design criterion
   * Verified

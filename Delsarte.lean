@@ -64,5 +64,6 @@ public import Delsarte.StrongDuality
 public import Delsarte.Hamming.RestrictedScheme
 public import Delsarte.Hamming.CosetScheme
 public import Delsarte.AssociationScheme.TranslationDuality
+public import Delsarte.AssociationScheme.Complex.Subsets
 
 @[expose] public section
