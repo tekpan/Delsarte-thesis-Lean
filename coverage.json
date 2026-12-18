@@ -522,23 +522,26 @@
   {
     "result": "5.20",
     "title": "Annihilator matrix identity and absolute bound",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
-      "Delsarte.AssociationScheme.CanonicalSpectralData.absolute_bound",
-      "Delsarte.PolynomialTheory.annihilator_kernel"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.exists_idempotent_comb",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.sum_charMat_mul_transpose",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.absolute_bound"
     ],
-    "note": "The absolute bound |Y| at most mu(0) + ... + mu(s) is proved for every subset of a Q-polynomial scheme, by the rank argument applied to the restricted primitive idempotents. The identity (5.44) appears only inside that proof, in idempotent form."
+    "note": "The identity (5.44), Gs Gamma Gs transposed = |Y| I, for the annihilator polynomial normalized by alpha(0) = |Y|, and the absolute bound |Y| at most mu(0) + ... + mu(s), by a rank argument on the restricted primitive idempotents."
   },
   {
     "result": "5.21",
     "title": "Tight designs and equality",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.rao_wilson",
       "Delsarte.AssociationScheme.CanonicalSpectralData.absolute_bound",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.tight_of_rao_wilson_eq"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.tight_of_rao_wilson_eq",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.gramOrth_of_absolute_eq",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.isDesign_of_absolute_eq"
     ],
-    "note": "Both inequalities are proved. Equality in the Rao-Wilson bound implies s = e, equality in the absolute bound, and the Wilson condition. The converse implication is pending."
+    "note": "Both inequalities are proved. Equality in the Rao-Wilson bound implies s = e, equality in the absolute bound, and that the Wilson polynomial vanishes at the e nodes of the classes occurring in Y. Conversely, equality in the absolute bound makes the square matrix Gs orthogonal, so Y is a 2s-design attaining the Rao-Wilson bound."
   },
   {
     "result": "5.22",

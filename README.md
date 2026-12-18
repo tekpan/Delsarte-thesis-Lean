@@ -8,7 +8,7 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-21 are verified, 26 are proved in an explicitly stated special case or partial form
+23 are verified, 24 are proved in an explicitly stated special case or partial form
 (mostly: for symmetric schemes), and 22 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
@@ -60,7 +60,8 @@ of truth; the textbook's coverage chapter is generated from it.
 - Q-polynomial schemes are characterized by the Krein conditions (Theorem 5.16).
 - Designs in Q-polynomial schemes: the maximum strength is read off the
   characteristic matrices (Theorem 5.18), the Rao–Wilson bound (Theorem 5.19), the
-  absolute bound `|Y| ≤ μ_0 + ⋯ + μ_s` (5.20), and tight designs (5.21, first half).
+  absolute bound `|Y| ≤ μ_0 + ⋯ + μ_s` with the identity (5.44) (5.20), and the
+  characterization of tight designs by equality in either bound (5.21).
 
 ## Versions
 
