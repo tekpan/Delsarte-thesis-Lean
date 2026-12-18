@@ -1,6 +1,7 @@
 module
 public import Delsarte.PolynomialSchemes.Designs
 public import Delsarte.PolynomialSchemes.QPolynomial
+public import Delsarte.PolynomialSchemes.SumPolynomials
 public import Delsarte.AssociationScheme.CharacteristicMatrices
 
 @[expose] public section
@@ -29,6 +30,10 @@ Two more results of Section 5.3 follow from the same tools: the leading componen
 the annihilator polynomial of a `t`-design of degree `s` are `α_0 = ⋯ = α_{t-s} = 1`
 (original Theorem 5.23(i), `annihilator_coeff_eq_one`), and a design with `t ≥ s - 1`
 is regular (original Theorem 5.24, `design_regular`).
+
+Finally, the zeros of the Wilson polynomial and their Christoffel numbers
+(`Delsarte.PolynomialSchemes.SumPolynomials`) determine the inner distribution of a
+tight design (original Theorem 5.22, `tight_distribution`).
 
 The proof combines original Theorem 3.15 (`charMat_mul_eq_zero_iff`,
 `charMat_mul_self_eq_iff`) with the Krein conditions of Theorem 5.16:
@@ -440,6 +445,154 @@ theorem design_regular (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
       · rw [hsupp i hi, zero_mul]
     · simp
   · exact hsupp v hv
+
+theorem wilson_eq_sumPoly (pres : D.QPolynomial) (e : ℕ) :
+    D.wilson pres e = pres.sumPoly e :=
+  rfl
+
+/-- The orthogonality relation of the second eigenmatrix in the form used by the
+abstract theory: `Σ_i v_i Q_m(i) Q_l(i) = |X| Q_m(0) δ_{ml}`. -/
+theorem orthogonal_Q (m l : Fin (n + 1)) :
+    ∑ i, (S.valency i : ℝ) * D.Q i m * D.Q i l =
+      if m = l then (Fintype.card X : ℝ) * D.Q 0 m else 0 := by
+  rw [D.sum_valency_mul_Q_mul_Q m l, D.Q_principal]
+
+/-- **Original Theorem 5.3** for a Q-polynomial scheme: the Wilson polynomial `Ψ_e`,
+`e < n`, has `e` distinct zeros, strictly inside the range of `z_1, …, z_n`. -/
+theorem wilson_roots (pres : D.QPolynomial) (e : ℕ) (he : e < n) :
+    Multiset.card (D.wilson pres e).roots = e ∧ (D.wilson pres e).roots.Nodup ∧
+      ∀ r ∈ (D.wilson pres e).roots,
+        (∃ i, i ≠ 0 ∧ pres.node i < r) ∧ ∃ j, j ≠ 0 ∧ r < pres.node j :=
+  pres.sumPoly_roots _ _ D.orthogonal_Q (fun i _ => by exact_mod_cast S.valency_pos i) e he
+
+/-- **Original Theorem 5.4** for a Q-polynomial scheme: Gaussian quadrature on the
+zeros of the Wilson polynomial, for the weight `z_i v_i`. -/
+theorem wilson_quadrature (pres : D.QPolynomial) (e : ℕ) (he : e < n)
+    (f : ℝ[X]) (hf : f.natDegree < 2 * e) :
+    ∑ x ∈ (D.wilson pres e).roots.toFinset,
+      christoffel (fun i : Fin n => pres.node i.succ)
+        (fun i => pres.node i.succ * (S.valency i.succ : ℝ))
+        (D.wilson pres e).roots.toFinset x * f.eval x =
+      ∑ i : Fin n, pres.node i.succ * (S.valency i.succ : ℝ) * f.eval (pres.node i.succ) :=
+  (pres.sumPoly_quadrature _ _ D.orthogonal_Q
+    (fun i _ => by exact_mod_cast S.valency_pos i) e he).1 f hf
+
+/-- **Original Theorem 5.22 (inner distribution of a tight design).** Let `Y` be a
+tight design of order `e` (a `2e`-design with `|Y| = μ_0 + ⋯ + μ_e`, `2e < n`) in a
+Q-polynomial scheme. Let `w_x` be the Christoffel numbers of the zeros of the Wilson
+polynomial `Ψ_e` for the weight `z_i v_i`. Then every zero of `Ψ_e` is a node `z_i`
+with `a_i ≠ 0`, and for `i ≠ 0`, `a_i = |X|⁻¹ Ψ_e(0) z_i⁻¹ w_{z_i}` when `Ψ_e(z_i) = 0`,
+and `a_i = 0` otherwise. -/
+theorem tight_distribution (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
+    (e : ℕ) (he : 2 * e < n) (hY : S.IsDesign D.toSpectralData Y (strengthSet (2 * e)))
+    (htight : ∑ k ∈ ball (n := n) e, D.multiplicity k = Y.card) :
+    (∀ r ∈ (D.wilson pres e).roots,
+      ∃ i, i ≠ 0 ∧ S.innerDistribution Y i ≠ 0 ∧ pres.node i = r) ∧
+    ∀ i : Fin (n + 1), i ≠ 0 →
+      S.innerDistribution Y i =
+        if (D.wilson pres e).eval (pres.node i) = 0 then
+          (Fintype.card X : ℝ)⁻¹ * (D.wilson pres e).eval 0 * (pres.node i)⁻¹ *
+            christoffel (fun i : Fin n => pres.node i.succ)
+              (fun i => pres.node i.succ * (S.valency i.succ : ℝ))
+              (D.wilson pres e).roots.toFinset (pres.node i)
+        else 0 := by
+  classical
+  set a := S.innerDistribution Y with ha_def
+  have hXc : (Fintype.card X : ℝ) ≠ 0 := S.card_ne_zero_real
+  have hYc : (Y.card : ℝ) ≠ 0 := by exact_mod_cast hne.card_ne_zero
+  obtain ⟨hroot, hdeg, -⟩ := D.tight_of_rao_wilson_eq pres Y hne e he.le hY htight
+  have hval : ∀ i, i ≠ 0 → (pres.sumPoly e).eval (pres.node i) = 0 ∨ a i = 0 := by
+    intro i hi
+    by_cases h : a i = 0
+    · exact Or.inr h
+    · exact Or.inl (hroot i hi h)
+  -- the design conditions in polynomial form
+  have hv : ∀ l, ∑ i, (S.valency i : ℝ) * D.Q i l =
+      if l = 0 then (Fintype.card X : ℝ) else 0 := by
+    intro l
+    have h := D.orthogonal_Q 0 l
+    simp only [D.Q_zero, mul_one] at h
+    rw [h]
+    by_cases hl : l = 0 <;> simp [hl, eq_comm]
+  have ha : ∀ l, l ≠ 0 → l.val ≤ 2 * e → ∑ i, a i * D.Q i l = 0 := by
+    intro l hl0 hl
+    exact hY l (by simp [strengthSet, Nat.one_le_iff_ne_zero.mpr fun h => hl0 (Fin.ext h), hl])
+  have hd : ∀ l : Fin (n + 1), l.val ≤ 2 * e →
+      ∑ i, (a i - Y.card / Fintype.card X * S.valency i) * D.Q i l = 0 := by
+    intro l hl
+    simp only [sub_mul, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum, hv]
+    by_cases hl0 : l = 0
+    · subst hl0
+      simp only [D.Q_zero, mul_one, ite_true]
+      rw [ha_def, S.sum_innerDistribution Y hne]
+      field_simp
+      ring
+    · simp only [hl0, ite_false, mul_zero, sub_zero]
+      exact ha l hl0 hl
+  have hq0 : ∀ f : ℝ[X], f.natDegree < 2 * e →
+      ∑ i : Fin n, a i.succ * pres.node i.succ * f.eval (pres.node i.succ) =
+        Y.card / Fintype.card X *
+          ∑ i : Fin n, pres.node i.succ * (S.valency i.succ : ℝ) * f.eval (pres.node i.succ) := by
+    intro f hf
+    have h := pres.sum_mul_node_mul_eq_zero _ (2 * e) he.le hd f hf
+    rw [← sub_eq_zero, ← h, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  set β : Fin n → ℝ := fun i => Fintype.card X / Y.card * (a i.succ * pres.node i.succ)
+    with hβdef
+  have hβ : ∀ i, β i ≠ 0 → (pres.sumPoly e).eval (pres.node i.succ) = 0 := by
+    intro i hi
+    rcases hval i.succ (Fin.succ_ne_zero i) with h | h
+    · exact h
+    · simp [hβdef, h] at hi
+  have hq : ∀ f : ℝ[X], f.natDegree < 2 * e →
+      ∑ i, β i * f.eval (pres.node i.succ) =
+        ∑ i : Fin n, pres.node i.succ * (S.valency i.succ : ℝ) * f.eval (pres.node i.succ) := by
+    intro f hf
+    have h := hq0 f hf
+    calc ∑ i, β i * f.eval (pres.node i.succ)
+        = Fintype.card X / Y.card *
+            ∑ i : Fin n, a i.succ * pres.node i.succ * f.eval (pres.node i.succ) := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun i _ => by simp only [hβdef]; ring
+      _ = _ := by rw [h]; field_simp
+  have hω : ∀ i : Fin (n + 1), i ≠ 0 → 0 < (S.valency i : ℝ) :=
+    fun i _ => by exact_mod_cast S.valency_pos i
+  have hΨ0 : (D.wilson pres e).eval 0 = Y.card := by
+    rw [← pres.node_zero, D.wilson_eval, ← htight]
+    exact Finset.sum_congr rfl fun k _ => D.Q_principal k
+  refine ⟨fun r hr => ?_, fun i hi => ?_⟩
+  · -- the `e` nodes of the classes in `Y` are all the zeros of `Ψ_e`
+    obtain ⟨h1, h2, -⟩ := pres.sumPoly_roots _ _ D.orthogonal_Q hω e (by omega)
+    set M := degreeSet (S := S) Y
+    have hM : #M = e := hdeg
+    have hsub : M.image pres.node ⊆ (pres.sumPoly e).roots.toFinset := by
+      intro x hx
+      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
+      simp only [M, degreeSet, Finset.mem_filter, Finset.mem_univ, true_and] at hi
+      rw [Multiset.mem_toFinset, mem_roots (pres.sumPoly_ne_zero e (by omega))]
+      exact hroot i hi.1 hi.2
+    have hcard : #((pres.sumPoly e).roots.toFinset) ≤ #(M.image pres.node) := by
+      rw [Finset.card_image_of_injective _ pres.node_injective, hM,
+        Multiset.toFinset_card_of_nodup h2, h1]
+    have heq := Finset.eq_of_subset_of_card_le hsub hcard
+    have hr' : r ∈ M.image pres.node := by
+      rw [heq, Multiset.mem_toFinset]
+      exact hr
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hr'
+    simp only [M, degreeSet, Finset.mem_filter, Finset.mem_univ, true_and] at hi
+    exact ⟨i, hi.1, hi.2, rfl⟩
+  · obtain ⟨j, rfl⟩ := Fin.exists_succ_eq.mpr hi
+    have h := pres.eq_christoffel _ _ D.orthogonal_Q hω e (by omega) β hβ hq j
+    have hz := (pres.node_pos _ (Fin.succ_ne_zero j)).ne'
+    rw [hΨ0, wilson_eq_sumPoly]
+    split_ifs at h ⊢ with hr
+    · rw [← h, hβdef]
+      field_simp
+    · rw [hβdef] at h
+      simp only at h
+      rcases mul_eq_zero.mp h with h' | h'
+      · exact absurd h' (div_ne_zero hXc hYc)
+      · exact (mul_eq_zero.mp h').resolve_right hz
 
 end CanonicalSpectralData
 end

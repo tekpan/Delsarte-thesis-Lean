@@ -342,25 +342,41 @@
     "title": "Sum-polynomial orthogonality",
     "status": "verified",
     "declarations": [
+      "Delsarte.PolynomialTheory.Presentation.sum_mul_sumPoly_mul",
+      "Delsarte.PolynomialTheory.Presentation.sumPoly_orthogonal",
+      "Delsarte.PolynomialTheory.Presentation.sumPoly_norm",
       "Delsarte.AssociationScheme.CanonicalSpectralData.sum_multiplicity_mul_lloyd_mul",
       "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_orthogonal",
       "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_norm"
     ],
-    "note": "The sum polynomials are orthogonal for the weight z times mu, with norms gamma times sigma squared, where gamma is minus the ratio of consecutive leading coefficients. Proved directly through the reproducing property of the sum polynomials rather than the recurrence sketched in the thesis."
+    "note": "For any polynomial presentation with orthogonal columns, so for P- and Q-polynomial schemes alike: the sum polynomials are orthogonal for the weight z times the column weight, with norms gamma times sigma squared, where gamma is minus the ratio of consecutive leading coefficients. Proved through the reproducing property of the sum polynomials rather than the recurrence sketched in the thesis."
   },
   {
     "result": "5.3",
     "title": "Zeros of the sum polynomial",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.PolynomialTheory.roots_of_orthogonal",
+      "Delsarte.PolynomialTheory.Presentation.sumPoly_roots",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_roots",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.wilson_roots"
+    ],
+    "note": "A polynomial of degree e less than N, orthogonal for positive weights on N distinct nodes to all lower-degree polynomials, has e distinct real zeros strictly between the smallest and largest node. The proof counts root multiplicities at the nodes and uses the intermediate value theorem only for the root-free factor. Applied to the Lloyd and Wilson polynomials."
   },
   {
     "result": "5.4",
     "title": "Gaussian quadrature",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.PolynomialTheory.christoffel",
+      "Delsarte.PolynomialTheory.quadrature",
+      "Delsarte.PolynomialTheory.quadrature_unique",
+      "Delsarte.PolynomialTheory.christoffel_pos",
+      "Delsarte.PolynomialTheory.Presentation.sumPoly_quadrature",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_quadrature",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.wilson_quadrature"
+    ],
+    "note": "Gaussian quadrature of degree 2e - 1 on the zeros of the sum polynomial, with Christoffel numbers defined through the Lagrange basis of the zeros; they are positive and the unique solution. The expression (5.9) of the Christoffel numbers through the normalized sum polynomials is not formalized."
   },
   {
     "result": "5.5",
@@ -402,9 +418,12 @@
   {
     "result": "5.8",
     "title": "Distribution of a perfect code",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.PolynomialTheory.Presentation.regroup_eq_christoffel",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.perfect_distribution"
+    ],
+    "note": "The distance distribution of a perfect code of order e, with 2e less than n, in terms of the zeros of the Lloyd polynomial and their Christoffel numbers, exactly as in (5.23)."
   },
   {
     "result": "5.9",
@@ -546,9 +565,12 @@
   {
     "result": "5.22",
     "title": "Distribution of a tight design",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.PolynomialTheory.Presentation.eq_christoffel",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.tight_distribution"
+    ],
+    "note": "For a tight design of order e, with 2e less than n, every zero of the Wilson polynomial is a node of a class occurring in Y, and the inner distribution is given by (5.48) through the Christoffel numbers."
   },
   {
     "result": "5.23",
