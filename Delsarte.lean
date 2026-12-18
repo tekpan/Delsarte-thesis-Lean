@@ -24,6 +24,7 @@ public import Delsarte.Code.Hamming
 public import Delsarte.Code.Certificates
 public import Delsarte.Characters
 public import Delsarte.Polynomial
+public import Delsarte.PolynomialSchemes.Basic
 public import Delsarte.Hamming.Scheme
 public import Delsarte.Hamming.Krawtchouk
 public import Delsarte.Hamming.KrawtchoukRecurrence

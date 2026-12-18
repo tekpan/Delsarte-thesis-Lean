@@ -177,8 +177,8 @@ mathematical assertion in the dissertation.
   * Current scope
 *
   * 5.1: Orthogonal polynomials of a scheme
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For a presentation of P (resp. Q) on distinct nodes the polynomials are orthogonal for the weight mu (resp. v), with norms sigma(k) squared equal to |X| v(k) (resp. |X| mu(k)) and the normalization (5.4); both halves of the theorem are proved.
 *
   * 5.2: Sum-polynomial orthogonality
   * Pending
@@ -193,8 +193,8 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 5.5: The MacWilliams parameter inequality
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Both halves: s(aQ) is at least the floor of t(a)/2 for P-polynomial schemes and s(aP) is at least the floor of t(a)/2 for Q-polynomial schemes, with t(a) at most n.
 *
   * 5.6: Metric characterization of P-polynomial schemes
   * Pending
@@ -202,7 +202,7 @@ mathematical assertion in the dissertation.
 *
   * 5.7: Hamming bound and the Lloyd condition
   * Partial
-  * Part (i) for the Hamming scheme: the closed-form Hamming bound, derived from the clique-coclique bound with the valencies of H(n,q); also the geometric disjoint-ball count. Part (i) for general metric schemes and the Lloyd condition of part (ii) are pending.
+  * Parts (i) and (ii) are proved for every P-polynomial scheme by the Lloyd-polynomial LP certificate and complementary slackness, for minimum distance above 2e with 2e at most n. The thesis states them for metric schemes; that these coincide with P-polynomial schemes is Theorem 5.6, still pending. The closed-form Hamming bound for H(n,q) is also proved.
 *
   * 5.8: Distribution of a perfect code
   * Pending
