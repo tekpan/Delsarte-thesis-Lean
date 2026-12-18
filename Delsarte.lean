@@ -46,6 +46,7 @@ public import Delsarte.Hamming.Duality
 public import Delsarte.Hamming.Cosets
 public import Delsarte.Hamming.SpherePacking
 public import Delsarte.Hamming.DualDistance
+public import Delsarte.Hamming.Perfect
 public import Delsarte.Johnson.Scheme
 
 @[expose] public section

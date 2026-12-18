@@ -4,6 +4,7 @@ import Delsarte.Hamming.MacWilliams
 import Delsarte.Hamming.DualDistance
 import Delsarte.Hamming.Duality
 import Delsarte.Hamming.Cosets
+import Delsarte.Hamming.Perfect
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -146,9 +147,23 @@ that never mentions the scheme.
 
 {docstring Delsarte.Hamming.isOrthogonalArray_iff_dual_weight}
 
+# Perfect codes and generalized Hadamard codes
+
+Corollary 6.4 turns tight designs into perfect codes (Theorem 6.5). Let $`Y` be
+an additive code of strength $`2e` and degree $`e`, a generalized Hadamard code of
+order $`e`. The dual code has minimum distance at least $`2e + 1`, and its external
+distance is the degree $`e` of $`Y^{\perp\perp} = Y`. The Hamming scheme is
+metric, so by Theorem 5.10 every word lies within distance $`e` of the dual code.
+Hence the dual is a perfect code of order $`e`.
+
+{docstring Delsarte.Hamming.scheme_isMetric}
+{docstring Delsarte.Hamming.dual_isPerfect_of_tight}
+
 The group isomorphism $`Y^\perp \cong X / Y` in Theorem 6.1, the
 existence of an inner product on every finite Abelian group, and the Golay
-classification remain pending.
+classification (Theorem 6.6) remain pending. The classification rests on the
+theorems of Lenstra, Tietäväinen and Pless, which are far outside this
+formalization.
 
 # Character sums and cosets of the dual code
 

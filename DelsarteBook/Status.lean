@@ -306,12 +306,12 @@ mathematical assertion in the dissertation.
   * Both halves, for additive codes over an Abelian group with an inner product. The external distance of Y equals the degree of the dual code. The strength half is stated for every tau: Y is a design for 1, ..., tau if and only if every nonzero dual word has weight greater than tau, which is equivalent to maximum strength = dual minimum distance - 1.
 *
   * 6.5: Perfect codes and additive tight designs
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * An additive code of strength 2e and degree e has a dual code whose distinct words are at distance greater than 2e and which covers every word within distance e, that is, a perfect code of order e. The proof combines Corollary 6.4, Theorem 6.1 and Theorem 5.10 for the metric Hamming scheme.
 *
   * 6.6: Perfect additive-code classification
   * Pending
-  * No complete Lean proof is claimed in this version.
+  * Not formalized. The proof relies on the theorems of Lenstra, Tietavainen and Pless, which are far outside the scope of this project.
 *
   * 6.7: Coset diagonalization
   * Pending
