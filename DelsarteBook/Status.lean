@@ -156,12 +156,12 @@ mathematical assertion in the dissertation.
   * A nonempty code is a design of H(n,q) for the index set 1, ..., tau if and only if it is an orthogonal array of strength tau (for tau at most n).
 *
   * 4.5: Johnson inclusion-matrix product
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * The matrices C r with entries (|x ∩ y| choose r), their expansion (4.22) in the adjacency matrices, and the product formula (4.24), proved by double counting and Vandermonde's identity for 2n ≤ v and r, s ≤ n.
 *
   * 4.6: Johnson eigenmatrices
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * The first eigenmatrix: for any canonical spectral data of J(n, v), the idempotents can be numbered with the principal one first so that P k (i) = E k (i), the Eberlein number (4.33). The eigenvalues (4.29) of the matrices C r come from the least nonzero index of each character. The multiplicities (4.32) and the formula for Q are pending.
 *
   * 4.7: Ordinary block designs and Johnson designs
   * Pending

@@ -1,5 +1,6 @@
 import VersoManual
 import Delsarte.Johnson.Scheme
+import Delsarte.Johnson.Eberlein
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -50,11 +51,62 @@ Since the scheme is symmetric, every result of
 {ref "spectral"}[the chapter on eigenmatrices] and
 {ref "subsets"}[the chapter on outer distributions] applies to $`J(n, v)`.
 
+# The counting matrices and Lemma 4.5
+
+The adjacency matrices of $`J(n, v)` are not diagonalized by any obvious
+orthogonal matrix, so original Section 4.2.1 changes basis. Let $`C_r` have
+$`(x, y)` entry $`\binom{|x \cap y|}{r}`, the number of $`r`-subsets of
+$`x \cap y`. Then $`C_r = \sum_i \binom{n-i}{r} D_i`, $`C_0` is the all-one
+matrix and $`C_n` is the identity.
+
+{docstring Delsarte.Johnson.incl}
+{docstring Delsarte.Johnson.incl_eq_sum_adjacency}
+
+Lemma 4.5 multiplies two of them. The $`(x, y)` entry of $`C_r C_s` counts
+triples $`(\xi, \eta, z)` with $`\xi \subseteq x`, $`\eta \subseteq y`,
+$`|\xi| = r`, $`|\eta| = s`, and $`\xi \cup \eta \subseteq z`. By complements
+there are $`\binom{v - |\xi \cup \eta|}{v - n}` such $`z`. Since
+$`v - |\xi \cup \eta| = (v - r - s) + |\xi \cap \eta|`, Vandermonde's
+identity writes this as
+$`\sum_t \binom{v-r-s}{v-n-t} \binom{|\xi \cap \eta|}{t}`. Finally, each
+$`t`-subset $`\tau` of $`x \cap y` lies in $`\binom{n-t}{r-t}` choices of
+$`\xi` and $`\binom{n-t}{s-t}` choices of $`\eta`.
+
+{docstring Delsarte.Johnson.card_superset_filter}
+{docstring Delsarte.Johnson.sum_choose_inter}
+{docstring Delsarte.Johnson.sum_choose_mul_choose}
+{docstring Delsarte.Johnson.incl_mul}
+
+# Eberlein numbers and Theorem 4.6
+
+Write $`C_r = \sum_j \lambda_r(j) E_j` in the primitive idempotents. Lemma 4.5
+holds coefficientwise, so each $`j` gives a solution of
+$`\lambda_r \lambda_s = \sum_t c_{rst} \lambda_t` with $`\lambda_n = 1`. Let
+$`i` be the least index with $`\lambda_i \neq 0`. Multiplying by $`C_i` kills
+every term with $`t < i`, so
+$`\lambda_r = c_{rii} = \binom{n-i}{r-i}\binom{v-r-i}{n-r}` for $`r \ge i`.
+This is (4.29). The thesis obtains the same numbers from a chain of ideals; the
+Lean proof uses the least nonzero index directly.
+
+{docstring Delsarte.Johnson.rho}
+{docstring Delsarte.Johnson.eq_rho_of_mul}
+{docstring Delsarte.Johnson.inclEigenvalue_mul}
+
+Binomial inversion of $`C_r = \sum_i \binom{n-i}{r} D_i` recovers the eigenvalues
+of the $`D_k`, and these are the Eberlein numbers. Different idempotents have
+different rows of $`P`, so they have different indices $`i`. The principal
+idempotent has index $`0`, because $`C_0` is the all-one matrix.
+
+{docstring Delsarte.Johnson.eberlein}
+{docstring Delsarte.Johnson.sum_alternating_rho}
+{docstring Delsarte.Johnson.P_eq_sum_inclEigenvalue}
+{docstring Delsarte.Johnson.exists_P_eq_eberlein}
+
 # What remains
 
-The eigenmatrices of $`J(n, v)` are given by the Eberlein polynomials (original
-Theorem 4.6), and the $`\{1, \dots, \tau\}`-designs are the classical
-$`\tau`-designs (Theorem 4.7). Both are pending. The rational certificate in
+The multiplicities $`\mu_i = \binom{v}{i} - \binom{v}{i-1}` and the matching
+formula for $`Q` (the rest of Theorem 4.6) need Kantor's rank theorem. The
+$`\{1, \dots, \tau\}`-designs are the classical $`\tau`-designs
+(Theorem 4.7). Both are pending. The rational certificate in
 {ref "certificates"}[the certificates chapter] uses the Eberlein matrix of
-$`J(5, 12)` as an explicitly specified matrix; identifying it with the
-eigenmatrix of the scheme constructed here is part of Theorem 4.6.
+$`J(5, 12)` as an explicitly specified matrix.

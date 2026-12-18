@@ -313,16 +313,27 @@
   {
     "result": "4.5",
     "title": "Johnson inclusion-matrix product",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Johnson.incl",
+      "Delsarte.Johnson.incl_eq_sum_adjacency",
+      "Delsarte.Johnson.sum_choose_mul_choose",
+      "Delsarte.Johnson.incl_mul"
+    ],
+    "note": "The matrices C r with entries (|x ∩ y| choose r), their expansion (4.22) in the adjacency matrices, and the product formula (4.24), proved by double counting and Vandermonde's identity for 2n ≤ v and r, s ≤ n."
   },
   {
     "result": "4.6",
     "title": "Johnson eigenmatrices",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.Johnson.eberlein",
+      "Delsarte.Johnson.rho",
+      "Delsarte.Johnson.eq_rho_of_mul",
+      "Delsarte.Johnson.P_eq_sum_inclEigenvalue",
+      "Delsarte.Johnson.exists_P_eq_eberlein"
+    ],
+    "note": "The first eigenmatrix: for any canonical spectral data of J(n, v), the idempotents can be numbered with the principal one first so that P k (i) = E k (i), the Eberlein number (4.33). The eigenvalues (4.29) of the matrices C r come from the least nonzero index of each character. The multiplicities (4.32) and the formula for Q are pending."
   },
   {
     "result": "4.7",

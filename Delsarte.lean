@@ -50,5 +50,6 @@ public import Delsarte.Hamming.SpherePacking
 public import Delsarte.Hamming.DualDistance
 public import Delsarte.Hamming.Perfect
 public import Delsarte.Johnson.Scheme
+public import Delsarte.Johnson.Eberlein
 
 @[expose] public section
