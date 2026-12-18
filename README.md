@@ -53,16 +53,48 @@ checked with `decide +kernel`, not `native_decide`.
 
 ## Build and read locally
 
+You only need this if you want to build the library or read the book offline.
+The published book is at https://tekpan.github.io/Delsarte-thesis-Lean/.
+
+**1. Install Lean.** Install `elan`, the Lean version manager, by following
+https://lean-lang.org/install/ (on macOS and Linux this is one command in a
+terminal; on Windows use the installer). `elan` reads the `lean-toolchain` file
+and downloads the right Lean version automatically. Python 3 is also needed for
+the last step and the check scripts.
+
+**2. Get the code.** Either clone it with git:
+
 ```sh
-lake exe cache get          # Mathlib build cache
-lake build                  # library + book (first build compiles Verso natively)
-lake exe delsarte-book      # renders to _out/html-multi
+git clone https://github.com/tekpan/Delsarte-thesis-Lean.git
+```
+
+or, without git, click the green **Code** button on the GitHub page, choose
+**Download ZIP**, and unzip it. The unzipped folder is called
+`Delsarte-thesis-Lean-main`.
+
+**3. Open a terminal in the folder.** On macOS open Terminal, on Windows open
+PowerShell, then change into the folder, for example:
+
+```sh
+cd Delsarte-thesis-Lean          # or: cd Delsarte-thesis-Lean-main
+```
+
+**4. Build and render.** Run these commands one at a time:
+
+```sh
+lake exe cache get          # download prebuilt Mathlib (a few minutes)
+lake build                  # build the library and the book (first time: 15-30 min)
+lake exe delsarte-book      # render the book into _out/html-multi
 python3 -m http.server 8000 --directory _out/html-multi
 ```
 
-`./scripts/check.sh` runs the full check: build, axiom audit, coverage ledger,
-book rendering and an HTML link check. After changing a status in
-`coverage.json`, regenerate the coverage chapter with `python3 scripts/coverage.py`.
+**5. Read.** While the last command runs, open http://localhost:8000 in a web
+browser. Press `Ctrl+C` in the terminal to stop the server.
+
+For contributors: `./scripts/check.sh` runs the full check: build, axiom audit,
+coverage ledger, book rendering and an HTML link check. After changing a status
+in `coverage.json`, regenerate the coverage chapter with
+`python3 scripts/coverage.py`.
 
 ## Layout
 
