@@ -11,6 +11,7 @@ import Delsarte.Hamming.RestrictedScheme
 import Delsarte.Hamming.RestrictedDimension
 import Delsarte.Hamming.CosetScheme
 import Delsarte.Perfect.Lenstra
+import Delsarte.Perfect.Golay
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -213,6 +214,23 @@ $`p`, and by Cauchy's theorem $`|F|` is a power of $`p`.
 
 {docstring Delsarte.Perfect.nsmul_eq_zero}
 {docstring Delsarte.Perfect.prime_power_of_perfect}
+
+The two codes of Theorem 6.6 do exist. Perfectness follows by counting: if
+distinct codewords are more than $`2e` apart, the balls of radius $`e` around
+them are disjoint, and when $`|C| \cdot |B_e| = q^n` they fill the space.
+
+{docstring Delsarte.Perfect.isPerfect_of_card}
+{docstring Delsarte.Perfect.rowCode_isPerfect}
+
+Both Golay codes are cyclic. We take the shifts of the generator polynomial as
+generator matrix and let the Lean kernel check the minimum weight over all
+coefficient vectors. The sphere-packing equalities are
+$`3^6 (1 + 22 + 220) = 3^{11}` and $`2^{12} (1 + 23 + 253 + 1771) = 2^{23}`.
+
+{docstring Delsarte.Perfect.ternaryGolayGen}
+{docstring Delsarte.Perfect.ternaryGolay_isPerfect}
+{docstring Delsarte.Perfect.binaryGolayGen}
+{docstring Delsarte.Perfect.binaryGolay_isPerfect}
 
 The remaining two ingredients of Theorem 6.6, Tietäväinen's nonexistence
 theorem and Pless's uniqueness of the Golay codes, are not yet formalized.
