@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-11 are verified, 24 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 34 are pending. `coverage.json` is the source
+17 are verified, 24 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 28 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -50,6 +50,10 @@ of truth; the textbook's coverage chapter is generated from it.
   (Theorem 5.5), the equivalence of P-polynomial and metric schemes
   (Theorem 5.6), and the Hamming bound from the Lloyd-polynomial LP certificate
   with the generalized Lloyd theorem on perfect codes (Theorem 5.7).
+- Codes in metric schemes: the distribution matrix is determined by its first
+  `r` columns (Theorem 5.9), the covering radius is at most the external
+  distance (5.10), regularity and complete regularity (5.11–5.13), and the
+  sphere-packing and covering bounds with their equality cases (5.14).
 
 ## Versions
 

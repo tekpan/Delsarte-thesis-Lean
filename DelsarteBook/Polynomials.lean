@@ -2,6 +2,7 @@ import VersoManual
 import Delsarte.Polynomial
 import Delsarte.PolynomialSchemes.Basic
 import Delsarte.PolynomialSchemes.Metric
+import Delsarte.PolynomialSchemes.Codes
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Polynomial schemes and annihilators" =>
@@ -13,8 +14,9 @@ This chapter follows Chapter 5 of the thesis. It formalizes polynomial
 presentations of the eigenmatrices, the orthogonality of the resulting
 polynomials (Theorem 5.1), the MacWilliams inequality (Theorem 5.5), the Hamming
 bound and the generalized Lloyd theorem (Theorem 5.7), the characterization of
-P-polynomial schemes as metric schemes (Theorem 5.6), and the elementary
-annihilator identity behind Theorem 5.20. The sum polynomials and their zeros,
+P-polynomial schemes as metric schemes (Theorem 5.6), the distribution matrix of
+a code in a metric scheme (Theorems 5.9–5.14), and the elementary annihilator
+identity behind Theorem 5.20. The sum polynomials and their zeros,
 Gaussian quadrature and the tight-design rank bounds still require proofs.
 
 # Polynomial presentations
@@ -139,6 +141,52 @@ scheme.
 
 {docstring Delsarte.AssociationScheme.IsMetric.hamming_bound}
 {docstring Delsarte.AssociationScheme.IsMetric.lloyd_perfect}
+
+# The distribution matrix of a code
+
+For a code $`Y` the distribution matrix has entries
+$`B(x, i) = |\{y \in Y : \rho(x, y) = i\}|`. Let $`L` be the set of indices
+$`k \ge 1` with $`(aQ)_k \neq 0`, where $`a` is the distance distribution; its
+size $`r` is the *external distance*.
+
+{docstring Delsarte.AssociationScheme.externalSet}
+
+Theorem 5.9 uses the polynomial $`z^m \prod_{i \in L} (z - z_i)` of degree
+$`m + r`. Its coefficients $`\beta` in the basis $`\Phi_k` satisfy
+$`\sum_k \beta_k B(x, k) = \delta_{0m}` for every point $`x`: pairing
+$`\beta` with a row of $`B` amounts to evaluating the polynomial at the nodes
+where $`B(x) Q` can be nonzero (Theorem 3.3), and it vanishes at all of them
+except possibly $`z_0 = 0`. The coefficients depend only on $`a`.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.sum_mul_outer}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.exists_outer_relation}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.outer_row_eq}
+
+With $`m = 0` the relation forbids a row whose first $`r + 1` entries vanish,
+which is Theorem 5.10: the true covering radius is at most $`r`.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.exists_mem_le_external}
+{docstring Delsarte.AssociationScheme.IsMetric.exists_mem_le_external}
+
+If $`x` is at distance $`j` from the code and $`j \le d - r` or $`j = r`, the
+triangle inequality fixes the first $`r` entries of $`B(x)`; Theorem 5.9 then
+fixes the whole row. This gives Theorems 5.11–5.13.
+
+{docstring Delsarte.AssociationScheme.IsNearest}
+{docstring Delsarte.AssociationScheme.IsMetric.outer_row_eq_of_nearest}
+{docstring Delsarte.AssociationScheme.IsMetric.regular}
+{docstring Delsarte.AssociationScheme.IsMetric.completelyRegular}
+
+Finally the spheres of radius $`r` cover $`X` and those of radius $`e` are
+disjoint, which is Theorem 5.14. Equality on either side means that $`Y` is a
+perfect code. Equality on the right forces disjoint spheres of radius $`r`; the
+Lean proof finds a common point of two spheres by walking along a geodesic.
+
+{docstring Delsarte.AssociationScheme.IsMetric.exists_between}
+{docstring Delsarte.AssociationScheme.IsMetric.card_sphere}
+{docstring Delsarte.AssociationScheme.IsMetric.sphere_bounds}
+{docstring Delsarte.AssociationScheme.IsMetric.minDistGt_of_covering_eq}
+{docstring Delsarte.AssociationScheme.IsMetric.covering_eq_of_packing_eq}
 
 # Annihilators
 
