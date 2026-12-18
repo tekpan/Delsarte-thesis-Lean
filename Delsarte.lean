@@ -16,6 +16,8 @@ public import Delsarte.AssociationScheme.Subsets
 public import Delsarte.AssociationScheme.Homogeneous
 public import Delsarte.AssociationScheme.CharacteristicMatrices
 public import Delsarte.AssociationScheme.OptimalPrograms
+public import Delsarte.AssociationScheme.Converse
+public import Delsarte.AssociationScheme.MatrixPartitions
 public import Delsarte.LinearProgramming
 public import Delsarte.Bounds
 public import Delsarte.Code.Hamming

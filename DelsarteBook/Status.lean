@@ -27,7 +27,7 @@ mathematical assertion in the dissertation.
 *
   * 2.1: Adjacency-algebra characterization
   * Partial
-  * Forward adjacency identities and linear independence; the converse and full algebra characterization remain pending.
+  * Both directions for relations satisfying A1 and A2: the relations form a scheme if and only if the real span of the adjacency matrices is a commutative algebra. Deriving A2 from normality of the algebra, as in the thesis, is pending.
 *
   * 2.2: Primitive orthogonal idempotents
   * Partial
@@ -42,16 +42,16 @@ mathematical assertion in the dissertation.
   * Krein parameters defined by (2.26) and proved nonnegative via the Schur product theorem, for symmetric schemes.
 *
   * 2.5: Dimension of a matrix partition
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * For real matrices S with S S transpose = S transpose S = |X| I and a partition into nonempty blocks. The complex case is pending.
 *
   * 2.6: A scheme gives a regular symmetric partition
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * For symmetric schemes and the real orthogonal matrix assembled from a spectral frame: the partition is symmetric of type (n, n) and its relations are those of the scheme. Regularity is the valency property. The complex case is pending.
 *
   * 2.7: Converse partition construction
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * For real matrices: a symmetric partition of type (n, n) into nonempty blocks gives a symmetric association scheme whose Bose-Mesner algebra contains every block idempotent. The complex case is pending.
 *
   * 2.8: Duality of regular schemes
   * Pending
