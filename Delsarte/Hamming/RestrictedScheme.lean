@@ -143,6 +143,64 @@ theorem mul_mem_span_iff_card (lam : W → Z → ℂ) (hli : LinearIndependent �
     rw [hc] at this
     simpa [hLμ] using this
 
+/-- Linearly independent functions are at most as many as the values of
+`z ↦ (λ_k(z))_k`. -/
+theorem card_le_natCard_range (lam : W → Z → ℂ) (hli : LinearIndependent ℂ lam) :
+    Fintype.card W ≤ Nat.card (Set.range fun z k => lam k z) := by
+  classical
+  set T := Set.range fun z k => lam k z
+  have : Fintype T := Fintype.ofFinite T
+  let pr : Z → T := fun z => ⟨fun k => lam k z, z, rfl⟩
+  let L : (T → ℂ) →ₗ[ℂ] (Z → ℂ) :=
+    { toFun := fun g z => g (pr z)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  let μ : W → T → ℂ := fun k p => p.1 k
+  have hμli : LinearIndependent ℂ μ := by
+    have : LinearIndependent ℂ (L ∘ μ) := by
+      convert hli using 1
+      rfl
+    exact this.of_comp
+  rw [Nat.card_eq_fintype_card]
+  simpa using hμli.fintype_card_le_finrank
+
+/-- If there are as many functions as values of `z ↦ (λ_k(z))_k`, every function
+constant on the fibres is a combination of the `λ_k`. -/
+theorem mem_span_of_card (lam : W → Z → ℂ) (hli : LinearIndependent ℂ lam)
+    (hcard : Nat.card (Set.range fun z k => lam k z) = Fintype.card W) (g : Z → ℂ)
+    (hg : ∀ z z', (fun k => lam k z) = (fun k => lam k z') → g z = g z') :
+    g ∈ Submodule.span ℂ (Set.range lam) := by
+  classical
+  set T := Set.range fun z k => lam k z
+  have : Fintype T := Fintype.ofFinite T
+  let pr : Z → T := fun z => ⟨fun k => lam k z, z, rfl⟩
+  let L : (T → ℂ) →ₗ[ℂ] (Z → ℂ) :=
+    { toFun := fun g z => g (pr z)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  let μ : W → T → ℂ := fun k p => p.1 k
+  have hLμ : L ∘ μ = lam := rfl
+  have hμli : LinearIndependent ℂ μ := by
+    have : LinearIndependent ℂ (L ∘ μ) := by rw [hLμ]; exact hli
+    exact this.of_comp
+  rw [Nat.card_eq_fintype_card] at hcard
+  by_cases hW : IsEmpty W
+  · have hT : IsEmpty T := Fintype.card_eq_zero_iff.mp (by rw [hcard]; exact Fintype.card_eq_zero)
+    have : g = 0 := by
+      funext z
+      exact (hT.false (pr z)).elim
+    rw [this]; exact Submodule.zero_mem _
+  · have : Nonempty W := not_isEmpty_iff.mp hW
+    have hspan : Submodule.span ℂ (Set.range μ) = ⊤ :=
+      hμli.span_eq_top_of_card_eq_finrank (by simp [hcard])
+    let ĝ : T → ℂ := fun p => g p.2.choose
+    have hm : ĝ ∈ Submodule.span ℂ (Set.range μ) := hspan ▸ Submodule.mem_top
+    have := Submodule.mem_map_of_mem (f := L) hm
+    rw [Submodule.map_span, ← Set.range_comp, hLμ] at this
+    convert this using 1
+    funext z
+    exact hg _ _ (pr z).2.choose_spec.symm
+
 end Delsarte.FunctionAlgebra
 
 namespace Delsarte.Hamming.InnerProduct

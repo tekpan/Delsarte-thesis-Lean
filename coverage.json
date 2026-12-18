@@ -784,9 +784,15 @@
   {
     "result": "6.11",
     "title": "Duality of restricted and coset schemes",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.InnerProduct.dual_isScheme",
+      "Delsarte.Hamming.InnerProduct.sum_lam_mul_mu",
+      "Delsarte.Hamming.InnerProduct.exists_coeff_of_isScheme",
+      "Delsarte.Hamming.InnerProduct.acts_cosetRel",
+      "Delsarte.CommonEigen.isScheme_iff"
+    ],
+    "note": "If the restriction of the Hamming scheme to an additive code is an association scheme, then the cosets of the dual code, related by the weight distribution of their difference, form an association scheme. Its eigenvalues on the characters of the code satisfy P times P prime equal to the size of the code times the identity, so P prime is Q: it is the dual scheme. The general duality of Theorem 2.8 is not used."
   },
   {
     "result": "6.12",

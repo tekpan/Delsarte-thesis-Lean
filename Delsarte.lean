@@ -58,5 +58,6 @@ public import Delsarte.Johnson.Designs
 public import Delsarte.Farkas
 public import Delsarte.StrongDuality
 public import Delsarte.Hamming.RestrictedScheme
+public import Delsarte.Hamming.CosetScheme
 
 @[expose] public section

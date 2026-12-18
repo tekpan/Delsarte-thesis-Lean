@@ -7,6 +7,7 @@ import Delsarte.Hamming.Cosets
 import Delsarte.Hamming.Perfect
 import Delsarte.Hamming.CosetCharacters
 import Delsarte.Hamming.RestrictedScheme
+import Delsarte.Hamming.CosetScheme
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -261,3 +262,26 @@ is the Krawtchouk identity of the remark after it. This gives Theorem 6.10.
 
 {docstring Delsarte.Hamming.InnerProduct.lam_eq_iff_cosetWeight}
 {docstring Delsarte.Hamming.InnerProduct.isScheme_iff_card_cosetWeight}
+
+# The dual scheme on the cosets
+
+When $`Y` carries a scheme, Theorem 6.11 builds its dual on the cosets of
+$`Y^{\perp}`. Two cosets are related according to the weight distribution of the
+coset of their difference. The proof follows the pattern above, with the roles
+exchanged: the character vectors $`\psi_y`, for $`y \in Y`, diagonalize the
+new relations, and a general criterion turns a common eigenbasis into a scheme
+test.
+
+{docstring Delsarte.CommonEigen.isScheme_iff}
+{docstring Delsarte.Hamming.InnerProduct.acts_cosetRel}
+{docstring Delsarte.Hamming.InnerProduct.isScheme_iff_mu}
+
+Because $`Y` carries a scheme, the indicator of each class is a combination of
+the functions $`\lambda_k`, and a Fourier computation shows that the eigenvalue
+$`\mu_v(y)` only depends on the weight of $`y`. So there are at most as many
+eigenvalue vectors as weights, which by Theorem 6.10 is the number of classes,
+and the interpolation criterion applies.
+
+{docstring Delsarte.Hamming.InnerProduct.exists_coeff_of_isScheme}
+{docstring Delsarte.Hamming.InnerProduct.dual_isScheme}
+{docstring Delsarte.Hamming.InnerProduct.sum_lam_mul_mu}

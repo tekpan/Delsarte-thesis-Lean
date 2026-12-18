@@ -330,8 +330,8 @@ mathematical assertion in the dissertation.
   * For an additive code over any Abelian alphabet with an inner product: the restriction of the Hamming distance relations is an association scheme if and only if the cosets of the dual code have exactly as many distinct weight distributions as the code has weights.
 *
   * 6.11: Duality of restricted and coset schemes
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * If the restriction of the Hamming scheme to an additive code is an association scheme, then the cosets of the dual code, related by the weight distribution of their difference, form an association scheme. Its eigenvalues on the characters of the code satisfy P times P prime equal to the size of the code times the identity, so P prime is Q: it is the dual scheme. The general duality of Theorem 2.8 is not used.
 *
   * 6.12: Covering radius as characteristic-matrix rank
   * Verified
