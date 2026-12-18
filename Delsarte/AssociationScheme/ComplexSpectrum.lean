@@ -14,10 +14,11 @@ open scoped ComplexOrder
 /-!
 # Complex spectral data for commutative association schemes (Theorem 2.2)
 
-The real API is unchanged. As in the spectral decomposition of a commutative
-star-closed matrix algebra, we use the commuting Hermitian real and imaginary
-parts of the adjacency matrices. The joint spectral algebra is then obtained
-by the same exact finite interpolation as in the symmetric case.
+The construction uses the commuting Hermitian parts of the adjacency matrices
+and the same finite interpolation as the symmetric case. It preserves the real API.
+
+AI contributor: 6.3Astra adapted the existing real spectral construction to
+complex commutative schemes and added the nonsymmetric cyclic group example.
 -/
 namespace Delsarte
 open Matrix Module.End
