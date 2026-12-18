@@ -59,5 +59,6 @@ public import Delsarte.Farkas
 public import Delsarte.StrongDuality
 public import Delsarte.Hamming.RestrictedScheme
 public import Delsarte.Hamming.CosetScheme
+public import Delsarte.AssociationScheme.TranslationDuality
 
 @[expose] public section

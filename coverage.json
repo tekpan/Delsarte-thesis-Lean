@@ -97,16 +97,27 @@
   {
     "result": "2.8",
     "title": "Duality of regular schemes",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.Translation.dual_isScheme",
+      "Delsarte.AssociationScheme.Translation.sum_lam_mul_mu",
+      "Delsarte.Hamming.InnerProduct.dual_isScheme",
+      "Delsarte.CommonEigen.isScheme_iff"
+    ],
+    "note": "The duality is proved for the two families of regular schemes used in the thesis: translation schemes (Theorem 2.9) and schemes on additive codes (Theorem 6.11), with P prime equal to Q. The general statement for an abstract regular scheme is pending."
   },
   {
     "result": "2.9",
     "title": "Translation-scheme duality",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.Translation.dual_isScheme",
+      "Delsarte.AssociationScheme.Translation.dualRel_add",
+      "Delsarte.AssociationScheme.Translation.sum_lam_mul_mu",
+      "Delsarte.AssociationScheme.Translation.acts_relAdj",
+      "Delsarte.AssociationScheme.Translation.acts_dualRel"
+    ],
+    "note": "For any translation-invariant scheme on a finite Abelian group, symmetric or not: the dual relations on the character group form a translation-invariant association scheme, and the eigenvalue tables satisfy P times P prime equal to the size of X times the identity, so P prime is Q. The dual is stated on the characters rather than on X through a pairing."
   },
   {
     "result": "3.1",

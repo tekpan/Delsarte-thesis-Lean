@@ -54,12 +54,12 @@ mathematical assertion in the dissertation.
   * For real matrices: a symmetric partition of type (n, n) into nonempty blocks gives a symmetric association scheme whose Bose-Mesner algebra contains every block idempotent. The complex case is pending.
 *
   * 2.8: Duality of regular schemes
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * The duality is proved for the two families of regular schemes used in the thesis: translation schemes (Theorem 2.9) and schemes on additive codes (Theorem 6.11), with P prime equal to Q. The general statement for an abstract regular scheme is pending.
 *
   * 2.9: Translation-scheme duality
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For any translation-invariant scheme on a finite Abelian group, symmetric or not: the dual relations on the character group form a translation-invariant association scheme, and the eigenvalue tables satisfy P times P prime equal to the size of X times the identity, so P prime is Q. The dual is stated on the characters rather than on X through a pairing.
 :::
 
 # Original Chapter 3

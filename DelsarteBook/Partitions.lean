@@ -1,6 +1,7 @@
 import VersoManual
 import Delsarte.AssociationScheme.Converse
 import Delsarte.AssociationScheme.MatrixPartitions
+import Delsarte.AssociationScheme.TranslationDuality
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -82,3 +83,27 @@ $`Q` is invertible. This is original Theorem 2.6.
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.toMatrix}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.projection_mul_mat}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.partition_of_scheme}
+
+# Duality of translation schemes
+
+Theorem 2.9 gives a dual for every association scheme on a finite Abelian group
+that is invariant under translation. The characters are common eigenvectors:
+class $`i` acts on $`\chi` by $`\lambda_i(\chi) = \sum_{u \in X_i} \chi(u)`,
+and the fibres of $`\chi \mapsto (\lambda_i(\chi))_i` are the eigenspaces.
+
+{docstring Delsarte.AssociationScheme.Translation.IsTranslationInvariant}
+{docstring Delsarte.AssociationScheme.Translation.acts_relAdj}
+{docstring Delsarte.AssociationScheme.Translation.natCard_range_lam}
+
+The dual relations live on the characters, with $`\chi` and $`\psi` related
+by the eigenspace containing $`\psi - \chi`. The roles exchange: evaluation at
+a point $`x` is now a common eigenvector. Its eigenvalue only depends on the
+relation of $`x` to $`0`, so the interpolation criterion of Lemma 6.9 applies
+again.
+
+{docstring Delsarte.AssociationScheme.Translation.dualRel}
+{docstring Delsarte.AssociationScheme.Translation.acts_dualRel}
+{docstring Delsarte.AssociationScheme.Translation.exists_coeff}
+{docstring Delsarte.AssociationScheme.Translation.dual_isScheme}
+{docstring Delsarte.AssociationScheme.Translation.dualRel_add}
+{docstring Delsarte.AssociationScheme.Translation.sum_lam_mul_mu}
