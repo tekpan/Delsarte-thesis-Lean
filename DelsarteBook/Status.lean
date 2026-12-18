@@ -182,15 +182,15 @@ mathematical assertion in the dissertation.
 *
   * 5.2: Sum-polynomial orthogonality
   * Verified
-  * The sum polynomials are orthogonal for the weight z times mu, with norms gamma times sigma squared, where gamma is minus the ratio of consecutive leading coefficients. Proved directly through the reproducing property of the sum polynomials rather than the recurrence sketched in the thesis.
+  * For any polynomial presentation with orthogonal columns, so for P- and Q-polynomial schemes alike: the sum polynomials are orthogonal for the weight z times the column weight, with norms gamma times sigma squared, where gamma is minus the ratio of consecutive leading coefficients. Proved through the reproducing property of the sum polynomials rather than the recurrence sketched in the thesis.
 *
   * 5.3: Zeros of the sum polynomial
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * A polynomial of degree e less than N, orthogonal for positive weights on N distinct nodes to all lower-degree polynomials, has e distinct real zeros strictly between the smallest and largest node. The proof counts root multiplicities at the nodes and uses the intermediate value theorem only for the root-free factor. Applied to the Lloyd and Wilson polynomials.
 *
   * 5.4: Gaussian quadrature
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Gaussian quadrature of degree 2e - 1 on the zeros of the sum polynomial, with Christoffel numbers defined through the Lagrange basis of the zeros; they are positive and the unique solution. The expression (5.9) of the Christoffel numbers through the normalized sum polynomials is not formalized.
 *
   * 5.5: The MacWilliams parameter inequality
   * Verified
@@ -205,8 +205,8 @@ mathematical assertion in the dissertation.
   * Both parts for metric (equivalently P-polynomial) schemes, via the Lloyd-polynomial LP certificate and complementary slackness. The minimum distance is taken greater than 2e with 2e at most n, which holds for every nontrivial code. The closed-form Hamming bound for H(n,q) is also proved.
 *
   * 5.8: Distribution of a perfect code
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * The distance distribution of a perfect code of order e, with 2e less than n, in terms of the zeros of the Lloyd polynomial and their Christoffel numbers, exactly as in (5.23).
 *
   * 5.9: Span of outer-distribution columns
   * Verified
@@ -261,8 +261,8 @@ mathematical assertion in the dissertation.
   * Both inequalities are proved. Equality in the Rao-Wilson bound implies s = e, equality in the absolute bound, and that the Wilson polynomial vanishes at the e nodes of the classes occurring in Y. Conversely, equality in the absolute bound makes the square matrix Gs orthogonal, so Y is a 2s-design attaining the Rao-Wilson bound.
 *
   * 5.22: Distribution of a tight design
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For a tight design of order e, with 2e less than n, every zero of the Wilson polynomial is a node of a class occurring in Y, and the inner distribution is given by (5.48) through the Christoffel numbers.
 *
   * 5.23: Annihilator coefficients
   * Partial

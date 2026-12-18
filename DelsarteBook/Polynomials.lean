@@ -6,6 +6,7 @@ import Delsarte.PolynomialSchemes.Codes
 import Delsarte.PolynomialSchemes.Designs
 import Delsarte.PolynomialSchemes.QPolynomial
 import Delsarte.PolynomialSchemes.SumPolynomials
+import Delsarte.OrthogonalZeros
 import Delsarte.PolynomialSchemes.Strength
 open Verso.Genre Manual InlineLean
 
@@ -14,17 +15,18 @@ open Verso.Genre Manual InlineLean
 tag := "polynomials"
 %%%
 
-This chapter follows Chapter 5 of the thesis. It formalizes polynomial
-presentations of the eigenmatrices, the orthogonality of the resulting
-polynomials (Theorem 5.1) and of the sum polynomials (Theorem 5.2), the MacWilliams inequality (Theorem 5.5), the Hamming
-bound and the generalized Lloyd theorem (Theorem 5.7), the characterization of
-P-polynomial schemes as metric schemes (Theorem 5.6), the distribution matrix of
-a code in a metric scheme (Theorems 5.9–5.14 and 5.15(i)), the strength of a
-design read off its characteristic matrices (Theorem 5.18), and the Rao–Wilson and absolute
-bounds for designs in Q-polynomial schemes with the characterization of tight designs (Theorems 5.19–5.21), the annihilator
-coefficients and regularity of designs (Theorems 5.23(i) and 5.24), together with
-the Krein-parameter characterization of Q-polynomial schemes (Theorem 5.16). The zeros of the sum polynomials,
-Gaussian quadrature and the tight-design rank bounds still require proofs.
+This chapter follows Chapter 5 of the thesis. For codes in P-polynomial
+(metric) schemes it covers the orthogonal polynomials and the sum polynomials, with
+their zeros and Gaussian quadrature (Theorems 5.1–5.4), the MacWilliams inequality
+(5.5), the characterization of P-polynomial schemes as metric schemes (5.6), the
+Hamming bound, the Lloyd theorem and the distance distribution of perfect codes
+(5.7, 5.8), and the distribution matrix of a code (5.9–5.14, 5.15(i)). For designs
+in Q-polynomial schemes it covers the Krein characterization (5.16), the strength
+read off the characteristic matrices (5.18), the Rao–Wilson and absolute bounds with
+the characterization and inner distribution of tight designs (5.19–5.22), the
+annihilator coefficients (5.23(i)) and regularity (5.24). The ideal characterization
+(5.17), the linear-programming parts of 5.15 and 5.23, and the subscheme theorem
+(5.25, 5.26) still require proofs.
 
 # Polynomial presentations
 
@@ -78,7 +80,39 @@ property avoids the recurrence altogether and gives the norms as well.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.sum_multiplicity_mul_lloyd_mul}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_orthogonal}
+{docstring Delsarte.PolynomialTheory.Presentation.sumPoly}
+{docstring Delsarte.PolynomialTheory.Presentation.sum_mul_sumPoly_mul}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_norm}
+
+# Zeros of the sum polynomials
+
+The general theory of orthogonal polynomials on a finite set gives the zeros.
+Let $`p` have degree $`e < N` and be orthogonal, for positive weights on $`N`
+distinct nodes, to all polynomials of lower degree. Let $`R` be the set of zeros
+of odd multiplicity strictly between the smallest node $`a` and the largest node
+$`b`, and $`q = \prod_{r \in R} (z - r)`. Every zero of $`F = pq` in $`(a, b)`
+has even multiplicity, so $`F` has constant sign on $`[a, b]`: its factor without
+real roots has constant sign by the intermediate value theorem. If $`|R| < e`,
+orthogonality forces $`F` to vanish at every node. The interior nodes are then
+zeros of multiplicity at least $`2`, which gives $`2N - 2` zeros counted with
+multiplicity, more than the degree $`e + |R| \le 2N - 3`. So $`R` has $`e`
+elements, and these are all the zeros of $`p`.
+
+{docstring Delsarte.PolynomialTheory.roots_of_orthogonal}
+{docstring Delsarte.PolynomialTheory.Presentation.sumPoly_roots}
+
+The zeros $`p_1, \ldots, p_e` support a Gaussian quadrature. With $`L_k` the
+Lagrange basis of the zeros, the Christoffel numbers are
+$`w_k = \sum_i w_i L_k(z_i)`. Dividing $`f` of degree less than $`2e` by $`p`
+leaves a remainder of degree less than $`e`. The quotient is killed by
+orthogonality, and the remainder is reproduced by Lagrange interpolation.
+Testing the formula on $`L_k` and $`L_k^2` gives uniqueness and positivity.
+
+{docstring Delsarte.PolynomialTheory.christoffel}
+{docstring Delsarte.PolynomialTheory.quadrature}
+{docstring Delsarte.PolynomialTheory.quadrature_unique}
+{docstring Delsarte.PolynomialTheory.christoffel_pos}
+{docstring Delsarte.PolynomialTheory.Presentation.sumPoly_quadrature}
 
 # The MacWilliams inequality
 
@@ -119,6 +153,14 @@ of degree $`e` has at most $`e` roots, so the external distance is at most
 $`e`, and the MacWilliams inequality gives the reverse inequality.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_perfect}
+
+For a perfect code the transformed distribution $`b = aQ` is supported on $`0` and
+on the $`e` zeros of $`\Psi_e`. The minimum distance $`2e + 1` makes $`b - \mu`
+orthogonal to $`\Phi_0, \ldots, \Phi_{2e}`, so the numbers $`b_i z_i` satisfy the
+quadrature formula and are the Christoffel numbers. Inverting $`b = aQ` gives the
+distance distribution, which is Theorem 5.8.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.perfect_distribution}
 
 # Metric schemes
 
@@ -308,6 +350,12 @@ degree at most $`s - 1`. Testing it against $`\prod_{w \neq v} (z - z_w)`
 isolates each entry, so all rows agree.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.design_regular}
+
+The dual argument gives the inner distribution of a tight design (Theorem 5.22).
+The zeros of the Wilson polynomial are exactly the nodes of the $`e` classes that
+occur in $`Y`, and $`a_i z_i` is proportional to the Christoffel number of $`z_i`.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.tight_distribution}
 
 # Annihilators
 

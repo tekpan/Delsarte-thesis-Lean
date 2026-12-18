@@ -24,6 +24,7 @@ public import Delsarte.Code.Hamming
 public import Delsarte.Code.Certificates
 public import Delsarte.Characters
 public import Delsarte.Polynomial
+public import Delsarte.OrthogonalZeros
 public import Delsarte.PolynomialSchemes.Basic
 public import Delsarte.PolynomialSchemes.Metric
 public import Delsarte.PolynomialSchemes.Codes
