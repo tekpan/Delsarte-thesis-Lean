@@ -30,12 +30,12 @@ mathematical assertion in the dissertation.
   * Both directions for relations satisfying A1 and A2: the relations form a scheme if and only if the real span of the adjacency matrices is a commutative algebra. Deriving A2 from normality of the algebra, as in the thesis, is pending.
 *
   * 2.2: Primitive orthogonal idempotents
-  * Partial
-  * For symmetric schemes the primitive idempotents are constructed from the scheme axioms alone, with the entry formula (2.17) and multiplicity equal to rank. The complex (non-symmetric) case is pending.
+  * Verified
+  * For every commutative scheme, the complex Bose–Mesner algebra has a basis of nonzero, pairwise orthogonal Hermitian primitive idempotents summing to the identity, with the normalized all-one principal idempotent. The entry formula (2.17) and equality of multiplicities with positive ranks are proved.
 *
   * 2.3: Eigenmatrix orthogonality
   * Partial
-  * Both orthogonality relations, the identity (2.25) relating P, Q, valencies and multiplicities, the principal row and column (2.18), the eigenvalue form of the intersection numbers (2.19) and the bounds (2.29), for symmetric schemes. The conjugate-transpose form for non-symmetric schemes is pending.
+  * For all commutative schemes, the complex eigenmatrix expansions, inverse identities PQ = QP = |X| I, adjacency action and principal row and column are proved. The orthogonality relations, (2.25), (2.19) and bounds (2.29) are currently proved for symmetric schemes only.
 *
   * 2.4: Krein nonnegativity
   * Partial
@@ -341,11 +341,9 @@ mathematical assertion in the dissertation.
 # What completion requires
 
 Each pending result needs a mathematical statement, a proof accepted by Lean,
-and an explicit correspondence to the original hypotheses. Most partial entries in
-Chapters 2 and 3 are proved for symmetric schemes, where the primitive idempotents
-are constructed over the reals; the complex (non-symmetric) theory is pending.
-Strong LP duality, the Johnson eigenmatrices, polynomial schemes, MacWilliams
-duality, and the perfect-code classification are substantial remaining work.
+and an explicit correspondence to the original hypotheses. Theorem 2.2 holds
+over the complex numbers for all commutative schemes. The ledger distinguishes
+the complex results from those proved for symmetric schemes only.
 
 Historical conjectures are not entered as theorems. The known numerical discrepancy
 on printed page 50 is treated by a separately checked rational certificate.

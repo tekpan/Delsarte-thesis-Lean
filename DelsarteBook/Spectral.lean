@@ -1,6 +1,7 @@
 import VersoManual
 import Delsarte.AssociationScheme.Orthogonality
 import Delsarte.AssociationScheme.CanonicalSpectrum
+import Delsarte.AssociationScheme.ComplexSpectrum
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -12,8 +13,9 @@ tag := "spectral"
 This chapter covers original Sections 2.2 and 2.3 for *symmetric* schemes, where
 every relation is its own inverse. Then all adjacency matrices are real symmetric
 and commute, so they can be diagonalized simultaneously over the reals. The
-complex theory for non-symmetric commutative schemes follows the same pattern but
-is not yet formalized.
+complex primitive idempotent construction and eigenmatrix inverse identities also
+hold for arbitrary commutative schemes; the remaining orthogonality and Krein
+results below are presently formalized for symmetric schemes.
 
 Notation. $`X` is the finite set of points, $`A_0 = I, A_1, \dots, A_n` are the
 adjacency matrices, $`v_i` are the valencies, and $`J` is the all-one matrix.
@@ -41,13 +43,24 @@ of {ref "hamming"}[the Hamming chapter]).
 {docstring Delsarte.AssociationScheme.SpectralData}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData}
 
-For a symmetric scheme, the system exists. The library proves this from the
+For a symmetric scheme, the real system exists. The library proves this from the
 scheme axioms: the adjacency matrices are simultaneously diagonalizable, the
 distinct joint eigenvalue patterns index the projections onto the joint
 eigenspaces, and a dimension count shows there are exactly $`n + 1` of them.
 
 {docstring Delsarte.exists_joint_eigenbasis}
 {docstring Delsarte.AssociationScheme.canonicalSpectralData}
+
+For arbitrary commutative schemes, the Bose–Mesner algebra is closed under
+conjugate transposition. The commuting Hermitian parts of its adjacency
+matrices admit a common orthonormal eigenbasis over the complex numbers.
+The same joint spectral interpolation gives the complex primitive idempotents,
+with no relation-symmetry hypothesis.
+
+{docstring Delsarte.AssociationScheme.exists_complex_adjacency_eigenbasis}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData}
+{docstring Delsarte.AssociationScheme.complexCanonicalSpectralData}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.projection_atomic}
 
 # The two eigenmatrices
 
@@ -69,6 +82,7 @@ Taking the $`(x, y)` entry of the second expansion gives the entry formula
 index of the pair.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.projection_apply}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.projection_apply}
 
 # Multiplicities
 
@@ -81,6 +95,7 @@ Reading off diagonal entries and row sums gives the principal row and column.
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.Q_principal}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.P_principal}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.multiplicity_pos}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.multiplicity_eq_rank}
 
 # The orthogonality relations
 

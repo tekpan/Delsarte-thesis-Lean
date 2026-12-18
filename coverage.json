@@ -15,14 +15,21 @@
   {
     "result": "2.2",
     "title": "Primitive orthogonal idempotents",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.canonicalSpectralData",
       "Delsarte.AssociationScheme.CanonicalSpectralData",
       "Delsarte.AssociationScheme.CanonicalSpectralData.projection_apply",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.multiplicity_eq_rank"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.multiplicity_eq_rank",
+      "Delsarte.AssociationScheme.complexCanonicalSpectralData",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.projection_mem",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.projection_atomic",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.projection_apply",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.multiplicity_eq_rank",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.multiplicity_rank_pos"
     ],
-    "note": "For symmetric schemes the primitive idempotents are constructed from the scheme axioms alone, with the entry formula (2.17) and multiplicity equal to rank. The complex (non-symmetric) case is pending."
+    "note": "For every commutative scheme, the complex Bose–Mesner algebra has a basis of nonzero, pairwise orthogonal Hermitian primitive idempotents summing to the identity, with the normalized all-one principal idempotent. The entry formula (2.17) and equality of multiplicities with positive ranks are proved."
   },
   {
     "result": "2.3",
@@ -36,9 +43,14 @@
       "Delsarte.AssociationScheme.CanonicalSpectralData.Q_principal",
       "Delsarte.AssociationScheme.CanonicalSpectralData.P_mul_P",
       "Delsarte.AssociationScheme.CanonicalSpectralData.abs_Q_le",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.abs_P_le"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.abs_P_le",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.P_mul_Q",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.Q_mul_P",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.P_principal",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.Q_principal",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.adjacency_mul_projection"
     ],
-    "note": "Both orthogonality relations, the identity (2.25) relating P, Q, valencies and multiplicities, the principal row and column (2.18), the eigenvalue form of the intersection numbers (2.19) and the bounds (2.29), for symmetric schemes. The conjugate-transpose form for non-symmetric schemes is pending."
+    "note": "For all commutative schemes, the complex eigenmatrix expansions, inverse identities PQ = QP = |X| I, adjacency action and principal row and column are proved. The orthogonality relations, (2.25), (2.19) and bounds (2.29) are currently proved for symmetric schemes only."
   },
   {
     "result": "2.4",
