@@ -6,6 +6,7 @@ import DelsarteBook.Distributions
 import DelsarteBook.Subsets
 import DelsarteBook.Bounds
 import DelsarteBook.Hamming
+import DelsarteBook.Johnson
 import DelsarteBook.Codes
 import DelsarteBook.Characters
 import DelsarteBook.Polynomials
@@ -55,7 +56,9 @@ A suggested path:
 * {ref "linear-programming"}[Linear programming]: weak duality and the clique bound.
 * {ref "hamming"}[The Hamming scheme]: Krawtchouk numbers, an explicit construction
   of the primitive idempotents, the LP bound for codes with a fully checked
-  numerical example, and orthogonal arrays as designs.
+  numerical example, the Hamming bound, and orthogonal arrays as designs.
+* {ref "johnson"}[The Johnson scheme]: constant-weight codes and the scheme
+  $`J(n, v)` via two-point homogeneity.
 * {ref "codes"}[Codes in Hamming space], {ref "characters"}[characters],
   {ref "polynomials"}[annihilator polynomials] and
   {ref "certificates"}[an exact Johnson-scheme certificate] are shorter
@@ -75,6 +78,7 @@ that it builds with the pinned toolchain alone; it does not import either projec
 {include 1 DelsarteBook.Subsets}
 {include 1 DelsarteBook.Bounds}
 {include 1 DelsarteBook.Hamming}
+{include 1 DelsarteBook.Johnson}
 {include 1 DelsarteBook.Codes}
 {include 1 DelsarteBook.Characters}
 {include 1 DelsarteBook.Polynomials}

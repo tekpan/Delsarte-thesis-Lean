@@ -28,6 +28,8 @@ of truth; the textbook's coverage chapter is generated from it.
   corollaries, the Delsarte inequalities and LP bound for codes, a kernel-checked
   certificate that binary codes of length 13 and minimum distance 5 have at most
   64 words, and orthogonal arrays as designs (Theorem 4.4).
+- The Hamming bound in closed form, derived from the clique–coclique bound.
+- The Johnson scheme `J(n,v)` as a symmetric association scheme.
 - Characters: the natural product and Krawtchouk numbers (Theorem 4.1) and the
   MacWilliams identities for additive codes (Theorem 6.3).
 
@@ -65,7 +67,8 @@ book rendering and an HTML link check. After changing a status in
 - `Delsarte/Hamming/`: the Hamming scheme (`Scheme`), Krawtchouk numbers
   (`Krawtchouk`), primitive idempotents and eigenmatrices (`Spectrum`), the LP
   bound and the length-13 example (`LPBound`), orthogonal arrays
-  (`OrthogonalArray`), characters and MacWilliams identities (`MacWilliams`).
+  (`OrthogonalArray`), characters and MacWilliams identities (`MacWilliams`), the
+  Hamming bound (`SpherePacking`). `Delsarte/Johnson/`: the Johnson scheme.
 - `Delsarte/LinearProgramming.lean`, `Delsarte/Bounds.lean`: weak duality and the
   clique bound. `Delsarte/Code/`: packing and Singleton bounds, and a rational
   LP certificate for a Johnson-type matrix. `Delsarte/Characters.lean`,
