@@ -2,6 +2,7 @@ import VersoManual
 import Delsarte.Hamming.OrthogonalArray
 import Delsarte.Hamming.SpherePacking
 import Delsarte.Hamming.KrawtchoukRecurrence
+import Delsarte.Hamming.BinaryParity
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -247,10 +248,43 @@ must hold also for $`m = 0`, where $`p^{m-1}` would be meaningless.
 {docstring Delsarte.Hamming.krawtchouk_generating_ode}
 {docstring Delsarte.Hamming.krawtchouk_recurrence}
 
+# The binary parity extension
+
+For $`q = 2` the thesis replaces an LP problem with an odd set $`M` by a smaller
+problem in length $`n + 1` (Theorem 4.3). A subset $`M` of $`\{0, \dots, n\}` is
+*odd* when every even member $`i \ge 1` brings $`i - 1` and every odd member
+$`i \le n - 1` brings $`i + 1`. Its even partner $`M'` consists of $`0` and the even
+$`i \le n + 1` with $`i - 1 \in M`. The thesis leaves the details out.
+
+{docstring Delsarte.Hamming.IsBinaryProgram}
+{docstring Delsarte.Hamming.IsOddSet}
+{docstring Delsarte.Hamming.evenPart}
+{docstring Delsarte.Hamming.evenPart_example}
+
+The proof needs four identities for binary Krawtchouk numbers, all coefficient
+comparisons in the generating polynomial $`(1 - z)^i (1 + z)^{n - i}`. Appending a
+coordinate multiplies it by $`1 + z` or $`1 - z`. Reversing the coefficients
+gives the symmetry $`K_{n-k}(j) = (-1)^j K_k(j)`. The operator
+$`(n + 1) - z \, d/dz` gives the puncturing identity.
+
+{docstring Delsarte.Hamming.krawtchouk_succ_length}
+{docstring Delsarte.Hamming.krawtchouk_succ_length_succ}
+{docstring Delsarte.Hamming.krawtchouk_reflect}
+{docstring Delsarte.Hamming.krawtchouk_puncture}
+
+A program $`b` of $`(Q, M)` moves each entry $`b_j` to the even index $`j` or
+$`j + 1`. The transform becomes $`(bQ)_k + (bQ)_{n+1-k}`, which is nonnegative.
+In the other direction, $`(n + 1) b_i = (n + 1 - i) b'_i + (i + 1) b'_{i+1}`.
+Its transform is $`(n + 1 - k)` times that of $`b'`, by the puncturing identity.
+Both maps keep the sum, so the two problems have the same program values.
+
+{docstring Delsarte.Hamming.parityExtend_isProgram}
+{docstring Delsarte.Hamming.parityPuncture_isProgram}
+{docstring Delsarte.Hamming.parity_extension}
+
 # What is not yet formalized here
 
 Original Theorem 4.1 and the MacWilliams identities are proved in
 {ref "characters"}[the chapter on characters], where the alphabet carries an
-Abelian group structure. Theorem 4.3 (the parity extension of binary LP
-problems) and the self-duality of the Hamming scheme with respect to the
-character matrix are pending. See {ref "coverage"}[the coverage chapter].
+Abelian group structure. The self-duality of the Hamming scheme with respect to
+the character matrix is pending. See {ref "coverage"}[the coverage chapter].

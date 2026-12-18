@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-29 are verified, 26 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 14 are pending. `coverage.json` is the source
+30 are verified, 26 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 13 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -27,7 +27,8 @@ of truth; the textbook's coverage chapter is generated from it.
   `P = Q = K` (Theorem 4.2), Krawtchouk symmetry/inversion/orthogonality as
   corollaries, the Delsarte inequalities and LP bound for codes, a kernel-checked
   certificate that binary codes of length 13 and minimum distance 5 have at most
-  64 words, and orthogonal arrays as designs (Theorem 4.4).
+  64 words, the binary parity extension of the LP (Theorem 4.3), and orthogonal
+  arrays as designs (Theorem 4.4).
 - The Hamming bound in closed form, derived from the clique–coclique bound.
 - The Johnson scheme `J(n,v)` as a symmetric association scheme, with its valencies.
 - The LP bound for designs (Theorem 3.11 and (3.29)) in dual-certificate form.
