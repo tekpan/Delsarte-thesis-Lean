@@ -122,9 +122,12 @@
     "title": "Strong LP duality and complementary slackness",
     "status": "partial",
     "declarations": [
-      "Delsarte.LinearProgramming.weak_duality"
+      "Delsarte.LinearProgramming.weak_duality",
+      "Delsarte.LinearProgramming.slackness_of_optimal",
+      "Delsarte.LinearProgramming.optimal_of_slackness",
+      "Delsarte.LinearProgramming.duality_gap"
     ],
-    "note": "Weak duality only; no general existence or strong-duality theorem is claimed."
+    "note": "Weak duality, and part (ii): two programs have equal value if and only if the complementary slackness conditions hold. Existence of extremal programs and equality of the optimal values (strong duality) are pending."
   },
   {
     "result": "3.5",
@@ -139,9 +142,13 @@
   {
     "result": "3.6",
     "title": "Optimal dual coefficients",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.LinearProgramming.dual_coeff_le_one",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.dual_coeff_le_one_P",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.dual_coeff_le_one_Q"
+    ],
+    "note": "Proved for every pair of primal and dual programs of equal value, for both P (intersection numbers) and Q (Krein parameters), in symmetric schemes. That extremal programs exist and have equal value needs strong duality, which is pending."
   },
   {
     "result": "3.7",
@@ -202,30 +209,42 @@
   {
     "result": "3.12",
     "title": "Characteristic-matrix design criterion",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.isDesign_iff_charMat",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.exists_spectralFrame",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat"
+    ],
+    "note": "For symmetric schemes, as in the thesis: a nonempty subset is a T-design if and only if H(k) transpose times the all-one vector vanishes for k in T. Spectral frames exist by the spectral theorem."
   },
   {
     "result": "3.13",
     "title": "Characteristic matrices and adjacency matrices",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_transpose",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_transpose_eq"
+    ],
+    "note": "H(k) H(k) transpose equals the sum over i of Q(k, i) times the restricted adjacency matrices, for symmetric schemes with a real spectral frame. The complex case is pending."
   },
   {
     "result": "3.14",
     "title": "Characteristic-matrix norm identity",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.norm_sq_charMat_mul"
+    ],
+    "note": "The Frobenius norm identity with the Krein parameters, for symmetric schemes with a real spectral frame. The complex case is pending."
   },
   {
     "result": "3.15",
     "title": "Orthogonality criterion for characteristic matrices",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_eq_zero_iff",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_self_eq_iff"
+    ],
+    "note": "Both directions, for i different from j and for i = j, for symmetric schemes with a real spectral frame. The complex case is pending."
   },
   {
     "result": "4.1",

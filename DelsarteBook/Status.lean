@@ -84,15 +84,15 @@ mathematical assertion in the dissertation.
 *
   * 3.4: Strong LP duality and complementary slackness
   * Partial
-  * Weak duality only; no general existence or strong-duality theorem is claimed.
+  * Weak duality, and part (ii): two programs have equal value if and only if the complementary slackness conditions hold. Existence of extremal programs and equality of the optimal values (strong duality) are pending.
 *
   * 3.5: Boundedness of primal programs
   * Partial
   * Every program is bounded entrywise by the valencies (and dually by the multiplicities), for symmetric schemes.
 *
   * 3.6: Optimal dual coefficients
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Proved for every pair of primal and dual programs of equal value, for both P (intersection numbers) and Q (Krein parameters), in symmetric schemes. That extremal programs exist and have equal value needs strong duality, which is pending.
 *
   * 3.7: Elias averaging
   * Partial
@@ -115,20 +115,20 @@ mathematical assertion in the dissertation.
   * For a T-design the normalized transformed distribution is a program of (P, N minus T) with objective |X|/|Y|, giving the design LP bound in dual-certificate form; proved for symmetric schemes.
 *
   * 3.12: Characteristic-matrix design criterion
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For symmetric schemes, as in the thesis: a nonempty subset is a T-design if and only if H(k) transpose times the all-one vector vanishes for k in T. Spectral frames exist by the spectral theorem.
 *
   * 3.13: Characteristic matrices and adjacency matrices
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * H(k) H(k) transpose equals the sum over i of Q(k, i) times the restricted adjacency matrices, for symmetric schemes with a real spectral frame. The complex case is pending.
 *
   * 3.14: Characteristic-matrix norm identity
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * The Frobenius norm identity with the Krein parameters, for symmetric schemes with a real spectral frame. The complex case is pending.
 *
   * 3.15: Orthogonality criterion for characteristic matrices
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Both directions, for i different from j and for i = j, for symmetric schemes with a real spectral frame. The complex case is pending.
 :::
 
 # Original Chapter 4

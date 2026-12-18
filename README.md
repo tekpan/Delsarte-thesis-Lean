@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-5 are verified, 18 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 46 are pending. `coverage.json` is the source
+6 are verified, 22 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 41 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -36,6 +36,8 @@ of truth; the textbook's coverage chapter is generated from it.
   codes (`Y⊥⊥ = Y` and `|Y|·|Y⊥| = qⁿ`, Theorem 6.1), and Corollary 6.4: the
   external distance of an additive code is the degree of its dual, and its
   strength is one less than the minimum distance of its dual.
+- Characteristic matrices of a subset (Theorems 3.12–3.15), complementary
+  slackness (Theorem 3.4(ii)) and the bound on optimal dual coefficients (Lemma 3.6).
 - The three-term recurrence (4.11) for Krawtchouk numbers, via the differential
   equation of their generating function.
 
