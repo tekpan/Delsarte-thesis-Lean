@@ -46,6 +46,7 @@ public import Delsarte.Hamming.OrthogonalArray
 public import Delsarte.Hamming.MacWilliams
 public import Delsarte.Hamming.Duality
 public import Delsarte.Hamming.Cosets
+public import Delsarte.Hamming.CosetCharacters
 public import Delsarte.Hamming.SpherePacking
 public import Delsarte.Hamming.DualDistance
 public import Delsarte.Hamming.Perfect
