@@ -148,8 +148,8 @@ mathematical assertion in the dissertation.
   * P = Q = K for H(n,q): the primitive idempotents are built explicitly as sums of tensor idempotents. Self-duality with respect to the character matrix is pending.
 *
   * 4.3: Binary parity extension of the LP
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For an odd subset M of 0..n containing 0, the binary problems in H(n,2) and in H(n+1,2) with the even subset M prime have the same set of program values. Both correspondences of programs, which the thesis omits, are proved from binary Krawtchouk identities.
 *
   * 4.4: Orthogonal arrays and designs
   * Verified

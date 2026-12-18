@@ -289,9 +289,15 @@
   {
     "result": "4.3",
     "title": "Binary parity extension of the LP",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.parity_extension",
+      "Delsarte.Hamming.parityExtend_isProgram",
+      "Delsarte.Hamming.parityPuncture_isProgram",
+      "Delsarte.Hamming.krawtchouk_reflect",
+      "Delsarte.Hamming.krawtchouk_puncture"
+    ],
+    "note": "For an odd subset M of 0..n containing 0, the binary problems in H(n,2) and in H(n+1,2) with the even subset M prime have the same set of program values. Both correspondences of programs, which the thesis omits, are proved from binary Krawtchouk identities."
   },
   {
     "result": "4.4",
