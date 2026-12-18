@@ -14,6 +14,7 @@ import Delsarte.Perfect.Lenstra
 import Delsarte.Perfect.Golay
 import Delsarte.Perfect.DualWeights
 import Delsarte.Perfect.Binary
+import Delsarte.Perfect.Classification
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -298,10 +299,49 @@ a sphere size that is a power of two.
 
 {docstring Delsarte.Perfect.BinaryCheck.good}
 
-The remaining parts of Theorem 6.6 are the alphabets with more than two
-letters, where Tietäväinen's argument also needs lemmas of van Lint and a
-computer search, and Pless's uniqueness of the Golay codes. They are not yet
-formalized.
+# Theorem 6.6 for larger alphabets
+
+Let $`q = p^m \ge 3`. When the order is at least the characteristic,
+$`e \ge p`, there is no perfect additive code at all, and this is proved
+outright. The argument is our own variant of the binary proof.
+
+{docstring Delsarte.Perfect.qary_perfect_of_le}
+
+*A small zero.* The sphere size is a power of $`p`, so
+$`q^e \prod w = e! \, p^r`. Because $`p \le e`, the $`p`-free parts of the
+zeros multiply to the $`p`-free part of $`e!`, which is smaller than $`e!`, and
+one zero is at least $`p` times another.
+
+{docstring Delsarte.Perfect.exists_prime_mul_le}
+
+*Sizes.* Raising the identities at $`1` and $`n` to the powers $`q - 1` and
+$`1` and multiplying gives
+$`q^{eq} \prod (w-1)^{q-1} (n-w) = (q-1)^{e(q-1)} (N)_e^q`. Weighted AM-GM
+bounds every factor, and the small zero contributes an extra factor. Together
+with Bernoulli's inequality this yields $`5 N \le 16 q e (e - 1)`.
+
+{docstring Delsarte.Perfect.amgm_pow}
+{docstring Delsarte.Perfect.cq_bound}
+
+*Divisibility.* Since $`q^e` divides $`(N)_e = e! \binom{N}{e}`, Legendre's
+formula gives $`p^{me - \lfloor e/(p-1) \rfloor} \le N`. The two bounds leave
+$`e \le 40` and $`m \le 14`, and the kernel checks that box in about a second.
+
+{docstring Delsarte.Perfect.QaryCheck.goodQ}
+
+# The classification
+
+Putting the cases together gives Theorem 6.6. The case $`e < p` with
+$`q \ge 3` is where Tietäväinen's argument needs van Lint's lemmas and a
+computer search. That arithmetic step is stated as an explicit hypothesis, so
+the theorem below is conditional on it and nothing else.
+
+{docstring Delsarte.Perfect.LloydCondition}
+{docstring Delsarte.Perfect.SmallOrderClassification}
+{docstring Delsarte.Perfect.lloydCondition_of_perfect}
+{docstring Delsarte.Perfect.perfect_classification}
+
+Pless's uniqueness of the Golay codes is not yet formalized.
 The inner product on the alphabet is assumed as a structure, with the
 standard instance on the integers modulo N. That every finite Abelian group
 carries one is not formalized.

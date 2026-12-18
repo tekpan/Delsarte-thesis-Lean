@@ -311,7 +311,7 @@ mathematical assertion in the dissertation.
 *
   * 6.6: Perfect additive-code classification
   * Partial
-  * Partial. Proved: Lenstra's step (the alphabet of a perfect additive code of order 1 <= e < n has prime-power size), the ternary and binary Golay codes are perfect, Lloyd's theorem for perfect additive codes with the product identities, and the full binary case: a binary perfect additive code with 1 < e < (n-1)/2 has (n, e) = (23, 3). Not yet formalized: alphabets with more than two letters (Tietavainen) and Pless's uniqueness of the Golay codes.
+  * Partial. Proved: Lenstra's step (the alphabet of a perfect additive code of order 1 <= e < n has prime-power size q = p^m), the ternary and binary Golay codes are perfect, Lloyd's theorem with the product identities, the full binary case ((n, e) = (23, 3)), and nonexistence for q >= 3 with e >= p. The full classification is proved conditionally: the remaining arithmetic case q >= 3, e < p (Tietavainen and van Lint) is an explicit hypothesis, SmallOrderClassification. Not yet formalized: that hypothesis and Pless's uniqueness of the Golay codes.
 *
   * 6.7: Coset diagonalization
   * Verified

@@ -58,6 +58,9 @@ public import Delsarte.Perfect.LloydPoly
 public import Delsarte.Perfect.DualWeights
 public import Delsarte.Perfect.BinaryCheck
 public import Delsarte.Perfect.Binary
+public import Delsarte.Perfect.QaryCheck
+public import Delsarte.Perfect.Qary
+public import Delsarte.Perfect.Classification
 public import Delsarte.Hamming.SelfDual
 public import Delsarte.Hamming.Cosets
 public import Delsarte.Hamming.CosetCharacters

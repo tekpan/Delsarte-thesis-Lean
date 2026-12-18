@@ -10,8 +10,10 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 Of the 69 numbered results in Chapters 2–6, 68 are verified. The remaining one,
 the classification of perfect additive codes (Theorem 6.6), is partial: Lenstra's
 reduction to prime-power alphabets, Lloyd's theorem, the perfectness of both Golay
-codes and the full binary case are proved, while alphabets with more than two
-letters and Pless's uniqueness of the Golay codes are in progress. `coverage.json` is the source
+codes, the full binary case and nonexistence for q = p^m ≥ 3 with e ≥ p are proved.
+The classification itself is proved with one explicit arithmetic hypothesis for the
+case e < p (Tietäväinen, van Lint); that hypothesis and Pless's uniqueness of the
+Golay codes are not yet formalized. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
