@@ -181,8 +181,8 @@ mathematical assertion in the dissertation.
   * For a presentation of P (resp. Q) on distinct nodes the polynomials are orthogonal for the weight mu (resp. v), with norms sigma(k) squared equal to |X| v(k) (resp. |X| mu(k)) and the normalization (5.4); both halves of the theorem are proved.
 *
   * 5.2: Sum-polynomial orthogonality
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * The sum polynomials are orthogonal for the weight z times mu, with norms gamma times sigma squared, where gamma is minus the ratio of consecutive leading coefficients. Proved directly through the reproducing property of the sum polynomials rather than the recurrence sketched in the thesis.
 *
   * 5.3: Zeros of the sum polynomial
   * Pending
@@ -233,8 +233,8 @@ mathematical assertion in the dissertation.
   * Both inequalities; equality on the left forces r = e and equality on the right; equality on the right forces disjoint spheres of radius r, that is, a perfect code of order r. The Lloyd condition is Theorem 5.7.
 *
   * 5.15: Minimal-polynomial coefficients
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Part (i) in metric schemes: the components of the minimal polynomial satisfy beta k = 1 for k at most d - 1 - r. Parts (ii) and (iii), on the linear-programming bound, are pending.
 *
   * 5.16: Krein characterization of Q-polynomial schemes
   * Verified
@@ -245,8 +245,8 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 5.18: Characteristic Gram matrices and strength
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Y is a 2e-design exactly when the characteristic matrices H0 to He are orthogonal with squared norm |Y|, and a 2e-design has strength 2e + 1 exactly when Ge transposed times H(e+1) vanishes. Uses Theorem 3.15 and the Krein conditions of Theorem 5.16.
 *
   * 5.19: Rao-Wilson bound
   * Verified
