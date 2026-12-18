@@ -224,9 +224,15 @@
   {
     "result": "4.1",
     "title": "Character sums and Krawtchouk polynomials",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.InnerProduct.sum_natural_weight",
+      "Delsarte.Hamming.InnerProduct",
+      "Delsarte.Hamming.InnerProduct.natural",
+      "Delsarte.Hamming.InnerProduct.sum_pair_ne_zero",
+      "Delsarte.Hamming.zmodInnerProduct"
+    ],
+    "note": "For any inner product on a finite Abelian alphabet (taken as data, as in the thesis), the sum of the natural product over the words of weight k is the Krawtchouk number at the weight. A standard inner product on ZMod N is constructed."
   },
   {
     "result": "4.2",
@@ -488,9 +494,13 @@
   {
     "result": "6.3",
     "title": "MacWilliams identities",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.InnerProduct.macWilliams",
+      "Delsarte.Hamming.InnerProduct.card_mul_dual_weight",
+      "Delsarte.Hamming.InnerProduct.dualCode"
+    ],
+    "note": "The weight distribution of the dual code: |Y| times the number of dual words of weight k equals the sum over i of A(i) K(k, i), for every additive code Y and any inner product on the alphabet."
   },
   {
     "result": "6.4",

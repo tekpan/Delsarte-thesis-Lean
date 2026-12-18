@@ -24,5 +24,6 @@ public import Delsarte.Hamming.Krawtchouk
 public import Delsarte.Hamming.Spectrum
 public import Delsarte.Hamming.LPBound
 public import Delsarte.Hamming.OrthogonalArray
+public import Delsarte.Hamming.MacWilliams
 
 @[expose] public section

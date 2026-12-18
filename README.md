@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-2 are verified, 16 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 51 are pending. `coverage.json` is the source
+4 are verified, 16 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 49 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -28,6 +28,8 @@ of truth; the textbook's coverage chapter is generated from it.
   corollaries, the Delsarte inequalities and LP bound for codes, a kernel-checked
   certificate that binary codes of length 13 and minimum distance 5 have at most
   64 words, and orthogonal arrays as designs (Theorem 4.4).
+- Characters: the natural product and Krawtchouk numbers (Theorem 4.1) and the
+  MacWilliams identities for additive codes (Theorem 6.3).
 
 ## Versions
 
@@ -63,7 +65,7 @@ book rendering and an HTML link check. After changing a status in
 - `Delsarte/Hamming/`: the Hamming scheme (`Scheme`), Krawtchouk numbers
   (`Krawtchouk`), primitive idempotents and eigenmatrices (`Spectrum`), the LP
   bound and the length-13 example (`LPBound`), orthogonal arrays
-  (`OrthogonalArray`).
+  (`OrthogonalArray`), characters and MacWilliams identities (`MacWilliams`).
 - `Delsarte/LinearProgramming.lean`, `Delsarte/Bounds.lean`: weak duality and the
   clique bound. `Delsarte/Code/`: packing and Singleton bounds, and a rational
   LP certificate for a Johnson-type matrix. `Delsarte/Characters.lean`,
