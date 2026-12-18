@@ -55,5 +55,7 @@ public import Delsarte.Johnson.Scheme
 public import Delsarte.Johnson.Eberlein
 public import Delsarte.Johnson.Multiplicities
 public import Delsarte.Johnson.Designs
+public import Delsarte.Farkas
+public import Delsarte.StrongDuality
 
 @[expose] public section
