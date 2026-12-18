@@ -517,9 +517,14 @@
   {
     "result": "5.17",
     "title": "Ideal characterization",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.isQPolynomialWrt_iff",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.isQPolynomialWrt_of_degreeIdeal",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.degreeIdeal_of_isQPolynomialWrt",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.QPolynomial.degreeIdeal"
+    ],
+    "note": "For distinct nodes, the scheme is Q-polynomial with respect to them, for some numbering of the idempotents fixing J0, if and only if deg of f times g is at most the smaller degree in the induced algebra on polynomials of degree at most n."
   },
   {
     "result": "5.18",

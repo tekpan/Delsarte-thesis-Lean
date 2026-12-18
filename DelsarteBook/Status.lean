@@ -241,8 +241,8 @@ mathematical assertion in the dissertation.
   * Both directions, with the top condition required for i + j at most n. The thesis omits the proof; here it is given in full, using the symmetry of mu(k) times the Krein parameter in its three indices.
 *
   * 5.17: Ideal characterization
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For distinct nodes, the scheme is Q-polynomial with respect to them, for some numbering of the idempotents fixing J0, if and only if deg of f times g is at most the smaller degree in the induced algebra on polynomials of degree at most n.
 *
   * 5.18: Characteristic Gram matrices and strength
   * Verified
