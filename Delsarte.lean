@@ -53,6 +53,9 @@ public import Delsarte.Hamming.Duality
 public import Delsarte.Hamming.AbelianDuality
 public import Delsarte.Perfect.Lenstra
 public import Delsarte.Perfect.Golay
+public import Delsarte.Perfect.Lloyd
+public import Delsarte.Perfect.LloydPoly
+public import Delsarte.Perfect.DualWeights
 public import Delsarte.Hamming.SelfDual
 public import Delsarte.Hamming.Cosets
 public import Delsarte.Hamming.CosetCharacters

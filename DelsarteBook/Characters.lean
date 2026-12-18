@@ -12,6 +12,7 @@ import Delsarte.Hamming.RestrictedDimension
 import Delsarte.Hamming.CosetScheme
 import Delsarte.Perfect.Lenstra
 import Delsarte.Perfect.Golay
+import Delsarte.Perfect.DualWeights
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -231,6 +232,33 @@ $`3^6 (1 + 22 + 220) = 3^{11}` and $`2^{12} (1 + 23 + 253 + 1771) = 2^{23}`.
 {docstring Delsarte.Perfect.ternaryGolay_isPerfect}
 {docstring Delsarte.Perfect.binaryGolayGen}
 {docstring Delsarte.Perfect.binaryGolay_isPerfect}
+
+Lloyd's theorem is the starting point of every nonexistence proof. For a
+perfect additive code it has a short proof with characters. Every word is
+uniquely $`y + z` with $`y \in Y` and $`w(z) \le e`. Summing the character
+$`\langle \cdot, x' \rangle` of a nonzero dual word over all words gives
+$`0 = |Y| \sum_{w(z) \le e} \langle z, x' \rangle`, and by Theorem 4.1 the
+second factor is the Lloyd number $`\Psi_e(w(x')) = \sum_{j \le e} K_j(w(x'))`.
+
+{docstring Delsarte.Perfect.lloydNum}
+{docstring Delsarte.Perfect.lloydNum_dual_weight}
+
+The Lloyd number is the value of a polynomial of degree $`e` with leading
+coefficient $`(-q)^e / e!`, so it has at most $`e` zeros. On the other hand
+the covering radius $`e` is at most the external distance (Theorem 5.10),
+which is the number of distinct nonzero dual weights (Corollary 6.4). So the
+nonzero dual weights are exactly $`e` integer zeros of the Lloyd polynomial.
+
+{docstring Delsarte.Perfect.lloydPoly_eq_prod}
+{docstring Delsarte.Perfect.card_dualWeights}
+
+Evaluating the factorization at $`0`, $`1` and $`n` gives three product
+identities. They carry the arithmetic information used by the nonexistence
+proofs.
+
+{docstring Delsarte.Perfect.prod_dualWeights}
+{docstring Delsarte.Perfect.prod_dualWeights_sub_one}
+{docstring Delsarte.Perfect.prod_card_sub_dualWeights}
 
 The remaining two ingredients of Theorem 6.6, Tietäväinen's nonexistence
 theorem and Pless's uniqueness of the Golay codes, are not yet formalized.
