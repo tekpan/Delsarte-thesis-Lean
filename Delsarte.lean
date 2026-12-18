@@ -6,6 +6,7 @@ public import Delsarte.AssociationScheme.FiniteFunctionAlgebra
 public import Delsarte.AssociationScheme.SpectralAlgebra
 public import Delsarte.AssociationScheme.PrimitiveIdempotents
 public import Delsarte.AssociationScheme.CanonicalSpectrum
+public import Delsarte.AssociationScheme.ComplexSpectrum
 public import Delsarte.AssociationScheme.Eigenmatrices
 public import Delsarte.AssociationScheme.Distribution
 public import Delsarte.AssociationScheme.Parameters
