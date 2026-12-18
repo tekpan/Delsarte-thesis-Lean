@@ -4,6 +4,7 @@ import Delsarte.AssociationScheme.CharacteristicMatrices
 import Delsarte.AssociationScheme.OptimalPrograms
 import Delsarte.StrongDuality
 import Delsarte.AssociationScheme.Complex.Subsets
+import Delsarte.AssociationScheme.Complex.CharacteristicMatrices
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -216,3 +217,17 @@ $`\mu_k P_i(k) = v_i \overline{Q_k(i)}`.
 {docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.isDesign_iff_projection}
 {docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.design_isProgram}
 {docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.design_bound}
+
+Characteristic matrices work the same way with a complex spectral frame, using
+the conjugate transpose. The entrywise product $`E_i \circ E_j^T` is positive
+semidefinite, so its coefficients in the basis $`E_k`, the Hermitian Krein
+parameters, are nonnegative. Their value at $`k = 0` is $`\delta_{ij} \mu_i`,
+which gives Theorem 3.15 without symmetry.
+
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.charMat_mul_conjTranspose}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.kreinStar}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.kreinStar_nonneg}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.kreinStar_zero}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.norm_sq_charMat_mul}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.charMat_mul_eq_zero_iff}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.charMat_mul_self_eq_iff}

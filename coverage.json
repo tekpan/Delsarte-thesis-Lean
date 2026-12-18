@@ -304,31 +304,41 @@
   {
     "result": "3.13",
     "title": "Characteristic matrices and adjacency matrices",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_transpose",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_transpose_eq"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_transpose_eq",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.charMat_mul_conjTranspose",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.charMat_mul_conjTranspose_eq",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.exists_spectralFrame"
     ],
-    "note": "H(k) H(k) transpose equals the sum over i of Q(k, i) times the restricted adjacency matrices, for symmetric schemes with a real spectral frame. The complex case is pending."
+    "note": "H(k) H(k) transpose equals the sum over i of Q(k, i) times the restricted adjacency matrices, for symmetric schemes with a real spectral frame. For every commutative scheme the same holds with the conjugate transpose and the complex spectral frame."
   },
   {
     "result": "3.14",
     "title": "Characteristic-matrix norm identity",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
-      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.norm_sq_charMat_mul"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.norm_sq_charMat_mul",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.norm_sq_charMat_mul",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.kreinStar",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.hadamard_projection_transpose",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.kreinStar_nonneg"
     ],
-    "note": "The Frobenius norm identity with the Krein parameters, for symmetric schemes with a real spectral frame. The complex case is pending."
+    "note": "The Frobenius norm identity with the Krein parameters, for symmetric schemes with a real spectral frame. For every commutative scheme the norm of H(i) adjoint times H(j) is expressed with the Hermitian Krein parameters, the coefficients of the entrywise product of E(i) and the transpose of E(j); they are nonnegative and equal the Krein parameters in the symmetric case."
   },
   {
     "result": "3.15",
     "title": "Orthogonality criterion for characteristic matrices",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_eq_zero_iff",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_self_eq_iff"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.charMat_mul_self_eq_iff",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.charMat_mul_eq_zero_iff",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.charMat_mul_self_eq_iff",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.kreinStar_zero"
     ],
-    "note": "Both directions, for i different from j and for i = j, for symmetric schemes with a real spectral frame. The complex case is pending."
+    "note": "Both directions, for i different from j and for i = j, for symmetric schemes with a real spectral frame, and for every commutative scheme with the conjugate transpose and the Hermitian Krein parameters."
   },
   {
     "result": "4.1",

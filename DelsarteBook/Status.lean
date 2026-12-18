@@ -119,16 +119,16 @@ mathematical assertion in the dissertation.
   * For symmetric schemes, as in the thesis: a nonempty subset is a T-design if and only if H(k) transpose times the all-one vector vanishes for k in T. Spectral frames exist by the spectral theorem.
 *
   * 3.13: Characteristic matrices and adjacency matrices
-  * Partial
-  * H(k) H(k) transpose equals the sum over i of Q(k, i) times the restricted adjacency matrices, for symmetric schemes with a real spectral frame. The complex case is pending.
+  * Verified
+  * H(k) H(k) transpose equals the sum over i of Q(k, i) times the restricted adjacency matrices, for symmetric schemes with a real spectral frame. For every commutative scheme the same holds with the conjugate transpose and the complex spectral frame.
 *
   * 3.14: Characteristic-matrix norm identity
-  * Partial
-  * The Frobenius norm identity with the Krein parameters, for symmetric schemes with a real spectral frame. The complex case is pending.
+  * Verified
+  * The Frobenius norm identity with the Krein parameters, for symmetric schemes with a real spectral frame. For every commutative scheme the norm of H(i) adjoint times H(j) is expressed with the Hermitian Krein parameters, the coefficients of the entrywise product of E(i) and the transpose of E(j); they are nonnegative and equal the Krein parameters in the symmetric case.
 *
   * 3.15: Orthogonality criterion for characteristic matrices
-  * Partial
-  * Both directions, for i different from j and for i = j, for symmetric schemes with a real spectral frame. The complex case is pending.
+  * Verified
+  * Both directions, for i different from j and for i = j, for symmetric schemes with a real spectral frame, and for every commutative scheme with the conjugate transpose and the Hermitian Krein parameters.
 :::
 
 # Original Chapter 4
