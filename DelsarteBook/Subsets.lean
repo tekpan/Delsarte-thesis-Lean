@@ -2,6 +2,7 @@ import VersoManual
 import Delsarte.AssociationScheme.Subsets
 import Delsarte.AssociationScheme.CharacteristicMatrices
 import Delsarte.AssociationScheme.OptimalPrograms
+import Delsarte.StrongDuality
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -110,6 +111,37 @@ Krein parameters, which are nonnegative by Lemma 2.4.
 {docstring Delsarte.LinearProgramming.dual_coeff_le_one}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.dual_coeff_le_one_P}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.dual_coeff_le_one_Q}
+
+# Strong duality
+
+Original Theorem 3.4 says that the problem $`(A, M)` and its dual $`(A, M)'`
+both have extremal programs, and that the maximum of $`g` equals the minimum of
+$`\gamma`. The proof here is self-contained. A maximal program exists because
+the programs form a compact set: they are closed, and bounded by Lemma 3.5. The
+dual is reached through Farkas' lemma, which is derived from Carathéodory's
+theorem for cones and the separation theorem for closed convex sets.
+
+{docstring Delsarte.Farkas.farkas}
+{docstring Delsarte.LinearProgramming.IsDualProgram}
+{docstring Delsarte.LinearProgramming.exists_maximal_program}
+
+Write $`g^*` for the maximal value. Farkas' lemma produces a dual program of
+value at most $`g^*` unless some vector $`y \ge 0` separates. If the
+coordinate of $`y` belonging to the objective is positive, then $`y` rescales
+to a primal program with value above $`g^*`, which is impossible. If that
+coordinate vanishes, then $`y` is a recession direction: adding it to a maximal
+program gives another program, and the value cannot grow. Weak duality then
+closes the gap.
+
+{docstring Delsarte.LinearProgramming.strong_duality}
+{docstring Delsarte.LinearProgramming.maximal_eq_minimal}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.strong_duality_Q}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.strong_duality_P}
+
+With strong duality, Lemma 3.6 applies to every pair of extremal programs, and
+the clique bound of Theorem 3.8 becomes the optimal value $`g(Q, M)`.
+
+{docstring Delsarte.AssociationScheme.card_le_optimal}
 
 # Characteristic matrices
 

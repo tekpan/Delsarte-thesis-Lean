@@ -83,24 +83,24 @@ mathematical assertion in the dissertation.
   * Nonnegativity of the transformed inner distribution and the projection zero criterion; for symmetric schemes the spectral data are constructed, so no extra input remains. The complex case is pending.
 *
   * 3.4: Strong LP duality and complementary slackness
-  * Partial
-  * Weak duality, and part (ii): two programs have equal value if and only if the complementary slackness conditions hold. Existence of extremal programs and equality of the optimal values (strong duality) are pending.
+  * Verified
+  * Complete. Weak duality, existence of a maximal program by compactness, existence of a minimal dual program and equality of the extremal values via Farkas lemma, and part (ii): two programs have equal value if and only if the complementary slackness conditions hold. Specialised to the P and Q problems of a scheme.
 *
   * 3.5: Boundedness of primal programs
   * Partial
   * Every program is bounded entrywise by the valencies (and dually by the multiplicities), for symmetric schemes.
 *
   * 3.6: Optimal dual coefficients
-  * Partial
-  * Proved for every pair of primal and dual programs of equal value, for both P (intersection numbers) and Q (Krein parameters), in symmetric schemes. That extremal programs exist and have equal value needs strong duality, which is pending.
+  * Verified
+  * Proved for every pair of primal and dual programs of equal value, for both P (intersection numbers) and Q (Krein parameters), in symmetric schemes. By strong duality, every maximal program and minimal dual program have equal value, so the hypothesis covers all extremal pairs.
 *
   * 3.7: Elias averaging
   * Partial
   * The Elias averaging argument over crowns, proved for symmetric schemes.
 *
   * 3.8: The clique LP bound
-  * Partial
-  * The dual-certificate LP bound, unconditional for symmetric schemes, and specialised to codes in H(n,q) with the Krawtchouk eigenmatrix, including the length-13, distance-5 example (at most 64 words). Strong duality (optimality of the bound) is pending.
+  * Verified
+  * The dual-certificate LP bound, unconditional for symmetric schemes, and the optimal form: an M-clique has at most g(Q, M) points, the common extremal value of the problem and its dual. Specialised to codes in H(n,q) with the Krawtchouk eigenmatrix, including the length-13, distance-5 example (at most 64 words).
 *
   * 3.9: Clique-coclique product bound
   * Partial
