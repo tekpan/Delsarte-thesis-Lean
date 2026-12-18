@@ -8,15 +8,17 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-40 are verified, 23 are proved in an explicitly stated special case or partial form
+41 are verified, 22 are proved in an explicitly stated special case or partial form
 (mostly: for symmetric schemes), and 6 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
 
-- Association schemes, the Bose–Mesner algebra, and (for symmetric schemes) the
-  construction of the primitive idempotents from the scheme axioms alone.
-- Eigenmatrices `P` and `Q`: multiplicities, `μ_j P_i(j) = v_i Q_j(i)`, both
+- Association schemes, the Bose–Mesner algebra, and complex primitive idempotents
+  constructed from the axioms of any commutative scheme (Theorem 2.2).
+  The existing real construction for symmetric schemes is unchanged.
+- Eigenmatrices `P` and `Q`: expansions and inverse identities over ℂ.
+  For symmetric schemes, multiplicities, `μ_j P_i(j) = v_i Q_j(i)`, both
   orthogonality relations, `|P_i(k)| ≤ v_i`, `|Q_k(i)| ≤ μ_k`, and nonnegativity
   of the Krein parameters via the Schur product theorem.
 - Subsets: inner and outer distributions, the Gram identity and rank of the outer
@@ -134,7 +136,8 @@ in `coverage.json`, regenerate the coverage chapter with
 
 - `Delsarte/AssociationScheme/`: scheme axioms and adjacency algebra (`Basic`,
   `Algebra`), joint diagonalization and primitive idempotents (`JointSpectrum`,
-  `SpectralAlgebra`, `PrimitiveIdempotents`, `CanonicalSpectrum`), eigenmatrices
+  `SpectralAlgebra`, `PrimitiveIdempotents`, `CanonicalSpectrum`), the general
+  complex construction (`ComplexSpectrum`), eigenmatrices
   (`Eigenmatrices`, `Orthogonality`), subsets (`Distribution`, `Subsets`,
   `ConstructedBounds`, `DesignPrograms`), and schemes from homogeneous relations
   (`Homogeneous`).
