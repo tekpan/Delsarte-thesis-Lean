@@ -304,7 +304,7 @@ theorem subIdem_ne_zero (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
         rw [D.wilson_eval]
         rw [← hsum]
         rw [hyy]
-        rw [Finset.sum_subtype (ball (n := n) (S.degree Y - 1))
+        rw [← Finset.sum_subtype (ball (n := n) (S.degree Y - 1))
           (p := fun k : Fin (n + 1) => k.val < S.degree Y) (fun k => by simp; omega)]
       have hzero : D.wilson pres (S.degree Y - 1) = 0 := by
         apply eq_zero_of_natDegree_lt_card_of_eval_eq_zero (D.wilson pres (S.degree Y - 1))
@@ -360,7 +360,94 @@ theorem sum_subIdem_mul (Y : Finset X) (hne : Y.Nonempty) (hG : F.GramOrth Y (S.
   rw [Finset.sum_ite_eq Finset.univ a]
   simp only [Finset.mem_univ, ↓reduceIte, mul_comm (d a) (c a)]
 
+/-- The idempotents sum to the identity. -/
+theorem sum_subIdem (Y : Finset X) : ∑ a, F.subIdem Y a = 1 := by
+  rw [Fintype.sum_option]
+  simp only [subIdem]
+  abel
+
+/-- The expansion of `J_k`, `k < s`, in the restricted adjacency matrices: the
+coefficient of the class `v` is `Φ_k(z_v)`. -/
+theorem subIdem_some_expansion (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
+    (k : {k : Fin (n + 1) // k.val < S.degree Y}) :
+    (Y.card : ℝ) • F.subIdem Y (some k) =
+      ∑ v : SubIdx (S := S) Y, (pres.poly k.1).eval (pres.node v) • relAdj (subRel Y) v := by
+  have hYc : (Y.card : ℝ) ≠ 0 := by exact_mod_cast hne.card_ne_zero
+  ext y y'
+  rw [sum_smul_relAdj_apply]
+  simp only [subIdem, Matrix.smul_apply, smul_eq_mul,
+    F.charMat_mul_transpose_apply, subRel_val, pres.values]
+  field_simp
+
 end SpectralFrame
+
+/-- The annihilator polynomial of `Y`: value `|Y|` at `z_0 = 0`, and zero at the
+nodes of the classes occurring in `Y`. -/
+def designAnnihilator (pres : D.QPolynomial) (Y : Finset X) : ℝ[X] :=
+  annihilator (Y.card : ℝ) ((degreeSet (S := S) Y).image pres.node)
+
+theorem designAnnihilator_eval (pres : D.QPolynomial) (Y : Finset X) (y y' : Y) :
+    (designAnnihilator pres Y).eval (pres.node (S.relation y y')) =
+      if y = y' then (Y.card : ℝ) else 0 := by
+  classical
+  split_ifs with h
+  · rw [h, S.relation_self, pres.node_zero, designAnnihilator, annihilator_eval_zero]
+  · have hm := (subRel (S := S) Y y y').2
+    have h0 : S.relation y y' ≠ 0 := fun h0 =>
+      h (Subtype.ext ((S.diagonal _ _).mp h0))
+    simp only [subRel_val] at hm
+    apply annihilator_eval_mem _ _ _ (Finset.mem_image_of_mem _ (hm.resolve_left h0))
+    rw [← pres.node_zero]
+    exact fun he => h0 (pres.node_injective he)
+
+namespace SpectralFrame
+
+/-- The expansion of `J_s`: the coefficient of the class `v` is
+`α(z_v) - Ψ_{s-1}(z_v)`, with `α` the annihilator polynomial of `Y`. -/
+theorem subIdem_none_expansion (pres : D.QPolynomial) (Y : Finset X)
+    (hs : S.degree Y ≠ 0) :
+    (Y.card : ℝ) • F.subIdem Y none =
+      ∑ v : SubIdx (S := S) Y, ((designAnnihilator pres Y).eval (pres.node v) -
+        (D.wilson pres (S.degree Y - 1)).eval (pres.node v)) • relAdj (subRel Y) v := by
+  ext y y'
+  rw [sum_smul_relAdj_apply]
+  simp only [subRel_val, designAnnihilator_eval, D.wilson_eval]
+  simp only [subIdem, Matrix.smul_apply, Matrix.sub_apply, Matrix.sum_apply, smul_eq_mul,
+    F.charMat_mul_transpose_apply, Matrix.one_apply]
+  have hYc : (Y.card : ℝ) ≠ 0 := by exact_mod_cast Finset.card_ne_zero_of_mem y.2
+  rw [← Finset.mul_sum, mul_sub, ← mul_assoc, mul_inv_cancel₀ hYc, one_mul]
+  have hsum : (∑ k : {k : Fin (n + 1) // k.val < S.degree Y}, D.Q (S.relation y y') k.1) =
+      ∑ k ∈ ball (n := n) (S.degree Y - 1), D.Q (S.relation y y') k := by
+    rw [Finset.sum_subtype (ball (n := n) (S.degree Y - 1))
+      (p := fun k : Fin (n + 1) => k.val < S.degree Y) (fun k => by simp; omega)]
+  rw [hsum]
+  split_ifs <;> simp
+
+end SpectralFrame
+
+/-- **Corollary 5.26.** In the situation of Theorem 5.25 (with `s ≥ 1`), the matrices
+`J_0, …, J_s` are nonzero orthogonal idempotents summing to `I` and spanning the
+Bose-Mesner algebra of the subscheme, so they are its primitive idempotents. Their
+expansions give the second eigenmatrix: `Q'_k(v) = Φ_k(z_{i_v})` for `k < s` and
+`Q'_s(v) = α(z_{i_v}) - Ψ_{s-1}(z_{i_v})`. -/
+theorem subscheme_eigenmatrix (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
+    (hs : S.degree Y ≠ 0)
+    (hY : S.IsDesign D.toSpectralData Y (strengthSet (2 * (S.degree Y - 1))))
+    {C : Fin (n + 1) → Type*} [∀ k, Fintype (C k)] [∀ k, DecidableEq (C k)]
+    (F : D.SpectralFrame C) :
+    (∀ a b, F.subIdem Y a * F.subIdem Y b = if a = b then F.subIdem Y a else 0) ∧
+    (∀ a, F.subIdem Y a ≠ 0) ∧ ∑ a, F.subIdem Y a = 1 ∧
+    Submodule.span ℝ (Set.range (F.subIdem Y)) =
+      Submodule.span ℝ (Set.range (relAdj (subRel (S := S) Y))) ∧
+    (∀ k, (Y.card : ℝ) • F.subIdem Y (some k) =
+      ∑ v : SubIdx (S := S) Y, (pres.poly k.1).eval (pres.node v) • relAdj (subRel Y) v) ∧
+    (Y.card : ℝ) • F.subIdem Y none =
+      ∑ v : SubIdx (S := S) Y, ((designAnnihilator pres Y).eval (pres.node v) -
+        (D.wilson pres (S.degree Y - 1)).eval (pres.node v)) • relAdj (subRel Y) v := by
+  have hG := (F.isDesign_two_mul_iff pres Y hne (S.degree Y - 1)).mp hY
+  exact ⟨SpectralFrame.subIdem_mul Y hne hG, F.subIdem_ne_zero pres Y hne, F.sum_subIdem Y,
+    F.span_subIdem pres Y hne hG, F.subIdem_some_expansion pres Y hne,
+    F.subIdem_none_expansion pres Y hs⟩
 
 /-- **Theorem 5.25.** In a Q-polynomial scheme, a design `Y` of degree `s` and
 strength at least `2s - 2` carries an association scheme: the relation indices are `0`

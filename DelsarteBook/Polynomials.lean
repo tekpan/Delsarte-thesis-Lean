@@ -25,9 +25,9 @@ Hamming bound, the Lloyd theorem and the distance distribution of perfect codes
 in Q-polynomial schemes it covers the Krein characterization (5.16), the strength
 read off the characteristic matrices (5.18), the Rao–Wilson and absolute bounds with
 the characterization and inner distribution of tight designs (5.19–5.22), the
-annihilator coefficients (5.23(i)), regularity (5.24) and the subscheme theorem
-(5.25). The ideal characterization (5.17), the linear-programming parts of 5.15 and
-5.23, and the eigenmatrix of the subscheme (5.26) still require proofs.
+annihilator coefficients (5.23(i)), regularity (5.24), the subscheme theorem
+(5.25) and its eigenmatrix (5.26). The ideal characterization (5.17) and the
+linear-programming parts of 5.15 and 5.23 still require proofs.
 
 # Polynomial presentations
 
@@ -384,6 +384,16 @@ Theorem 2.1 gives the scheme.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.span_subIdem}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.subscheme}
+
+The idempotents $`J_k` are therefore the primitive idempotents of the subscheme,
+and their expansions in the restricted adjacency matrices give its second
+eigenmatrix (Corollary 5.26). For $`k < s` the coefficients are the values
+$`\Phi_k(z_{i_v})`. For $`J_s` they are $`\alpha(z_{i_v}) - \Psi_{s-1}(z_{i_v})`,
+where the annihilator polynomial $`\alpha` takes the value $`|Y|` at $`z_0 = 0`
+and vanishes at the other nodes of $`Y`. So the subscheme is Q-polynomial.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.designAnnihilator}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.subscheme_eigenmatrix}
 
 # Annihilators
 

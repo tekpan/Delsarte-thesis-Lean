@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-28 are verified, 26 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 15 are pending. `coverage.json` is the source
+29 are verified, 26 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 14 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -56,7 +56,8 @@ of truth; the textbook's coverage chapter is generated from it.
   the distance distribution of perfect codes (5.8) and the inner distribution of
   tight designs (5.22).
 - A design of degree `s` and strength at least `2s - 2` in a Q-polynomial scheme
-  is itself an association scheme with `s` classes (Theorem 5.25).
+  is itself an association scheme with `s` classes (Theorem 5.25), and its
+  second eigenmatrix comes from `Φ_k`, the annihilator and `Ψ_{s-1}` (5.26).
 - Codes in metric schemes: the distribution matrix is determined by its first
   `r` columns (Theorem 5.9), the covering radius is at most the external
   distance (5.10), regularity and complete regularity (5.11–5.13), and the
