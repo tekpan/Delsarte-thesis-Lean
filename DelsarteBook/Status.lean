@@ -160,12 +160,12 @@ mathematical assertion in the dissertation.
   * The matrices C r with entries (|x ∩ y| choose r), their expansion (4.22) in the adjacency matrices, and the product formula (4.24), proved by double counting and Vandermonde's identity for 2n ≤ v and r, s ≤ n.
 *
   * 4.6: Johnson eigenmatrices
-  * Partial
-  * The first eigenmatrix: for any canonical spectral data of J(n, v), the idempotents can be numbered with the principal one first so that P k (i) = E k (i), the Eberlein number (4.33). The eigenvalues (4.29) of the matrices C r come from the least nonzero index of each character. The multiplicities (4.32) and the formula for Q are pending.
+  * Verified
+  * For any canonical spectral data of J(n, v) with 2n ≤ v, the idempotents can be numbered with the principal one first so that P k (i) = E k (i), the Eberlein number (4.33), the multiplicities are (v choose i) - (v choose i-1), and Q i (k) = μ i E k (i) / v k. Kantor's rank theorem is proved, not assumed.
 *
   * 4.7: Ordinary block designs and Johnson designs
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * In the numbering of Theorem 4.6, a nonempty code is a design for the idempotents 1, ..., τ exactly when every τ-subset lies in the same number of codewords.
 :::
 
 # Original Chapter 5
