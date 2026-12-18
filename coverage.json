@@ -595,9 +595,13 @@
   {
     "result": "6.8",
     "title": "Coset weight-distribution identity",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.InnerProduct.sum_krawtchouk_mul_natural",
+      "Delsarte.Hamming.InnerProduct.sum_weight_fun_mul_natural",
+      "Delsarte.Hamming.InnerProduct.sum_weight_fun_mul_natural_eq"
+    ],
+    "note": "Proved for an arbitrary function of the weight, which covers every polynomial of degree at most n, together with the explicit identity of the remark following the corollary."
   },
   {
     "result": "6.9",

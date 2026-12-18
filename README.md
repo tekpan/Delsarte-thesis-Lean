@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-8 are verified, 25 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 36 are pending. `coverage.json` is the source
+9 are verified, 25 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 35 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -35,7 +35,9 @@ of truth; the textbook's coverage chapter is generated from it.
   MacWilliams identities for additive codes (Theorem 6.3), duality of additive
   codes (`Y⊥⊥ = Y` and `|Y|·|Y⊥| = qⁿ`, Theorem 6.1), and Corollary 6.4: the
   external distance of an additive code is the degree of its dual, and its
-  strength is one less than the minimum distance of its dual.
+  strength is one less than the minimum distance of its dual. Character sums
+  over an additive code depend only on coset weight distributions of the dual
+  (Corollary 6.8).
 - The converse of Theorem 2.1 (a commutative adjacency algebra gives a scheme) and
   the correspondence between schemes and partitions of orthogonal matrices
   (Lemma 2.5, Theorems 2.6 and 2.7, real case).

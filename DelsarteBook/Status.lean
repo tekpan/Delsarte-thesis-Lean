@@ -318,8 +318,8 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 6.8: Coset weight-distribution identity
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Proved for an arbitrary function of the weight, which covers every polynomial of degree at most n, together with the explicit identity of the remark following the corollary.
 *
   * 6.9: Dimensions of the restricted span and algebra
   * Pending
