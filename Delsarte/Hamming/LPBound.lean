@@ -30,9 +30,11 @@ section General
 
 variable {ι F : Type*} [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] [Nontrivial F]
 
+/-- The second eigenmatrix of the constructed spectral data is `Q_j(i) = K_j(i)`. -/
 @[simp] theorem spectralData_Q (i j : Fin (Fintype.card ι + 1)) :
     (spectralData ι F).Q i j = (krawtchouk (Fintype.card ι) (Fintype.card F) j i : ℝ) := rfl
 
+/-- The primitive idempotents of the constructed spectral data are the `E_j`. -/
 @[simp] theorem spectralData_projection (j : Fin (Fintype.card ι + 1)) :
     (spectralData ι F).projection j = idempotent j := rfl
 

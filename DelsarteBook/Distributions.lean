@@ -8,10 +8,11 @@ open Delsarte
 tag := "distributions"
 %%%
 
-This chapter distinguishes a construction from a conditional theorem.
-The inner distribution is constructed for every finite association scheme.
-Spectral positivity is proved from explicitly supplied symmetric idempotents.
-The existence of those idempotents for every symmetric scheme is not yet formalized.
+The inner distribution is defined for every finite association scheme.
+Spectral positivity is proved here from any supplied family of symmetric
+idempotents. For a symmetric scheme such a family is constructed from the scheme
+axioms in {ref "spectral"}[the chapter on eigenmatrices], so the positivity
+theorems below hold unconditionally in that case.
 
 # Characteristic vectors and subset quadratic forms
 
@@ -56,8 +57,7 @@ semidefinite. The idempotency hypothesis is essential and appears in the type.
 {docstring Delsarte.AssociationScheme.IsDesign}
 {docstring Delsarte.AssociationScheme.isDesign_iff_projection}
 
-The final theorem is the nonnegativity part of original Theorem 3.3,
-conditional on `SpectralData`. It is not a proof of the existence assertion
-in original Theorem 2.2. The projection zero criterion and the design characterization (original 3.10)
-are also checked from these data. The outer-distribution rank formula and
-the zero criteria involving the complete eigenbasis remain pending.
+These theorems are the nonnegativity part of original Theorem 3.3 and the
+projection characterization of designs (original Theorem 3.10), stated for any
+`SpectralData`. The outer-distribution Gram identity and rank formula appear in
+{ref "subsets"}[the chapter on outer distributions].

@@ -1,8 +1,11 @@
 import VersoManual
 import DelsarteBook.References
 import DelsarteBook.AssociationSchemes
+import DelsarteBook.Spectral
 import DelsarteBook.Distributions
+import DelsarteBook.Subsets
 import DelsarteBook.Bounds
+import DelsarteBook.Hamming
 import DelsarteBook.Codes
 import DelsarteBook.Characters
 import DelsarteBook.Polynomials
@@ -18,34 +21,60 @@ shortTitle := "Delsarte"
 authors := ["Delsarte formalization project"]
 %%%
 
-An English Verso textbook accompanying {citet delsarteThesis}[].
-The textbook and its mathematical library use Lean 4.35.0, Verso 4.35.0,
-and mathlib 4.35.0, with exact dependency revisions recorded in the Lake manifest.
+An English Verso textbook accompanying {citet delsarteThesis}[], written for
+graduate students who know linear algebra and some coding theory, and who want to
+see how a classical piece of algebraic combinatorics looks when every step is
+checked by a proof assistant. The book and its library use Lean 4.37.0,
+Mathlib 4.37.0 and Verso 4.37.0; the exact revisions are recorded in the Lake
+manifest of the repository.
 
-*Work in progress. The thesis is not yet fully formalized.*
-Checked results refer to actual Lean declarations with proofs. Partial results
-state their extra hypotheses explicitly. Pending results appear in the
-coverage chapter, without `sorry`, new axioms, or unproved declaration stubs.
-The earlier prose proof companion is a reading aid, not formal evidence.
+*Work in progress. The thesis is not yet fully formalized.* Every statement shown
+in this book is a declaration of the accompanying Lean library, loaded and
+checked when the book is built, and every proof uses only the standard axioms of
+Lean and Mathlib. Results that are proved only in a special case (for instance
+for symmetric schemes) say so in their statement; the coverage chapter lists the
+status of each of the 69 numbered results of the thesis.
 
 # How to read this textbook
 
-Read {ref "association-schemes"}[the combinatorial foundations] first,
-then {ref "distributions"}[subset distributions] and
-{ref "linear-programming"}[the certificate bound].
-{ref "codes"}[Hamming codes] and {ref "characters"}[characters] provide
-independent geometric and algebraic developments.
-{ref "certificates"}[The exact numerical certificate] illustrates the
-difference between a specified finite matrix and a proved eigenmatrix formula.
+Each chapter alternates between mathematical exposition and Lean declarations.
+A declaration box shows the exact statement that Lean has checked; reading the
+hypotheses carefully is part of the exercise. You do not need to read Lean proofs
+to follow the mathematics, but every proof can be found in the repository.
 
-Every displayed declaration is loaded from the checked mathematical library.
-The Lean example blocks are elaborated when the textbook is built.
-The coverage chapter distinguishes a complete original theorem from a proved
-special case or a theorem that assumes spectral data as explicit input.
+A suggested path:
+
+* {ref "association-schemes"}[Association schemes]: the combinatorial definition,
+  adjacency matrices and valencies.
+* {ref "spectral"}[Eigenmatrices of a symmetric scheme]: primitive idempotents,
+  the eigenmatrices $`P` and $`Q`, multiplicities, the orthogonality relations and
+  the Krein conditions.
+* {ref "distributions"}[Subsets and spectral positivity] and
+  {ref "subsets"}[outer distributions, cliques and crowns]: the inner and outer
+  distribution of a subset and the inequalities they satisfy.
+* {ref "linear-programming"}[Linear programming]: weak duality and the clique bound.
+* {ref "hamming"}[The Hamming scheme]: Krawtchouk numbers, an explicit construction
+  of the primitive idempotents, the LP bound for codes with a fully checked
+  numerical example, and orthogonal arrays as designs.
+* {ref "codes"}[Codes in Hamming space], {ref "characters"}[characters],
+  {ref "polynomials"}[annihilator polynomials] and
+  {ref "certificates"}[an exact Johnson-scheme certificate] are shorter
+  independent chapters.
+
+# Related formalizations
+
+Two other open-source projects formalize parts of the same theory in Lean 4:
+the association-scheme and coding-theory files of the TauCeti project, and the
+association-scheme, Krawtchouk and Delsarte LP files of Google DeepMind's
+formal-papers collection. This library is self-contained on top of Mathlib, so
+that it builds with the pinned toolchain alone; it does not import either project.
 
 {include 1 DelsarteBook.AssociationSchemes}
+{include 1 DelsarteBook.Spectral}
 {include 1 DelsarteBook.Distributions}
+{include 1 DelsarteBook.Subsets}
 {include 1 DelsarteBook.Bounds}
+{include 1 DelsarteBook.Hamming}
 {include 1 DelsarteBook.Codes}
 {include 1 DelsarteBook.Characters}
 {include 1 DelsarteBook.Polynomials}

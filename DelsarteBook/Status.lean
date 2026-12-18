@@ -30,16 +30,16 @@ mathematical assertion in the dissertation.
   * Forward adjacency identities and linear independence; the converse and full algebra characterization remain pending.
 *
   * 2.2: Primitive orthogonal idempotents
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * For symmetric schemes the primitive idempotents are constructed from the scheme axioms alone, with the entry formula (2.17) and multiplicity equal to rank. The complex (non-symmetric) case is pending.
 *
   * 2.3: Eigenmatrix orthogonality
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Both orthogonality relations, the identity (2.25) relating P, Q, valencies and multiplicities, the principal row and column (2.18), the eigenvalue form of the intersection numbers (2.19) and the bounds (2.29), for symmetric schemes. The conjugate-transpose form for non-symmetric schemes is pending.
 *
   * 2.4: Krein nonnegativity
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Krein parameters defined by (2.26) and proved nonnegative via the Schur product theorem, for symmetric schemes.
 *
   * 2.5: Dimension of a matrix partition
   * Pending
@@ -71,40 +71,40 @@ mathematical assertion in the dissertation.
   * Current scope
 *
   * 3.1: Outer-distribution Gram matrix
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * The Gram identity for the outer distribution matrix, for symmetric schemes.
 *
   * 3.2: Rank of the outer distribution
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * rank B = number of nonzero transformed inner-distribution entries, for symmetric schemes.
 *
   * 3.3: Nonnegative transformed distribution and zero criteria
   * Partial
-  * Nonnegativity and the projection zero criterion with explicit spectral data; the canonical spectral construction remains pending.
+  * Nonnegativity of the transformed inner distribution and the projection zero criterion; for symmetric schemes the spectral data are constructed, so no extra input remains. The complex case is pending.
 *
   * 3.4: Strong LP duality and complementary slackness
   * Partial
   * Weak duality only; no general existence or strong-duality theorem is claimed.
 *
   * 3.5: Boundedness of primal programs
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Every program is bounded entrywise by the valencies (and dually by the multiplicities), for symmetric schemes.
 *
   * 3.6: Optimal dual coefficients
   * Pending
   * No complete Lean proof is claimed in this version.
 *
   * 3.7: Elias averaging
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * The Elias averaging argument over crowns, proved for symmetric schemes.
 *
   * 3.8: The clique LP bound
   * Partial
-  * Dual-certificate bound with explicit spectral data; the eigenmatrix existence theorem remains pending.
+  * The dual-certificate LP bound, unconditional for symmetric schemes, and specialised to codes in H(n,q) with the Krawtchouk eigenmatrix, including the length-13, distance-5 example (at most 64 words). Strong duality (optimality of the bound) is pending.
 *
   * 3.9: Clique-coclique product bound
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * The product of the sizes of an M-clique and an N-clique is at most the number of points when M and N meet only in 0, for symmetric schemes.
 *
   * 3.10: Projection characterization of designs
   * Partial
@@ -144,16 +144,16 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 4.2: Hamming eigenmatrices and self-duality
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * P = Q = K for H(n,q): the primitive idempotents are built explicitly as sums of tensor idempotents. Self-duality with respect to the character matrix is pending.
 *
   * 4.3: Binary parity extension of the LP
   * Pending
   * No complete Lean proof is claimed in this version.
 *
   * 4.4: Orthogonal arrays and designs
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * A nonempty code is a design of H(n,q) for the index set 1, ..., tau if and only if it is an orthogonal array of strength tau (for tau at most n).
 *
   * 4.5: Johnson inclusion-matrix product
   * Pending
@@ -341,10 +341,11 @@ mathematical assertion in the dissertation.
 # What completion requires
 
 Each pending result needs a mathematical statement, a proof accepted by Lean,
-and an explicit correspondence to the original hypotheses. Spectral-data existence
-is a prerequisite for removing the extra input from the current clique bound.
-Strong LP duality, Johnson and Hamming eigenmatrix constructions, polynomial schemes,
-MacWilliams duality, and the perfect-code classification are substantial remaining work.
+and an explicit correspondence to the original hypotheses. Most partial entries in
+Chapters 2 and 3 are proved for symmetric schemes, where the primitive idempotents
+are constructed over the reals; the complex (non-symmetric) theory is pending.
+Strong LP duality, the Johnson eigenmatrices, polynomial schemes, MacWilliams
+duality, and the perfect-code classification are substantial remaining work.
 
 Historical conjectures are not entered as theorems. The known numerical discrepancy
 on printed page 50 is treated by a separately checked rational certificate.
