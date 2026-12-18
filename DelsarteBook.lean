@@ -61,7 +61,7 @@ A suggested path:
 * {ref "johnson"}[The Johnson scheme]: constant-weight codes and the scheme
   $`J(n, v)` via two-point homogeneity.
 * {ref "codes"}[Codes in Hamming space], {ref "characters"}[characters],
-  {ref "polynomials"}[annihilator polynomials] and
+  {ref "polynomials"}[polynomial schemes] and
   {ref "certificates"}[an exact Johnson-scheme certificate] are shorter
   independent chapters.
 

@@ -328,9 +328,14 @@
   {
     "result": "5.1",
     "title": "Orthogonal polynomials of a scheme",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.PPolynomial.orthogonal",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.PPolynomial.eval_zero",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.QPolynomial.orthogonal",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.QPolynomial.eval_zero"
+    ],
+    "note": "For a presentation of P (resp. Q) on distinct nodes the polynomials are orthogonal for the weight mu (resp. v), with norms sigma(k) squared equal to |X| v(k) (resp. |X| mu(k)) and the normalization (5.4); both halves of the theorem are proved."
   },
   {
     "result": "5.2",
@@ -356,9 +361,14 @@
   {
     "result": "5.5",
     "title": "The MacWilliams parameter inequality",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.PolynomialTheory.macWilliams_inequality",
+      "Delsarte.PolynomialTheory.Presentation.exists_coeffs",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.PPolynomial.macWilliams",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.QPolynomial.macWilliams"
+    ],
+    "note": "Both halves: s(aQ) is at least the floor of t(a)/2 for P-polynomial schemes and s(aP) is at least the floor of t(a)/2 for Q-polynomial schemes, with t(a) at most n."
   },
   {
     "result": "5.6",
@@ -374,9 +384,13 @@
     "declarations": [
       "Delsarte.Code.packing_bound",
       "Delsarte.Hamming.hamming_bound",
-      "Delsarte.Hamming.card_ball"
+      "Delsarte.Hamming.card_ball",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.hamming_bound",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.lloyd_perfect",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.dualValue_lloyd_eq_zero",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.dualValue_lloyd_zero"
     ],
-    "note": "Part (i) for the Hamming scheme: the closed-form Hamming bound, derived from the clique-coclique bound with the valencies of H(n,q); also the geometric disjoint-ball count. Part (i) for general metric schemes and the Lloyd condition of part (ii) are pending."
+    "note": "Parts (i) and (ii) are proved for every P-polynomial scheme by the Lloyd-polynomial LP certificate and complementary slackness, for minimum distance above 2e with 2e at most n. The thesis states them for metric schemes; that these coincide with P-polynomial schemes is Theorem 5.6, still pending. The closed-form Hamming bound for H(n,q) is also proved."
   },
   {
     "result": "5.8",
