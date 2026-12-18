@@ -473,9 +473,14 @@
   {
     "result": "5.16",
     "title": "Krein characterization of Q-polynomial schemes",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.KreinConditions",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.QPolynomial.kreinConditions",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.KreinConditions.nonempty_qPolynomial",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.nonempty_qPolynomial_iff"
+    ],
+    "note": "Both directions, with the top condition required for i + j at most n. The thesis omits the proof; here it is given in full, using the symmetry of mu(k) times the Krein parameter in its three indices."
   },
   {
     "result": "5.17",

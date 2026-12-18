@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-18 are verified, 25 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 26 are pending. `coverage.json` is the source
+19 are verified, 25 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 25 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -54,6 +54,7 @@ of truth; the textbook's coverage chapter is generated from it.
   `r` columns (Theorem 5.9), the covering radius is at most the external
   distance (5.10), regularity and complete regularity (5.11–5.13), and the
   sphere-packing and covering bounds with their equality cases (5.14).
+- Q-polynomial schemes are characterized by the Krein conditions (Theorem 5.16).
 - Designs in Q-polynomial schemes: the Rao–Wilson bound (Theorem 5.19), the
   absolute bound `|Y| ≤ μ_0 + ⋯ + μ_s` (5.20), and tight designs (5.21, first half).
 

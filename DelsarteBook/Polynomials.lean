@@ -4,6 +4,7 @@ import Delsarte.PolynomialSchemes.Basic
 import Delsarte.PolynomialSchemes.Metric
 import Delsarte.PolynomialSchemes.Codes
 import Delsarte.PolynomialSchemes.Designs
+import Delsarte.PolynomialSchemes.QPolynomial
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Polynomial schemes and annihilators" =>
@@ -17,7 +18,8 @@ polynomials (Theorem 5.1), the MacWilliams inequality (Theorem 5.5), the Hamming
 bound and the generalized Lloyd theorem (Theorem 5.7), the characterization of
 P-polynomial schemes as metric schemes (Theorem 5.6), the distribution matrix of
 a code in a metric scheme (Theorems 5.9–5.14), and the Rao–Wilson and absolute
-bounds for designs in Q-polynomial schemes (Theorems 5.19–5.21). The sum polynomials and their zeros,
+bounds for designs in Q-polynomial schemes (Theorems 5.19–5.21), together with
+the Krein-parameter characterization of Q-polynomial schemes (Theorem 5.16). The sum polynomials and their zeros,
 Gaussian quadrature and the tight-design rank bounds still require proofs.
 
 # Polynomial presentations
@@ -188,6 +190,21 @@ Lean proof finds a common point of two spheres by walking along a geodesic.
 {docstring Delsarte.AssociationScheme.IsMetric.sphere_bounds}
 {docstring Delsarte.AssociationScheme.IsMetric.minDistGt_of_covering_eq}
 {docstring Delsarte.AssociationScheme.IsMetric.covering_eq_of_packing_eq}
+
+# The Krein characterization of Q-polynomial schemes
+
+The dual of Theorem 5.6 replaces intersection numbers by Krein parameters, the
+structure constants of the entrywise product of the columns of $`Q`. The thesis
+leaves the proof to the reader as "quite similar"; the Lean proof follows the
+same two steps. A new ingredient is the symmetry of $`\mu_k q_{i,j}^{(k)}` in all
+three indices, which turns the upper bound $`k \le i + j` into the lower bound
+$`|i - j| \le k`.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.KreinConditions}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.multiplicity_mul_krein}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.QPolynomial.kreinConditions}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.KreinConditions.nonempty_qPolynomial}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.nonempty_qPolynomial_iff}
 
 # Designs in Q-polynomial schemes
 
