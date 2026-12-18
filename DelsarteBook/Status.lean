@@ -209,28 +209,28 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 5.9: Span of outer-distribution columns
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For every P-polynomial (equivalently metric) scheme. The relation vectors are shown to work for every nonempty code with the same distance distribution.
 *
   * 5.10: Covering radius and external distance
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Every point is within the external distance r of the code.
 *
   * 5.11: Constancy of outer-distribution rows
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Rows of points at the same distance j from the code agree when j + r is at most d or j = r, for any lower bound d on the minimum distance.
 *
   * 5.12: Regularity from minimum distance
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Codes whose minimum distance is at least the external distance are regular.
 *
   * 5.13: Complete regularity
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Proved under the weaker hypothesis d at least 2r - 1, which covers the three cases of the thesis.
 *
   * 5.14: Packing and covering bounds and equality
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * Both inequalities; equality on the left forces r = e and equality on the right; equality on the right forces disjoint spheres of radius r, that is, a perfect code of order r. The Lloyd condition is Theorem 5.7.
 *
   * 5.15: Minimal-polynomial coefficients
   * Pending

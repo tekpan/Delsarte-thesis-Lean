@@ -405,44 +405,63 @@
   {
     "result": "5.9",
     "title": "Span of outer-distribution columns",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.exists_outer_relation",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.outer_row_eq",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.sum_mul_outer"
+    ],
+    "note": "For every P-polynomial (equivalently metric) scheme. The relation vectors are shown to work for every nonempty code with the same distance distribution."
   },
   {
     "result": "5.10",
     "title": "Covering radius and external distance",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.exists_mem_le_external",
+      "Delsarte.AssociationScheme.IsMetric.exists_mem_le_external"
+    ],
+    "note": "Every point is within the external distance r of the code."
   },
   {
     "result": "5.11",
     "title": "Constancy of outer-distribution rows",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.IsMetric.outer_row_eq_of_nearest",
+      "Delsarte.AssociationScheme.IsMetric.outer_low_entries"
+    ],
+    "note": "Rows of points at the same distance j from the code agree when j + r is at most d or j = r, for any lower bound d on the minimum distance."
   },
   {
     "result": "5.12",
     "title": "Regularity from minimum distance",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.IsMetric.regular"
+    ],
+    "note": "Codes whose minimum distance is at least the external distance are regular."
   },
   {
     "result": "5.13",
     "title": "Complete regularity",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.IsMetric.completelyRegular"
+    ],
+    "note": "Proved under the weaker hypothesis d at least 2r - 1, which covers the three cases of the thesis."
   },
   {
     "result": "5.14",
     "title": "Packing and covering bounds and equality",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.IsMetric.sphere_bounds",
+      "Delsarte.AssociationScheme.IsMetric.minDistGt_of_covering_eq",
+      "Delsarte.AssociationScheme.IsMetric.covering_eq_of_packing_eq",
+      "Delsarte.AssociationScheme.IsMetric.lloyd_perfect"
+    ],
+    "note": "Both inequalities; equality on the left forces r = e and equality on the right; equality on the right forces disjoint spheres of radius r, that is, a perfect code of order r. The Lloyd condition is Theorem 5.7."
   },
   {
     "result": "5.15",
