@@ -233,8 +233,8 @@ mathematical assertion in the dissertation.
   * Both inequalities; equality on the left forces r = e and equality on the right; equality on the right forces disjoint spheres of radius r, that is, a perfect code of order r. The Lloyd condition is Theorem 5.7.
 *
   * 5.15: Minimal-polynomial coefficients
-  * Partial
-  * Part (i) in metric schemes: the components of the minimal polynomial satisfy beta k = 1 for k at most d - 1 - r. Parts (ii) and (iii), on the linear-programming bound, are pending.
+  * Verified
+  * Part (i) in metric schemes: beta k = 1 for k at most d - 1 - r. Part (ii): with nonnegative components, beta 0 is at most 1, and if it equals 1 then every beta k is at most 1 and the code attains the LP bound for designs avoiding L. Part (iii): with positive components up to r, beta 0 = 1 if and only if d - 1 is at least r, and then beta at d - r differs from 1 in a metric scheme.
 *
   * 5.16: Krein characterization of Q-polynomial schemes
   * Verified
@@ -265,8 +265,8 @@ mathematical assertion in the dissertation.
   * For a tight design of order e, with 2e less than n, every zero of the Wilson polynomial is a node of a class occurring in Y, and the inner distribution is given by (5.48) through the Christoffel numbers.
 *
   * 5.23: Annihilator coefficients
-  * Partial
-  * Part (i): the components of the annihilator polynomial, normalized as in (5.44), satisfy alpha k = 1 for k at most t - s, through the relation (5.49). Parts (ii) and (iii), on the linear-programming bound, are pending.
+  * Verified
+  * Part (i): alpha k = 1 for k at most t - s, through the relation (5.49). Part (ii): with nonnegative components, alpha 0 is at most 1, and if it equals 1 then every alpha k is at most 1 and Y attains the LP bound for M-cliques. Part (iii): with positive components up to s, alpha 0 = 1 if and only if t is at least s, and then alpha at t + 1 - s differs from 1, by the Krein conditions.
 *
   * 5.24: Regularity from strength
   * Verified
