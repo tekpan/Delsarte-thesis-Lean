@@ -594,9 +594,14 @@
   {
     "result": "5.25",
     "title": "The subscheme theorem",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.AssociationScheme.CanonicalSpectralData.subscheme",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.span_subIdem",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.subIdem_mul",
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.subIdem_ne_zero"
+    ],
+    "note": "A design of degree s and strength at least 2s - 2 in a Q-polynomial scheme carries an association scheme with the s classes occurring in it. The proof uses orthogonal idempotents built from the characteristic matrices instead of completing an orthogonal matrix."
   },
   {
     "result": "5.26",

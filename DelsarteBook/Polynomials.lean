@@ -8,6 +8,7 @@ import Delsarte.PolynomialSchemes.QPolynomial
 import Delsarte.PolynomialSchemes.SumPolynomials
 import Delsarte.OrthogonalZeros
 import Delsarte.PolynomialSchemes.Strength
+import Delsarte.PolynomialSchemes.Subscheme
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Polynomial schemes and annihilators" =>
@@ -24,9 +25,9 @@ Hamming bound, the Lloyd theorem and the distance distribution of perfect codes
 in Q-polynomial schemes it covers the Krein characterization (5.16), the strength
 read off the characteristic matrices (5.18), the Rao–Wilson and absolute bounds with
 the characterization and inner distribution of tight designs (5.19–5.22), the
-annihilator coefficients (5.23(i)) and regularity (5.24). The ideal characterization
-(5.17), the linear-programming parts of 5.15 and 5.23, and the subscheme theorem
-(5.25, 5.26) still require proofs.
+annihilator coefficients (5.23(i)), regularity (5.24) and the subscheme theorem
+(5.25). The ideal characterization (5.17), the linear-programming parts of 5.15 and
+5.23, and the eigenmatrix of the subscheme (5.26) still require proofs.
 
 # Polynomial presentations
 
@@ -356,6 +357,33 @@ The zeros of the Wilson polynomial are exactly the nodes of the $`e` classes tha
 occur in $`Y`, and $`a_i z_i` is proportional to the Christoffel number of $`z_i`.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.tight_distribution}
+
+# Designs that carry a scheme
+
+Theorem 5.25 says that a design $`Y` of degree $`s` and strength at least
+$`2s - 2` in a Q-polynomial scheme is itself an association scheme. Its relations
+are the classes of $`X` that occur between points of $`Y`, together with the
+identity. The relation indices are the following subtype.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SubIdx}
+
+By Theorem 5.18 the strength gives $`H_k^T H_l = \delta_{kl} |Y| I` for
+$`k, l \le s - 1`. So the matrices $`J_k = |Y|^{-1} H_k H_k^T` for $`k < s`,
+together with $`J_s = I - \sum_{k<s} J_k`, are mutually orthogonal idempotents.
+The idempotent $`J_s` is nonzero: otherwise the Wilson polynomial
+$`\Psi_{s-1}`, of degree $`s - 1`, would vanish at the $`s` nodes of the classes
+in $`Y`.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.subIdem_mul}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.subIdem_ne_zero}
+
+By Theorem 3.13 each $`J_k` is a combination of the restricted adjacency matrices.
+These span a space of dimension at most $`s + 1`, and the $`s + 1` independent
+idempotents span it. Hence the space is a commutative algebra, and the converse of
+Theorem 2.1 gives the scheme.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.span_subIdem}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.subscheme}
 
 # Annihilators
 

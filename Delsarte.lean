@@ -31,6 +31,7 @@ public import Delsarte.PolynomialSchemes.Codes
 public import Delsarte.PolynomialSchemes.Designs
 public import Delsarte.PolynomialSchemes.SumPolynomials
 public import Delsarte.PolynomialSchemes.Strength
+public import Delsarte.PolynomialSchemes.Subscheme
 public import Delsarte.PolynomialSchemes.QPolynomial
 public import Delsarte.Hamming.Scheme
 public import Delsarte.Hamming.Krawtchouk
