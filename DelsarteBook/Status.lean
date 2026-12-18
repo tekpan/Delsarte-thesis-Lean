@@ -265,12 +265,12 @@ mathematical assertion in the dissertation.
   * No complete Lean proof is claimed in this version.
 *
   * 5.23: Annihilator coefficients
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * Part (i): the components of the annihilator polynomial, normalized as in (5.44), satisfy alpha k = 1 for k at most t - s, through the relation (5.49). Parts (ii) and (iii), on the linear-programming bound, are pending.
 *
   * 5.24: Regularity from strength
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * A design of degree s and maximum strength at least s - 1 in a Q-polynomial scheme is regular. The linear independence of the first s equations is shown by testing against the Lagrange-type polynomials vanishing at all but one occurring node.
 *
   * 5.25: The subscheme theorem
   * Pending

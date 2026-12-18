@@ -21,7 +21,8 @@ bound and the generalized Lloyd theorem (Theorem 5.7), the characterization of
 P-polynomial schemes as metric schemes (Theorem 5.6), the distribution matrix of
 a code in a metric scheme (Theorems 5.9–5.14 and 5.15(i)), the strength of a
 design read off its characteristic matrices (Theorem 5.18), and the Rao–Wilson and absolute
-bounds for designs in Q-polynomial schemes with the characterization of tight designs (Theorems 5.19–5.21), together with
+bounds for designs in Q-polynomial schemes with the characterization of tight designs (Theorems 5.19–5.21), the annihilator
+coefficients and regularity of designs (Theorems 5.23(i) and 5.24), together with
 the Krein-parameter characterization of Q-polynomial schemes (Theorem 5.16). The zeros of the sum polynomials,
 Gaussian quadrature and the tight-design rank bounds still require proofs.
 
@@ -290,6 +291,23 @@ the trace argument makes that step unnecessary.
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.sum_charMat_mul_transpose}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.gramOrth_of_absolute_eq}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.isDesign_of_absolute_eq}
+
+The same matrices control the annihilator polynomial of any design. For a
+$`t`-design of degree $`s` and $`k \le t - s`, the Krein conditions give
+$`H_k^T H_j = \delta_{kj} |Y| I` for all $`j \le s`. Multiplying (5.44) by
+$`H_k^T` on the left and $`H_k` on the right leaves $`\alpha_k = 1`, which is part
+(i) of Theorem 5.23.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.annihilator_coeff_eq_one}
+
+Theorem 5.24 is the dual of Theorem 5.12. The row $`B(x)` of a point
+$`x \in Y` lives on the $`s + 1` classes that occur in $`Y`, and the design
+conditions give $`\sum_i B(x, i) \Phi_k(z_i) = |Y| \delta_{0k}` for
+$`k \le s - 1`. The difference of two rows is orthogonal to every polynomial of
+degree at most $`s - 1`. Testing it against $`\prod_{w \neq v} (z - z_w)`
+isolates each entry, so all rows agree.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.design_regular}
 
 # Annihilators
 

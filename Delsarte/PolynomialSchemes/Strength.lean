@@ -25,6 +25,11 @@ The same matrices give the second half of original Theorem 5.21: if `Y` has degr
 `s` and attains the absolute bound `|Y| = μ_0 + ⋯ + μ_s`, then `G_sᵀ G_s = |Y| I`,
 so `Y` is a tight `2s`-design (`isDesign_of_absolute_eq`).
 
+Two more results of Section 5.3 follow from the same tools: the leading components of
+the annihilator polynomial of a `t`-design of degree `s` are `α_0 = ⋯ = α_{t-s} = 1`
+(original Theorem 5.23(i), `annihilator_coeff_eq_one`), and a design with `t ≥ s - 1`
+is regular (original Theorem 5.24, `design_regular`).
+
 The proof combines original Theorem 3.15 (`charMat_mul_eq_zero_iff`,
 `charMat_mul_self_eq_iff`) with the Krein conditions of Theorem 5.16:
 `q_{i,j}^{(k)} = 0` for `k > i + j`, and `q_{i,j}^{(i+j)} ≠ 0`.
@@ -261,6 +266,66 @@ theorem gramOrth_of_absolute_eq (pres : D.QPolynomial) (Y : Finset X) (hne : Y.N
         simpa using hab
       simp [Matrix.one_apply_ne hne, Matrix.one_apply_ne hab]
 
+/-- **Original Theorem 5.23(i).** Let `Y` be a `t`-design of degree `s` in a
+Q-polynomial scheme, and let `α` be the components of its annihilator polynomial, in
+the form `Σ_{j ≤ s} α_j H_j H_jᵀ = |Y| I` of (5.44). Then `α_k = 1` for every
+`k ≤ t - s`.
+
+For `k + s ≤ t` the Krein conditions give `H_kᵀ H_j = δ_{kj} |Y| I` for all `j ≤ s`
+(this is (5.49)); multiplying (5.44) by `H_kᵀ` on the left and `H_k` on the right
+leaves `|Y|² I = α_k |Y|² I`. -/
+theorem annihilator_coeff_eq_one (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
+    (t : ℕ) (hY : S.IsDesign D.toSpectralData Y (strengthSet t)) (α : Fin (n + 1) → ℝ)
+    (hα : ∑ j ∈ ball (n := n) (S.degree Y), α j • (F.charMat Y j * (F.charMat Y j)ᵀ) =
+      (Y.card : ℝ) • (1 : Matrix Y Y ℝ))
+    (k : Fin (n + 1)) (hk : k.val + S.degree Y ≤ t) : α k = 1 := by
+  classical
+  have hK := QPolynomial.kreinConditions D pres
+  have hYc : (Y.card : ℝ) ≠ 0 := by exact_mod_cast hne.card_ne_zero
+  have hμ := D.multiplicity_pos k
+  have hoff : ∀ j : Fin (n + 1), j ∈ ball (n := n) (S.degree Y) → j ≠ k →
+      (F.charMat Y k)ᵀ * F.charMat Y j = 0 := by
+    intro j hj hjk
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
+    exact (F.charMat_mul_eq_zero_iff Y hne (Ne.symm hjk)).mp
+      (krein_mul_transform_eq_zero hK Y hY k j (by omega))
+  have hkey : (F.charMat Y k)ᵀ * (∑ j ∈ ball (n := n) (S.degree Y),
+      α j • (F.charMat Y j * (F.charMat Y j)ᵀ)) * F.charMat Y k =
+      ∑ j ∈ ball (n := n) (S.degree Y), α j • (((F.charMat Y k)ᵀ * F.charMat Y j) *
+        ((F.charMat Y j)ᵀ * F.charMat Y k)) := by
+    rw [Matrix.mul_sum, Matrix.sum_mul]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Matrix.mul_smul, Matrix.smul_mul]
+    simp only [Matrix.mul_assoc]
+  rw [hα, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul] at hkey
+  have hterm : ∀ j ∈ ball (n := n) (S.degree Y), j ≠ k →
+      α j • (((F.charMat Y k)ᵀ * F.charMat Y j) * ((F.charMat Y j)ᵀ * F.charMat Y k)) = 0 := by
+    intro j hj hjk
+    rw [hoff j hj hjk, Matrix.zero_mul, smul_zero]
+  by_cases hkb : k ∈ ball (n := n) (S.degree Y)
+  · rw [Finset.sum_eq_single k hterm (fun h => absurd hkb h)] at hkey
+    have hkb' := hkb
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hkb'
+    have hdiag : (F.charMat Y k)ᵀ * F.charMat Y k = (Y.card : ℝ) • 1 :=
+      (F.charMat_mul_self_eq_iff Y hne k).mp
+        (krein_mul_transform_eq_zero hK Y hY k k (by omega))
+    rw [hdiag] at hkey
+    have hcard : 0 < Fintype.card (C k) := by
+      have := F.card_col k
+      have : (0 : ℝ) < Fintype.card (C k) := by rw [this]; exact hμ
+      exact_mod_cast this
+    obtain ⟨c⟩ := Fintype.card_pos_iff.mp hcard
+    have h := congrFun (congrFun hkey c) c
+    simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one,
+      Matrix.mul_smul] at h
+    have hY2 : (Y.card : ℝ) * Y.card ≠ 0 := mul_ne_zero hYc hYc
+    apply mul_right_cancel₀ hY2
+    linear_combination -h
+  · rw [Finset.sum_eq_zero fun j hj => hterm j hj fun h => hkb (h ▸ hj)] at hkey
+    have h := congrArg Matrix.trace hkey
+    rw [Matrix.trace_smul, F.trace_charMat, Matrix.trace_zero, smul_eq_mul] at h
+    exact absurd h (mul_ne_zero hYc (mul_ne_zero hYc hμ.ne'))
+
 end SpectralFrame
 
 /-- **Original Theorem 5.21 (tight designs), second half.** In a Q-polynomial scheme,
@@ -271,6 +336,111 @@ theorem isDesign_of_absolute_eq (pres : D.QPolynomial) (Y : Finset X) (hne : Y.N
     S.IsDesign D.toSpectralData Y (strengthSet (2 * S.degree Y)) := by
   obtain ⟨C, _, _, ⟨F⟩⟩ := D.exists_spectralFrame
   exact (F.isDesign_two_mul_iff pres Y hne _).mpr (F.gramOrth_of_absolute_eq pres Y hne heq)
+/-- **Original Theorem 5.24.** In a Q-polynomial scheme, a design `Y` of degree `s`
+and maximum strength at least `s - 1` is regular: the rows `B(x)`, `x ∈ Y`, of its
+distribution matrix all coincide.
+
+The row of `x ∈ Y` is supported on `{0} ∪ M`, where `M` is the set of the `s`
+classes occurring in `Y`, and satisfies `Σ_i B(x, i) Φ_k(z_i) = |Y| δ_{0k}` for
+`k ≤ s - 1`. The difference `d` of two rows is then orthogonal to every polynomial of
+degree at most `s - 1`; testing against `∏_{w ∈ M, w ≠ v} (z - z_w)` gives `d_v = 0`. -/
+theorem design_regular (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
+    (hY : S.IsDesign D.toSpectralData Y (strengthSet (S.degree Y - 1)))
+    (x x' : X) (hx : x ∈ Y) (hx' : x' ∈ Y) (i : Fin (n + 1)) :
+    S.outerDistribution Y x i = S.outerDistribution Y x' i := by
+  classical
+  set M := degreeSet (S := S) Y with hMdef
+  have hs : S.degree Y = #M := rfl
+  have hsn : S.degree Y - 1 ≤ n := by
+    have := Finset.card_le_univ M
+    rw [Fintype.card_fin] at this
+    omega
+  let d : Fin (n + 1) → ℝ := fun i =>
+    S.outerDistribution Y x i - S.outerDistribution Y x' i
+  suffices h : ∀ i, d i = 0 from sub_eq_zero.mp (h i)
+  -- the support of `d` lies in `M`
+  have hsupp : ∀ i, i ∉ M → d i = 0 := by
+    intro i hi
+    by_cases hi0 : i = 0
+    · subst hi0
+      have h1 : ∀ z ∈ Y, S.outerDistribution Y z 0 = 1 := by
+        intro z hz
+        rw [outerDistribution_eq_card]
+        have : ({y ∈ Y | S.relation z y = 0} : Finset X) = {z} := by
+          ext y
+          simp only [Finset.mem_filter, Finset.mem_singleton]
+          constructor
+          · rintro ⟨_, h⟩
+            exact ((S.diagonal z y).mp h).symm
+          · rintro rfl
+            exact ⟨hz, S.relation_self _⟩
+        simp [this]
+      simp [d, h1 x hx, h1 x' hx']
+    · have h0 : ∀ z ∈ Y, S.outerDistribution Y z i = 0 := by
+        intro z hz
+        rw [outerDistribution_eq_card]
+        have : ({y ∈ Y | S.relation z y = i} : Finset X) = ∅ := by
+          rw [Finset.filter_eq_empty_iff]
+          intro y hy hyi
+          apply hi
+          simp only [M, degreeSet, Finset.mem_filter, Finset.mem_univ, true_and]
+          exact ⟨hi0, innerDistribution_ne_zero_of_mem Y z y hz hy hyi⟩
+        simp [this]
+      simp [d, h0 x hx, h0 x' hx']
+  -- `d` is orthogonal to the columns `Q_k`, `k ≤ s - 1`
+  have hQ : ∀ k : Fin (n + 1), k.val ≤ S.degree Y - 1 → ∑ i, d i * D.Q i k = 0 := by
+    intro k hk
+    by_cases hk0 : k = 0
+    · subst hk0
+      simp only [d, Finset.sum_sub_distrib, D.Q_zero, mul_one,
+        sum_outerDistribution, sub_self]
+    · have hk1 : 1 ≤ k.val := Nat.one_le_iff_ne_zero.mpr fun h => hk0 (Fin.ext h)
+      have hz := (S.transform_zero_iff_outer D.toSpectralData Y hne k).mp
+        (hY k (by simp [strengthSet, hk1, hk]))
+      have hx0 := hz x
+      have hx0' := hz x'
+      rw [Matrix.mul_apply] at hx0 hx0'
+      simp only [d, sub_mul, Finset.sum_sub_distrib]
+      rw [hx0, hx0', sub_self]
+  -- hence to every polynomial of degree at most `s - 1`
+  have hpoly : ∀ f : ℝ[X], f.natDegree ≤ S.degree Y - 1 →
+      ∑ i, d i * f.eval (pres.node i) = 0 := by
+    intro f hf
+    obtain ⟨b, hb0, rfl⟩ := pres.exists_coeffs _ hsn f hf
+    simp only [eval_finsetSum, eval_mul, eval_C, pres.values, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_eq_zero fun k _ => ?_
+    by_cases hk : k.val ≤ S.degree Y - 1
+    · calc ∑ i, d i * (b k * D.Q i k) = b k * ∑ i, d i * D.Q i k := by
+            rw [Finset.mul_sum]
+            exact Finset.sum_congr rfl fun i _ => by ring
+        _ = 0 := by rw [hQ k hk, mul_zero]
+    · simp [hb0 k (by omega)]
+  intro v
+  by_cases hv : v ∈ M
+  · set f : ℝ[X] := ∏ w ∈ M.erase v, (Polynomial.X - C (pres.node w)) with hf
+    have hfdeg : f.natDegree ≤ S.degree Y - 1 := by
+      rw [hf, natDegree_prod_of_monic _ _ fun i _ => monic_X_sub_C _]
+      simp only [natDegree_X_sub_C, Finset.sum_const, smul_eq_mul, mul_one]
+      rw [Finset.card_erase_of_mem hv, hs]
+    have h := hpoly f hfdeg
+    rw [Finset.sum_eq_single v] at h
+    · have hfv : f.eval (pres.node v) ≠ 0 := by
+        simp only [f, eval_prod, eval_sub, eval_X, eval_C]
+        rw [Finset.prod_ne_zero_iff]
+        intro w hw
+        exact sub_ne_zero.mpr fun h => (Finset.ne_of_mem_erase hw) (pres.node_injective h).symm
+      exact (mul_eq_zero.mp h).resolve_right hfv
+    · intro i _ hiv
+      by_cases hi : i ∈ M
+      · have : f.eval (pres.node i) = 0 := by
+          simp only [f, eval_prod, eval_sub, eval_X, eval_C]
+          exact Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hiv, hi⟩) (sub_self _)
+        rw [this, mul_zero]
+      · rw [hsupp i hi, zero_mul]
+    · simp
+  · exact hsupp v hv
+
 end CanonicalSpectralData
 end
 end Delsarte.AssociationScheme
