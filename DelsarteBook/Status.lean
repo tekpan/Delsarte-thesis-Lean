@@ -273,8 +273,8 @@ mathematical assertion in the dissertation.
   * A design of degree s and maximum strength at least s - 1 in a Q-polynomial scheme is regular. The linear independence of the first s equations is shown by testing against the Lagrange-type polynomials vanishing at all but one occurring node.
 *
   * 5.25: The subscheme theorem
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * A design of degree s and strength at least 2s - 2 in a Q-polynomial scheme carries an association scheme with the s classes occurring in it. The proof uses orthogonal idempotents built from the characteristic matrices instead of completing an orthogonal matrix.
 *
   * 5.26: Eigenmatrix of the subscheme
   * Pending
