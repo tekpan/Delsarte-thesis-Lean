@@ -21,10 +21,12 @@ public import Delsarte.Characters
 public import Delsarte.Polynomial
 public import Delsarte.Hamming.Scheme
 public import Delsarte.Hamming.Krawtchouk
+public import Delsarte.Hamming.KrawtchoukRecurrence
 public import Delsarte.Hamming.Spectrum
 public import Delsarte.Hamming.LPBound
 public import Delsarte.Hamming.OrthogonalArray
 public import Delsarte.Hamming.MacWilliams
+public import Delsarte.Hamming.Duality
 public import Delsarte.Hamming.SpherePacking
 public import Delsarte.Hamming.DualDistance
 public import Delsarte.Johnson.Scheme

@@ -1,6 +1,7 @@
 import VersoManual
 import Delsarte.Hamming.OrthogonalArray
 import Delsarte.Hamming.SpherePacking
+import Delsarte.Hamming.KrawtchoukRecurrence
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -229,10 +230,27 @@ $`E_S U_L = E_S` whenever $`S \subseteq L`.
 {docstring Delsarte.Hamming.tensorIdempotent_mul_averaging}
 {docstring Delsarte.Hamming.isDesign_iff_isOrthogonalArray}
 
+# The three-term recurrence
+
+The thesis obtains the recurrence (4.11) from the orthogonality relations and
+the general theory of orthogonal polynomials. A shorter route goes through the
+generating function $`G(z) = (1 - z)^u (1 + (q - 1) z)^{n - u}`. Its logarithmic
+derivative is a sum of two simple fractions, so
+
+$$`(1 - z)(1 + (q - 1) z) \, G'(z) = \bigl[(q - 1)(n - u) - u - (q - 1) n z\bigr] G(z).`
+
+Both sides are polynomials, and comparing the coefficients of $`z^{k+1}` is the
+recurrence. The one subtle point in Lean is that $`p \cdot (p^m)' = m p' p^m`
+must hold also for $`m = 0`, where $`p^{m-1}` would be meaningless.
+
+{docstring Delsarte.Hamming.mul_derivative_pow}
+{docstring Delsarte.Hamming.krawtchouk_generating_ode}
+{docstring Delsarte.Hamming.krawtchouk_recurrence}
+
 # What is not yet formalized here
 
 Original Theorem 4.1 and the MacWilliams identities are proved in
 {ref "characters"}[the chapter on characters], where the alphabet carries an
 Abelian group structure. Theorem 4.3 (the parity extension of binary LP
-problems) and the three-term recurrence (4.11) are pending. See
-{ref "coverage"}[the coverage chapter].
+problems) and the self-duality of the Hamming scheme with respect to the
+character matrix are pending. See {ref "coverage"}[the coverage chapter].

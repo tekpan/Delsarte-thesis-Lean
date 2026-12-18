@@ -123,6 +123,34 @@ theorem sum_natural_weight (x : ι → F) (k : ℕ) :
 noncomputable def dualCode (Y : Finset (ι → F)) : Finset (ι → F) :=
   univ.filter fun x' => ∀ y ∈ Y, B.natural y x' = 1
 
+/-- Original Theorem 6.2 for the natural product: summing `⟨y, x'⟩` over an additive
+code `Y` gives `|Y|` when `x' ∈ Y^⊥` and `0` otherwise. -/
+theorem sum_natural_subgroup (Y : AddSubgroup (ι → F)) [DecidablePred (· ∈ Y)]
+    (x' : ι → F) :
+    ∑ y ∈ univ.filter (· ∈ Y), B.natural y x' =
+      if x' ∈ B.dualCode (univ.filter (· ∈ Y)) then ((univ.filter (· ∈ Y)).card : ℂ)
+      else 0 := by
+  have hs := @Finset.sum_subtype _ _ _ (· ∈ Y) (Subtype.fintype _) (univ.filter (· ∈ Y))
+    (by simp) (fun y => B.natural y x')
+  rw [hs]
+  have hc : ((univ.filter (· ∈ Y)).card : ℂ) =
+      (@Fintype.card Y (Subtype.fintype (· ∈ Y)) : ℂ) := by
+    rw [← Fintype.card_subtype]
+  obtain ⟨h1, h2⟩ := @Characters.sum_subgroup _ _ _ _ Y (Subtype.fintype _) _
+    (B.naturalChar x')
+  simp only [naturalChar, AddChar.coe_mk] at h1 h2
+  simp_rw [B.natural_comm _ x']
+  split_ifs with hx
+  · rw [hc]
+    refine h1 fun y => ?_
+    simp only [dualCode, Finset.mem_filter, Finset.mem_univ, true_and] at hx
+    rw [B.natural_comm]
+    exact hx y (by simp)
+  · refine h2 ?_
+    simp only [dualCode, Finset.mem_filter, Finset.mem_univ, true_and, not_forall] at hx
+    obtain ⟨y, hy, hne⟩ := hx
+    exact ⟨⟨y, by simpa using hy⟩, by rw [B.natural_comm] at hne; exact hne⟩
+
 /-- **Original Theorem 6.3 (MacWilliams identities), character form.** For an
 additive code `Y`, `|Y| · |{x' ∈ Y^⊥ : w(x') = k}| = ∑_{y ∈ Y} K_k(w(y))`. -/
 theorem card_mul_dual_weight (Y : AddSubgroup (ι → F)) [DecidablePred (· ∈ Y)] (k : ℕ) :
@@ -130,32 +158,9 @@ theorem card_mul_dual_weight (Y : AddSubgroup (ι → F)) [DecidablePred (· ∈
         ((B.dualCode (univ.filter (· ∈ Y))).filter (fun x' => hammingNorm x' = k)).card =
       ∑ y ∈ univ.filter (· ∈ Y),
         (krawtchouk (Fintype.card ι) (Fintype.card F) k (hammingNorm y) : ℂ) := by
-  let _ : Fintype Y := Subtype.fintype (· ∈ Y)
   simp_rw [← B.sum_natural_weight]
   rw [Finset.sum_comm]
-  -- for fixed `x'`, sum the character `y ↦ ⟨x', y⟩` over the subgroup
-  have hsub : ∀ x' : ι → F, ∑ y ∈ univ.filter (· ∈ Y), B.natural y x' =
-      if x' ∈ B.dualCode (univ.filter (· ∈ Y)) then ((univ.filter (· ∈ Y)).card : ℂ)
-      else 0 := by
-    intro x'
-    have hs := @Finset.sum_subtype _ _ _ (· ∈ Y) (Subtype.fintype _) (univ.filter (· ∈ Y))
-      (by simp) (fun y => B.natural y x')
-    rw [hs]
-    have hc : ((univ.filter (· ∈ Y)).card : ℂ) = (Fintype.card Y : ℂ) := by
-      rw [← Fintype.card_subtype]
-    obtain ⟨h1, h2⟩ := Characters.sum_subgroup Y (B.naturalChar x')
-    simp only [naturalChar, AddChar.coe_mk] at h1 h2
-    simp_rw [B.natural_comm _ x']
-    split_ifs with hx
-    · rw [hc]
-      refine h1 fun y => ?_
-      simp only [dualCode, Finset.mem_filter, Finset.mem_univ, true_and] at hx
-      rw [B.natural_comm]
-      exact hx y (by simp)
-    · refine h2 ?_
-      simp only [dualCode, Finset.mem_filter, Finset.mem_univ, true_and, not_forall] at hx
-      obtain ⟨y, hy, hne⟩ := hx
-      exact ⟨⟨y, by simpa using hy⟩, by rw [B.natural_comm] at hne; exact hne⟩
+  have hsub := B.sum_natural_subgroup Y
   simp_rw [hsub]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul,
     mul_comm, Finset.filter_filter]

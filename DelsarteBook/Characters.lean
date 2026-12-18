@@ -2,6 +2,7 @@ import VersoManual
 import Delsarte.Characters
 import Delsarte.Hamming.MacWilliams
 import Delsarte.Hamming.DualDistance
+import Delsarte.Hamming.Duality
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -84,6 +85,29 @@ In the language of association schemes, the identity says that the weight
 distribution of $`Y^\perp` is $`|Y|^{-1} a Q`, where $`a` is the distance
 distribution of $`Y` and $`Q` is the second eigenmatrix of the Hamming scheme.
 
+# Dual codes
+
+The dual of any set of words is closed under addition, because
+$`x' \mapsto \langle y, x' \rangle` is a character for each fixed $`y`.
+
+{docstring Delsarte.Hamming.InnerProduct.dualSubgroup}
+
+Original Theorem 6.1 says that $`Y^{\perp\perp} = Y` and that $`Y^\perp` is
+isomorphic to $`X / Y`. Its cardinality content, $`|Y| \cdot |Y^\perp| = q^n`,
+comes from counting $`\sum_{x'} \sum_{y \in Y} \langle y, x' \rangle` in two
+ways. Summing over $`y` first gives $`|Y|` for each $`x' \in Y^\perp` and
+$`0` otherwise (Theorem 6.2). Summing over $`x'` first uses character
+orthogonality on the whole space, which kills every $`y \ne 0`.
+
+{docstring Delsarte.Hamming.InnerProduct.sum_natural}
+{docstring Delsarte.Hamming.InnerProduct.card_mul_card_dual}
+
+Applying the count to $`Y^\perp` as well gives
+$`|Y^{\perp\perp}| = |Y|`. Since $`Y \subseteq Y^{\perp\perp}` by the
+symmetry of the inner product, the two codes coincide.
+
+{docstring Delsarte.Hamming.InnerProduct.dualCode_dualCode}
+
 # Strength and dual distance
 
 Original Corollary 6.4 reads the MacWilliams identities through the parameters
@@ -107,6 +131,6 @@ that never mentions the scheme.
 {docstring Delsarte.Hamming.isOrthogonalArray_iff_dual_weight}
 
 The first half of Corollary 6.4 (external distance of $`Y` equals degree of
-$`Y^\perp`), the duality theorem 6.1 ($`Y^{\perp\perp} = Y`), the existence of
-an inner product on every finite Abelian group, and the Golay classification
-remain pending.
+$`Y^\perp`), the group isomorphism $`Y^\perp \cong X / Y` in Theorem 6.1, the
+existence of an inner product on every finite Abelian group, and the Golay
+classification remain pending.
