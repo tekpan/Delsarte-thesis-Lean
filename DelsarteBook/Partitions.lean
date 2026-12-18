@@ -2,6 +2,9 @@ import VersoManual
 import Delsarte.AssociationScheme.Converse
 import Delsarte.AssociationScheme.MatrixPartitions
 import Delsarte.AssociationScheme.TranslationDuality
+import Delsarte.AssociationScheme.Complex.NormalConverse
+import Delsarte.AssociationScheme.Complex.MatrixPartitions
+import Delsarte.AssociationScheme.Complex.TranslationDuality
 open Verso.Genre Manual InlineLean
 open Delsarte
 
@@ -12,8 +15,9 @@ tag := "partitions"
 
 This chapter covers the converse direction of original Theorem 2.1 and the
 correspondence of Section 2.6.1 between association schemes and partitions of
-orthogonal matrices. Everything is over the reals, which is the setting of
-symmetric schemes.
+orthogonal matrices, first over the reals, which is the setting of symmetric
+schemes, and then over the complex numbers, which covers every commutative scheme.
+It ends with the duality of translation schemes.
 
 # From an algebra to a scheme
 
@@ -31,9 +35,18 @@ relation of $`(x, y)`, which is axiom A3.
 {docstring Delsarte.AssociationScheme.ofAlgebra}
 {docstring Delsarte.isScheme_iff_algebra}
 
-The thesis assumes instead that the algebra consists of normal matrices, and
-derives A2 from that through a basis of Hermitian matrices. That step is not
-formalized here.
+The thesis assumes instead that the adjacency matrices are normal, and derives
+A2 from that. The key fact is that the transpose of a normal real matrix $`M` is a
+polynomial in $`M`: over the complex numbers $`M` and $`M^*` have a common
+orthonormal eigenbasis with conjugate eigenvalues, and Lagrange interpolation gives
+a polynomial $`p` with $`p(\lambda) = \overline{\lambda}` on the spectrum. So
+$`D_i^T` lies in the span of the $`D_k`. Since it is a zero-one matrix supported
+on the reversed class $`R_i^{-1}`, the reversed class is a union of classes, and
+applying the same argument to those classes shows that it is a single class.
+
+{docstring Delsarte.exists_polynomial_conjTranspose}
+{docstring Delsarte.exists_inverse_of_normal}
+{docstring Delsarte.isScheme_iff_normal_algebra}
 
 # Block idempotents
 
@@ -84,6 +97,21 @@ $`Q` is invertible. This is original Theorem 2.6.
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.projection_mul_mat}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.partition_of_scheme}
 
+# Complex matrices
+
+All of the above holds for a complex matrix $`S` with
+$`S S^* = S^* S = |X| I`, with $`J_k = |X|^{-1} S_k S_k^*`. The block idempotents
+are Hermitian, so reversing a pair conjugates its value, and the scheme of a
+partition of type $`(n, n)` has the conjugate value as its inverse relation; it
+need not be symmetric. Conversely, every commutative scheme has a complex spectral
+frame, and the assembled matrix gives a partition of type $`(n, n)` whose relations
+are those of the scheme.
+
+{docstring Delsarte.ComplexMatrixPartition.card_le_card_values}
+{docstring Delsarte.ComplexMatrixPartition.exists_scheme}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.exists_spectralFrame}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.partition_of_scheme}
+
 # Duality of translation schemes
 
 Theorem 2.9 gives a dual for every association scheme on a finite Abelian group
@@ -107,3 +135,31 @@ again.
 {docstring Delsarte.AssociationScheme.Translation.dual_isScheme}
 {docstring Delsarte.AssociationScheme.Translation.dualRel_add}
 {docstring Delsarte.AssociationScheme.Translation.sum_lam_mul_mu}
+
+## Through the primitive idempotents
+
+The same duality can be read off the primitive idempotents of the scheme, which
+also identifies the intersection numbers of the dual and its second eigenmatrix.
+For a scheme on a finite abelian group $`G` that is invariant under translation, Every character $`\alpha` is a common eigenvector of the adjacency
+matrices, with eigenvalue $`\lambda_i(\alpha) = \sum_{r(0, z) = i} \alpha(z)`,
+so it lies in exactly one eigenspace; call its index $`\kappa(\alpha)`. Summing
+over the characters of one class recovers the second eigenmatrix:
+$`Q_j(r(x, y)) = \sum_{\kappa(\alpha) = j} \alpha(x) \alpha(-y)`.
+
+On the character group, put $`r^*(\chi, \psi) = \kappa(\psi - \chi)`. By Fourier
+inversion on the character group, the number of characters $`\alpha` with
+$`\kappa(\alpha) = a` and $`\kappa(\omega - \alpha) = b` is the Krein parameter
+$`q_{ab}^{\kappa(\omega)}`, so $`r^*` defines an association scheme, again a
+translation scheme. Its eigenmatrices are swapped: the evaluation vector of a
+point $`x` is an eigenvector of $`D^*_a` with eigenvalue $`Q_a(r(x, 0))`, and the
+projections $`E^*_i` built from the points with $`r(x, 0) = i` satisfy
+$`|G| E^*_i = \sum_a P_i(a) D^*_a`.
+
+{docstring Delsarte.AssociationScheme.IsTranslation}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.charClass}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.Q_eq_sum_char}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.dualCount_eq_krein}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.dualScheme}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.dual_adjacency_mulVec_evalVec}
+{docstring Delsarte.AssociationScheme.ComplexCanonicalSpectralData.dualProjection_expansion}
+{docstring Delsarte.AssociationScheme.dualProjection_mul}

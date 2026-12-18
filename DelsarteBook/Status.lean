@@ -26,32 +26,32 @@ mathematical assertion in the dissertation.
   * Current scope
 *
   * 2.1: Adjacency-algebra characterization
-  * Partial
-  * Both directions for relations satisfying A1 and A2: the relations form a scheme if and only if the real span of the adjacency matrices is a commutative algebra. Deriving A2 from normality of the algebra, as in the thesis, is pending.
+  * Verified
+  * Both directions, as in the thesis: relations satisfying A1 form a scheme if and only if their adjacency matrices are normal and span a commutative algebra. Axiom A2 is derived: the transpose of a normal real matrix is a polynomial in it (via a common unitary eigenbasis and Lagrange interpolation), so each transposed class lies in the span and is a single class. The form assuming A1 and A2 is also kept.
 *
   * 2.2: Primitive orthogonal idempotents
   * Verified
   * For every commutative scheme, the complex Bose–Mesner algebra has a basis of nonzero, pairwise orthogonal Hermitian primitive idempotents summing to the identity, with the normalized all-one principal idempotent. The entry formula (2.17) and equality of multiplicities with positive ranks are proved.
 *
   * 2.3: Eigenmatrix orthogonality
-  * Partial
-  * For all commutative schemes, the complex eigenmatrix expansions, inverse identities PQ = QP = |X| I, adjacency action and principal row and column are proved. The orthogonality relations, (2.25), (2.19) and bounds (2.29) are currently proved for symmetric schemes only.
+  * Verified
+  * For all commutative schemes: both orthogonality relations in conjugate-transpose form (P conjugate-transposed, times the multiplicity diagonal, times P equals |X| times the valency diagonal, and the same for Q with the roles exchanged); the complex form of (2.25), where the multiplicity times P equals the valency times the conjugate of Q; the eigenvalue form of the intersection numbers (2.19); the bounds (2.29) for the complex absolute value; and the conjugation rule for P and Q on inverse relations. The real symmetric versions are kept.
 *
   * 2.4: Krein nonnegativity
-  * Partial
-  * Krein parameters defined by (2.26) and proved nonnegative via the Schur product theorem, for symmetric schemes.
+  * Verified
+  * For all commutative schemes: the Krein parameters, defined by (2.26) from the complex eigenmatrices, are nonnegative real numbers, via the Schur product theorem for the Hermitian primitive idempotents. The symmetric version, with (2.27), is kept.
 *
   * 2.5: Dimension of a matrix partition
-  * Partial
-  * For real matrices S with S S transpose = S transpose S = |X| I and a partition into nonempty blocks. The complex case is pending.
+  * Verified
+  * For complex matrices S with S times its conjugate transpose equal to |X| I in both orders, and a partition into nonempty blocks: each block idempotent is a combination of the relation adjacency matrices (2.37), and there are at least as many relations as blocks. The real form is kept.
 *
   * 2.6: A scheme gives a regular symmetric partition
-  * Partial
-  * For symmetric schemes and the real orthogonal matrix assembled from a spectral frame: the partition is symmetric of type (n, n) and its relations are those of the scheme. Regularity is the valency property. The complex case is pending.
+  * Verified
+  * For every commutative scheme: a complex spectral frame exists, and the matrix S assembled from it is |X| times a unitary matrix; its column partition is of type (n, n), the value on the diagonal is constant, and its relations are exactly those of the scheme. Regularity is the valency property. The real symmetric form is kept.
 *
   * 2.7: Converse partition construction
-  * Partial
-  * For real matrices: a symmetric partition of type (n, n) into nonempty blocks gives a symmetric association scheme whose Bose-Mesner algebra contains every block idempotent. The complex case is pending.
+  * Verified
+  * For complex matrices: a partition of type (n, n) into nonempty blocks, with constant value on the diagonal, gives an association scheme, in general not symmetric, whose inverse relation is the conjugate value and whose complex Bose-Mesner algebra contains every block idempotent. The real form, giving symmetric schemes, is kept.
 *
   * 2.8: Duality of regular schemes
   * Partial
@@ -59,7 +59,7 @@ mathematical assertion in the dissertation.
 *
   * 2.9: Translation-scheme duality
   * Verified
-  * For any translation-invariant scheme on a finite Abelian group, symmetric or not: the dual relations on the character group form a translation-invariant association scheme, and the eigenvalue tables satisfy P times P prime equal to the size of X times the identity, so P prime is Q. The dual is stated on the characters rather than on X through a pairing.
+  * For any translation-invariant scheme on a finite Abelian group, symmetric or not: the dual relations on the character group form a translation-invariant association scheme, and the eigenvalue tables satisfy P times P prime equal to the size of X times the identity, so P prime is Q. The dual is stated on the characters rather than on X through a pairing. Through the primitive idempotents, the intersection numbers of the dual are the Krein parameters of the original scheme, and the dual projections are orthogonal idempotents summing to I whose expansion coefficients are given by P, so Q prime is P.
 :::
 
 # Original Chapter 3

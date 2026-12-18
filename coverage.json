@@ -2,15 +2,18 @@
   {
     "result": "2.1",
     "title": "Adjacency-algebra characterization",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.adjacency_mul",
       "Delsarte.AssociationScheme.adjacency_commute",
       "Delsarte.AssociationScheme.adjacency_linearIndependent",
       "Delsarte.isScheme_iff_algebra",
-      "Delsarte.AssociationScheme.ofAlgebra"
+      "Delsarte.AssociationScheme.ofAlgebra",
+      "Delsarte.isScheme_iff_normal_algebra",
+      "Delsarte.exists_inverse_of_normal",
+      "Delsarte.exists_polynomial_conjTranspose"
     ],
-    "note": "Both directions for relations satisfying A1 and A2: the relations form a scheme if and only if the real span of the adjacency matrices is a commutative algebra. Deriving A2 from normality of the algebra, as in the thesis, is pending."
+    "note": "Both directions, as in the thesis: relations satisfying A1 form a scheme if and only if their adjacency matrices are normal and span a commutative algebra. Axiom A2 is derived: the transpose of a normal real matrix is a polynomial in it (via a common unitary eigenbasis and Lagrange interpolation), so each transposed class lies in the span and is a single class. The form assuming A1 and A2 is also kept."
   },
   {
     "result": "2.2",
@@ -34,7 +37,7 @@
   {
     "result": "2.3",
     "title": "Eigenmatrix orthogonality",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.orthogonality_P",
       "Delsarte.AssociationScheme.CanonicalSpectralData.orthogonality_Q",
@@ -48,51 +51,71 @@
       "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.Q_mul_P",
       "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.P_principal",
       "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.Q_principal",
-      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.adjacency_mul_projection"
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.adjacency_mul_projection",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.orthogonality_P",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.orthogonality_Q",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.multiplicity_mul_P",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.P_mul_P",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.norm_Q_le",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.norm_P_le",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.P_inverse",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.Q_inverse"
     ],
-    "note": "For all commutative schemes, the complex eigenmatrix expansions, inverse identities PQ = QP = |X| I, adjacency action and principal row and column are proved. The orthogonality relations, (2.25), (2.19) and bounds (2.29) are currently proved for symmetric schemes only."
+    "note": "For all commutative schemes: both orthogonality relations in conjugate-transpose form (P conjugate-transposed, times the multiplicity diagonal, times P equals |X| times the valency diagonal, and the same for Q with the roles exchanged); the complex form of (2.25), where the multiplicity times P equals the valency times the conjugate of Q; the eigenvalue form of the intersection numbers (2.19); the bounds (2.29) for the complex absolute value; and the conjugation rule for P and Q on inverse relations. The real symmetric versions are kept."
   },
   {
     "result": "2.4",
     "title": "Krein nonnegativity",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.krein_nonneg",
       "Delsarte.AssociationScheme.CanonicalSpectralData.krein_comm",
       "Delsarte.AssociationScheme.CanonicalSpectralData.krein_zero",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.hadamard_projection"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.hadamard_projection",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.krein_nonneg",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.krein_comm",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.hadamard_projection",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.Q_mul_Q"
     ],
-    "note": "Krein parameters defined by (2.26) and proved nonnegative via the Schur product theorem, for symmetric schemes."
+    "note": "For all commutative schemes: the Krein parameters, defined by (2.26) from the complex eigenmatrices, are nonnegative real numbers, via the Schur product theorem for the Hermitian primitive idempotents. The symmetric version, with (2.27), is kept."
   },
   {
     "result": "2.5",
     "title": "Dimension of a matrix partition",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.MatrixPartition.card_le_card_values",
-      "Delsarte.MatrixPartition.blockIdem_eq_sum"
+      "Delsarte.MatrixPartition.blockIdem_eq_sum",
+      "Delsarte.ComplexMatrixPartition.card_le_card_values",
+      "Delsarte.ComplexMatrixPartition.blockIdem_eq_sum"
     ],
-    "note": "For real matrices S with S S transpose = S transpose S = |X| I and a partition into nonempty blocks. The complex case is pending."
+    "note": "For complex matrices S with S times its conjugate transpose equal to |X| I in both orders, and a partition into nonempty blocks: each block idempotent is a combination of the relation adjacency matrices (2.37), and there are at least as many relations as blocks. The real form is kept."
   },
   {
     "result": "2.6",
     "title": "A scheme gives a regular symmetric partition",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.partition_of_scheme",
-      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.toMatrix"
+      "Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.toMatrix",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.partition_of_scheme",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.SpectralFrame.toMatrix",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.exists_spectralFrame"
     ],
-    "note": "For symmetric schemes and the real orthogonal matrix assembled from a spectral frame: the partition is symmetric of type (n, n) and its relations are those of the scheme. Regularity is the valency property. The complex case is pending."
+    "note": "For every commutative scheme: a complex spectral frame exists, and the matrix S assembled from it is |X| times a unitary matrix; its column partition is of type (n, n), the value on the diagonal is constant, and its relations are exactly those of the scheme. Regularity is the valency property. The real symmetric form is kept."
   },
   {
     "result": "2.7",
     "title": "Converse partition construction",
-    "status": "partial",
+    "status": "verified",
     "declarations": [
       "Delsarte.MatrixPartition.exists_scheme",
-      "Delsarte.MatrixPartition.sum_value"
+      "Delsarte.MatrixPartition.sum_value",
+      "Delsarte.ComplexMatrixPartition.exists_scheme",
+      "Delsarte.ComplexMatrixPartition.sum_value",
+      "Delsarte.ComplexMatrixPartition.rel_swap"
     ],
-    "note": "For real matrices: a symmetric partition of type (n, n) into nonempty blocks gives a symmetric association scheme whose Bose-Mesner algebra contains every block idempotent. The complex case is pending."
+    "note": "For complex matrices: a partition of type (n, n) into nonempty blocks, with constant value on the diagonal, gives an association scheme, in general not symmetric, whose inverse relation is the conjugate value and whose complex Bose-Mesner algebra contains every block idempotent. The real form, giving symmetric schemes, is kept."
   },
   {
     "result": "2.8",
@@ -115,9 +138,12 @@
       "Delsarte.AssociationScheme.Translation.dualRel_add",
       "Delsarte.AssociationScheme.Translation.sum_lam_mul_mu",
       "Delsarte.AssociationScheme.Translation.acts_relAdj",
-      "Delsarte.AssociationScheme.Translation.acts_dualRel"
+      "Delsarte.AssociationScheme.Translation.acts_dualRel",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.dualCount_eq_krein",
+      "Delsarte.AssociationScheme.ComplexCanonicalSpectralData.dualProjection_expansion",
+      "Delsarte.AssociationScheme.dualProjection_mul"
     ],
-    "note": "For any translation-invariant scheme on a finite Abelian group, symmetric or not: the dual relations on the character group form a translation-invariant association scheme, and the eigenvalue tables satisfy P times P prime equal to the size of X times the identity, so P prime is Q. The dual is stated on the characters rather than on X through a pairing."
+    "note": "For any translation-invariant scheme on a finite Abelian group, symmetric or not: the dual relations on the character group form a translation-invariant association scheme, and the eigenvalue tables satisfy P times P prime equal to the size of X times the identity, so P prime is Q. The dual is stated on the characters rather than on X through a pairing. Through the primitive idempotents, the intersection numbers of the dual are the Krein parameters of the original scheme, and the dual projections are orthogonal idempotents summing to I whose expansion coefficients are given by P, so Q prime is P."
   },
   {
     "result": "3.1",
