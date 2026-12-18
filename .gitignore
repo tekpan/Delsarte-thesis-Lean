@@ -1,0 +1,14 @@
+/.lake/
+/_out/
+*.olean
+*.ilean
+/thesis/*.aux
+/thesis/*.log
+/thesis/*.out
+/thesis/*.toc
+/thesis/*.bbl
+/thesis/*.blg
+/thesis/*.fdb_latexmk
+/thesis/*.fls
+/thesis/*.xdv
+/thesis/*.synctex.gz

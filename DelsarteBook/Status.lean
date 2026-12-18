@@ -1,0 +1,356 @@
+import VersoManual
+open Verso.Genre Manual InlineLean
+
+#doc (Manual) "Coverage of the original thesis" =>
+%%%
+tag := "coverage"
+%%%
+
+*The complete formalization is not finished.*
+
+The ledger covers all 69 numbered results in original Chapters 2--6.
+Verified means that the entire original assertion has a checked declaration.
+Partial means that a genuine subresult or an explicitly conditional version is proved.
+Pending means that no complete Lean proof is claimed.
+
+The unnumbered examples, external classification theorems, and referenced constructions
+are additional obligations. Counting the numbered results does not cover every
+mathematical assertion in the dissertation.
+
+# Original Chapter 2
+
+:::table +header (align := left)
+*
+  * Result
+  * Status
+  * Current scope
+*
+  * 2.1: Adjacency-algebra characterization
+  * Partial
+  * Forward adjacency identities and linear independence; the converse and full algebra characterization remain pending.
+*
+  * 2.2: Primitive orthogonal idempotents
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 2.3: Eigenmatrix orthogonality
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 2.4: Krein nonnegativity
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 2.5: Dimension of a matrix partition
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 2.6: A scheme gives a regular symmetric partition
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 2.7: Converse partition construction
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 2.8: Duality of regular schemes
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 2.9: Translation-scheme duality
+  * Pending
+  * No complete Lean proof is claimed in this version.
+:::
+
+# Original Chapter 3
+
+:::table +header (align := left)
+*
+  * Result
+  * Status
+  * Current scope
+*
+  * 3.1: Outer-distribution Gram matrix
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.2: Rank of the outer distribution
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.3: Nonnegative transformed distribution and zero criteria
+  * Partial
+  * Nonnegativity and the projection zero criterion with explicit spectral data; the canonical spectral construction remains pending.
+*
+  * 3.4: Strong LP duality and complementary slackness
+  * Partial
+  * Weak duality only; no general existence or strong-duality theorem is claimed.
+*
+  * 3.5: Boundedness of primal programs
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.6: Optimal dual coefficients
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.7: Elias averaging
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.8: The clique LP bound
+  * Partial
+  * Dual-certificate bound with explicit spectral data; the eigenmatrix existence theorem remains pending.
+*
+  * 3.9: Clique-coclique product bound
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.10: Projection characterization of designs
+  * Partial
+  * Projection characterization with explicit spectral data; construction of the canonical scheme projections remains pending.
+*
+  * 3.11: The design LP bound
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.12: Characteristic-matrix design criterion
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.13: Characteristic matrices and adjacency matrices
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.14: Characteristic-matrix norm identity
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 3.15: Orthogonality criterion for characteristic matrices
+  * Pending
+  * No complete Lean proof is claimed in this version.
+:::
+
+# Original Chapter 4
+
+:::table +header (align := left)
+*
+  * Result
+  * Status
+  * Current scope
+*
+  * 4.1: Character sums and Krawtchouk polynomials
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 4.2: Hamming eigenmatrices and self-duality
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 4.3: Binary parity extension of the LP
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 4.4: Orthogonal arrays and designs
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 4.5: Johnson inclusion-matrix product
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 4.6: Johnson eigenmatrices
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 4.7: Ordinary block designs and Johnson designs
+  * Pending
+  * No complete Lean proof is claimed in this version.
+:::
+
+# Original Chapter 5
+
+:::table +header (align := left)
+*
+  * Result
+  * Status
+  * Current scope
+*
+  * 5.1: Orthogonal polynomials of a scheme
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.2: Sum-polynomial orthogonality
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.3: Zeros of the sum polynomial
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.4: Gaussian quadrature
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.5: The MacWilliams parameter inequality
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.6: Metric characterization of P-polynomial schemes
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.7: Hamming bound and the Lloyd condition
+  * Partial
+  * Geometric disjoint-ball counting; the closed volume, spectral LP certificate, and Lloyd condition remain pending.
+*
+  * 5.8: Distribution of a perfect code
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.9: Span of outer-distribution columns
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.10: Covering radius and external distance
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.11: Constancy of outer-distribution rows
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.12: Regularity from minimum distance
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.13: Complete regularity
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.14: Packing and covering bounds and equality
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.15: Minimal-polynomial coefficients
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.16: Krein characterization of Q-polynomial schemes
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.17: Ideal characterization
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.18: Characteristic Gram matrices and strength
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.19: Rao-Wilson bound
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.20: Annihilator matrix identity and absolute bound
+  * Partial
+  * The entrywise annihilator kernel identity is proved; its characteristic-matrix expansion and rank bound remain pending.
+*
+  * 5.21: Tight designs and equality
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.22: Distribution of a tight design
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.23: Annihilator coefficients
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.24: Regularity from strength
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.25: The subscheme theorem
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 5.26: Eigenmatrix of the subscheme
+  * Pending
+  * No complete Lean proof is claimed in this version.
+:::
+
+# Original Chapter 6
+
+:::table +header (align := left)
+*
+  * Result
+  * Status
+  * Current scope
+*
+  * 6.1: Annihilator duality
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.2: Character sums over a subgroup
+  * Verified
+  * Both subgroup-character-sum cases are proved, using mathlib character orthogonality.
+*
+  * 6.3: MacWilliams identities
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.4: Parameters of dual additive codes
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.5: Perfect codes and additive tight designs
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.6: Perfect additive-code classification
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.7: Coset diagonalization
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.8: Coset weight-distribution identity
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.9: Dimensions of the restricted span and algebra
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.10: Criterion for a restricted scheme
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.11: Duality of restricted and coset schemes
+  * Pending
+  * No complete Lean proof is claimed in this version.
+*
+  * 6.12: Covering radius as characteristic-matrix rank
+  * Pending
+  * No complete Lean proof is claimed in this version.
+:::
+
+# What completion requires
+
+Each pending result needs a mathematical statement, a proof accepted by Lean,
+and an explicit correspondence to the original hypotheses. Spectral-data existence
+is a prerequisite for removing the extra input from the current clique bound.
+Strong LP duality, Johnson and Hamming eigenmatrix constructions, polynomial schemes,
+MacWilliams duality, and the perfect-code classification are substantial remaining work.
+
+Historical conjectures are not entered as theorems. The known numerical discrepancy
+on printed page 50 is treated by a separately checked rational certificate.
+
+# Proof policy
+
+The library uses ordinary Lean kernel checking and standard foundational axioms only.
+The audit rejects project-defined axioms, `sorryAx`, and computational proof oracles.
+An unproved theorem is recorded in this ledger instead of being admitted into Lean.
