@@ -253,12 +253,12 @@ mathematical assertion in the dissertation.
   * Proved by the second (linear-programming) proof of the thesis, for 2e-designs with 2e at most n in a Q-polynomial scheme.
 *
   * 5.20: Annihilator matrix identity and absolute bound
-  * Partial
-  * The absolute bound |Y| at most mu(0) + ... + mu(s) is proved for every subset of a Q-polynomial scheme, by the rank argument applied to the restricted primitive idempotents. The identity (5.44) appears only inside that proof, in idempotent form.
+  * Verified
+  * The identity (5.44), Gs Gamma Gs transposed = |Y| I, for the annihilator polynomial normalized by alpha(0) = |Y|, and the absolute bound |Y| at most mu(0) + ... + mu(s), by a rank argument on the restricted primitive idempotents.
 *
   * 5.21: Tight designs and equality
-  * Partial
-  * Both inequalities are proved. Equality in the Rao-Wilson bound implies s = e, equality in the absolute bound, and the Wilson condition. The converse implication is pending.
+  * Verified
+  * Both inequalities are proved. Equality in the Rao-Wilson bound implies s = e, equality in the absolute bound, and that the Wilson polynomial vanishes at the e nodes of the classes occurring in Y. Conversely, equality in the absolute bound makes the square matrix Gs orthogonal, so Y is a 2s-design attaining the Rao-Wilson bound.
 *
   * 5.22: Distribution of a tight design
   * Pending

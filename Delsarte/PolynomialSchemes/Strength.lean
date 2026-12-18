@@ -21,6 +21,10 @@ Hence, if `e` is the largest integer with `G_eᵀ G_e = |Y| I`, the maximum stre
 of `Y` is `2e + 1` or `2e` according as `G_eᵀ H_{e+1}` vanishes or not
 (`maxStrength`).
 
+The same matrices give the second half of original Theorem 5.21: if `Y` has degree
+`s` and attains the absolute bound `|Y| = μ_0 + ⋯ + μ_s`, then `G_sᵀ G_s = |Y| I`,
+so `Y` is a tight `2s`-design (`isDesign_of_absolute_eq`).
+
 The proof combines original Theorem 3.15 (`charMat_mul_eq_zero_iff`,
 `charMat_mul_self_eq_iff`) with the Krein conditions of Theorem 5.16:
 `q_{i,j}^{(k)} = 0` for `k > i + j`, and `q_{i,j}^{(i+j)} ≠ 0`.
@@ -148,7 +152,125 @@ theorem maxStrength (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty) (e 
   refine ⟨h2e, fun h => hG' ?_, F.isDesign_two_mul_add_one_iff pres Y hne e he h2e⟩
   exact (F.isDesign_two_mul_iff pres Y hne (e + 1)).mp (by simpa [mul_add] using h)
 
+/-- **Original Theorem 5.20, identity (5.44).** For a nonempty subset `Y` of degree
+`s`, the expansion `α(z) = Σ_k α_k Φ_k(z)` of its annihilator polynomial, normalized
+by `α(0) = |Y|`, satisfies `G_s Γ G_sᵀ = Σ_{k ≤ s} α_k H_k H_kᵀ = |Y| I`. -/
+theorem sum_charMat_mul_transpose (pres : D.QPolynomial) (Y : Finset X)
+    (hne : Y.Nonempty) :
+    ∃ α : Fin (n + 1) → ℝ, ∑ k ∈ ball (n := n) (S.degree Y),
+      α k • (F.charMat Y k * (F.charMat Y k)ᵀ) = (Y.card : ℝ) • (1 : Matrix Y Y ℝ) := by
+  obtain ⟨c, g, hg0, hsum⟩ := D.exists_idempotent_comb pres Y
+  refine ⟨fun k => c k * (Y.card / g), ?_⟩
+  have hYc : (Y.card : ℝ) ≠ 0 := by exact_mod_cast hne.card_ne_zero
+  calc ∑ k ∈ ball (n := n) (S.degree Y),
+        (c k * (Y.card / g)) • (F.charMat Y k * (F.charMat Y k)ᵀ)
+      = (Y.card / g) • ∑ k ∈ ball (n := n) (S.degree Y),
+          (c k * Fintype.card X) • (D.projection k).submatrix (Subtype.val : Y → X)
+            Subtype.val := by
+        rw [Finset.smul_sum]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [F.charMat_mul_transpose_eq]
+        ext y y'
+        simp only [Matrix.smul_apply, restrict, Matrix.submatrix_apply, smul_eq_mul]
+        ring
+    _ = (Y.card : ℝ) • (1 : Matrix Y Y ℝ) := by
+        rw [hsum, smul_smul, div_mul_cancel₀ _ hg0]
+
+/-- **Original Theorem 5.21, second half.** If a subset `Y` of degree `s` attains the
+absolute bound `|Y| = μ_0 + ⋯ + μ_s`, then `G_sᵀ G_s = |Y| I`.
+
+By (5.44), `G_s Γ G_sᵀ = |Y| I` (`sum_charMat_mul_transpose`). Since `G_s` is square,
+also `Γ G_sᵀ G_s = |Y| I`; taking traces of the diagonal blocks forces `Γ = I`. -/
+theorem gramOrth_of_absolute_eq (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
+    (heq : (Y.card : ℝ) = ∑ k ∈ ball (n := n) (S.degree Y), D.multiplicity k) :
+    F.GramOrth Y (S.degree Y) := by
+  classical
+  obtain ⟨c, hsum⟩ := F.sum_charMat_mul_transpose pres Y hne
+  obtain ⟨g, hgdef⟩ : ∃ g : ℝ, g = Y.card := ⟨_, rfl⟩
+  rw [← hgdef] at hsum
+  have hg0 : g ≠ 0 := by rw [hgdef]; exact_mod_cast hne.card_ne_zero
+  set s := S.degree Y
+  let K := {k // k ∈ ball (n := n) s}
+  let G : Matrix Y (Σ k : K, C k.1) ℝ := fun y p => F.charMat Y p.1.1 y p.2
+  let B : Matrix (Σ k : K, C k.1) Y ℝ := fun p y => c p.1.1 * F.charMat Y p.1.1 y p.2
+  have hGB : G * B = g • (1 : Matrix Y Y ℝ) := by
+    rw [← hsum]
+    ext y y'
+    rw [Matrix.mul_apply]
+    simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.mul_apply, Matrix.transpose_apply,
+      smul_eq_mul, G, B]
+    rw [Fintype.sum_sigma, ← Finset.sum_coe_sort (ball (n := n) s)]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun a _ => by ring
+  have hcard : Fintype.card Y = Fintype.card (Σ k : K, C k.1) := by
+    rw [Fintype.card_sigma]
+    have : ((Fintype.card Y : ℕ) : ℝ) = ((∑ k : K, Fintype.card (C k.1) : ℕ) : ℝ) := by
+      push_cast
+      rw [Fintype.card_coe, heq, ← Finset.sum_coe_sort (ball (n := n) s)]
+      exact Finset.sum_congr rfl fun k _ => (F.card_col k.1).symm
+    exact_mod_cast this
+  have hBG : B * G = g • (1 : Matrix (Σ k : K, C k.1) (Σ k : K, C k.1) ℝ) := by
+    have h1 : G * (g⁻¹ • B) = 1 := by
+      rw [Matrix.mul_smul, hGB, smul_smul, inv_mul_cancel₀ hg0, one_smul]
+    have h2 := (Matrix.mul_eq_one_comm_of_card_eq _ _ _ hcard).mp h1
+    rw [Matrix.smul_mul] at h2
+    calc B * G = g • (g⁻¹ • (B * G)) := by rw [smul_smul, mul_inv_cancel₀ hg0, one_smul]
+      _ = g • 1 := by rw [h2]
+  have hentry : ∀ (k l : K) (a : C k.1) (b : C l.1),
+      c k.1 * ((F.charMat Y k.1)ᵀ * F.charMat Y l.1) a b =
+        (g • (1 : Matrix (Σ k : K, C k.1) (Σ k : K, C k.1) ℝ)) ⟨k, a⟩ ⟨l, b⟩ := by
+    intro k l a b
+    rw [← hBG, Matrix.mul_apply, Matrix.mul_apply]
+    simp only [B, G, Matrix.transpose_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun y _ => by ring
+  have hck : ∀ k : K, c k.1 * Y.card = g := by
+    intro k
+    have htr := F.trace_charMat Y k.1
+    have hs : c k.1 * ((F.charMat Y k.1)ᵀ * F.charMat Y k.1).trace =
+        g * D.multiplicity k.1 := by
+      rw [Matrix.trace, Finset.mul_sum]
+      simp only [Matrix.diag]
+      rw [Finset.sum_congr rfl fun a _ => hentry k k a a, ← F.card_col k.1]
+      simp [mul_comm]
+    rw [htr] at hs
+    apply mul_right_cancel₀ (D.multiplicity_pos k.1).ne'
+    linear_combination hs
+  have hc : ∀ k : K, c k.1 ≠ 0 := fun k h0 => by
+    have := hck k
+    rw [h0, zero_mul] at this
+    exact hg0 this.symm
+  have hmem : ∀ i : Fin (n + 1), i.val ≤ s → i ∈ ball (n := n) s := fun i hi => by
+    simp [hi]
+  refine ⟨fun i j hi hj hij => ?_, fun i hi => ?_⟩
+  · ext a b
+    have h := hentry ⟨i, hmem i hi⟩ ⟨j, hmem j hj⟩ a b
+    have hne : (⟨⟨i, hmem i hi⟩, a⟩ : Σ k : K, C k.1) ≠ ⟨⟨j, hmem j hj⟩, b⟩ :=
+      fun h => hij (congrArg (fun p : Σ k : K, C k.1 => p.1.1) h)
+    rw [Matrix.smul_apply, Matrix.one_apply_ne hne, smul_zero] at h
+    exact (mul_eq_zero.mp h).resolve_left (hc ⟨i, hmem i hi⟩)
+  · ext a b
+    have h := hentry ⟨i, hmem i hi⟩ ⟨i, hmem i hi⟩ a b
+    have hk := hck ⟨i, hmem i hi⟩
+    apply mul_left_cancel₀ (hc ⟨i, hmem i hi⟩)
+    rw [h]
+    by_cases hab : a = b
+    · subst hab
+      simp [← hk]
+    · have hne : (⟨⟨i, hmem i hi⟩, a⟩ : Σ k : K, C k.1) ≠ ⟨⟨i, hmem i hi⟩, b⟩ := by
+        simpa using hab
+      simp [Matrix.one_apply_ne hne, Matrix.one_apply_ne hab]
+
 end SpectralFrame
+
+/-- **Original Theorem 5.21 (tight designs), second half.** In a Q-polynomial scheme,
+a nonempty subset of degree `s` with `|Y| = μ_0 + ⋯ + μ_s` is a `2s`-design: it attains
+the Rao–Wilson bound with `e = s`, so it is a tight design. -/
+theorem isDesign_of_absolute_eq (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty)
+    (heq : (Y.card : ℝ) = ∑ k ∈ ball (n := n) (S.degree Y), D.multiplicity k) :
+    S.IsDesign D.toSpectralData Y (strengthSet (2 * S.degree Y)) := by
+  obtain ⟨C, _, _, ⟨F⟩⟩ := D.exists_spectralFrame
+  exact (F.isDesign_two_mul_iff pres Y hne _).mpr (F.gramOrth_of_absolute_eq pres Y hne heq)
 end CanonicalSpectralData
 end
 end Delsarte.AssociationScheme

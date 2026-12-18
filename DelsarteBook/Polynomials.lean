@@ -21,7 +21,7 @@ bound and the generalized Lloyd theorem (Theorem 5.7), the characterization of
 P-polynomial schemes as metric schemes (Theorem 5.6), the distribution matrix of
 a code in a metric scheme (Theorems 5.9–5.14 and 5.15(i)), the strength of a
 design read off its characteristic matrices (Theorem 5.18), and the Rao–Wilson and absolute
-bounds for designs in Q-polynomial schemes (Theorems 5.19–5.21), together with
+bounds for designs in Q-polynomial schemes with the characterization of tight designs (Theorems 5.19–5.21), together with
 the Krein-parameter characterization of Q-polynomial schemes (Theorem 5.16). The zeros of the sum polynomials,
 Gaussian quadrature and the tight-design rank bounds still require proofs.
 
@@ -276,6 +276,20 @@ is at most $`e`. The MacWilliams inequality gives the reverse inequality, and
 both bounds are attained: the design is *tight*.
 
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.tight_of_rao_wilson_eq}
+
+For the converse, write the annihilator identity with the characteristic matrices:
+$`\sum_{k \le s} \alpha_k H_k H_k^T = |Y| I`, which is (5.44). When
+$`|Y| = \mu_0 + \cdots + \mu_s`, the matrix $`G_s = [H_0, \ldots, H_s]` is
+square, so $`G_s \Gamma G_s^T = |Y| I` can be turned around into
+$`\Gamma G_s^T G_s = |Y| I`. The trace of the block $`H_k^T H_k` is
+$`|Y| \mu_k`, which forces $`\alpha_k = 1`, so $`G_s^T G_s = |Y| I` and $`Y` is a
+$`2s`-design by Theorem 5.18. The thesis uses Lemma 3.6 for $`\alpha_k \le 1`;
+the trace argument makes that step unnecessary.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.exists_idempotent_comb}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.sum_charMat_mul_transpose}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.SpectralFrame.gramOrth_of_absolute_eq}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.isDesign_of_absolute_eq}
 
 # Annihilators
 

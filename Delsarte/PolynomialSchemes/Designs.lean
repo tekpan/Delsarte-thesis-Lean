@@ -230,10 +230,14 @@ theorem rao_wilson (pres : D.QPolynomial) (Y : Finset X) (hne : Y.Nonempty) (e :
 abbrev degreeSet (Y : Finset X) : Finset (Fin (n + 1)) :=
   {i | i ≠ 0 ∧ S.innerDistribution Y i ≠ 0}
 
-/-- **Original Theorem 5.20 (absolute bound).** In a Q-polynomial scheme a
-subset of degree `s` has at most `μ_0 + μ_1 + ⋯ + μ_s` points. -/
-theorem absolute_bound (pres : D.QPolynomial) (Y : Finset X) :
-    (Y.card : ℝ) ≤ ∑ k ∈ ball (n := n) (S.degree Y), D.multiplicity k := by
+/-- The annihilator polynomial `∏_{i ∈ M} (z - z_i)` of `Y`, expanded as
+`Σ_k c_k Φ_k`, combines the restricted idempotents `E_k|_Y`, `k ≤ s`, into a nonzero
+multiple of the identity (proof of original Theorem 5.20). -/
+theorem exists_idempotent_comb (pres : D.QPolynomial) (Y : Finset X) :
+    ∃ c : Fin (n + 1) → ℝ, ∃ g : ℝ, g ≠ 0 ∧
+      ∑ k ∈ ball (n := n) (S.degree Y),
+        (c k * Fintype.card X) • (D.projection k).submatrix (Subtype.val : Y → X)
+          Subtype.val = g • (1 : Matrix Y Y ℝ) := by
   classical
   set M := degreeSet (S := S) Y
   have hs : S.degree Y = #M := rfl
@@ -294,23 +298,34 @@ theorem absolute_bound (pres : D.QPolynomial) (Y : Finset X) :
         exact innerDistribution_ne_zero_of_mem Y y y' y.2 y'.2 rfl
       simp only [γ, eval_prod]
       exact Finset.prod_eq_zero hrel (by simp)
-  have hrank1 : (γ.eval (pres.node 0) • (1 : Matrix Y Y ℝ)).rank = Y.card := by
+  exact ⟨c, γ.eval (pres.node 0), hγ0, hsumR⟩
+
+/-- **Original Theorem 5.20 (absolute bound).** In a Q-polynomial scheme a
+subset of degree `s` has at most `μ_0 + μ_1 + ⋯ + μ_s` points. -/
+theorem absolute_bound (pres : D.QPolynomial) (Y : Finset X) :
+    (Y.card : ℝ) ≤ ∑ k ∈ ball (n := n) (S.degree Y), D.multiplicity k := by
+  classical
+  obtain ⟨c, g, hg0, hsumR⟩ := D.exists_idempotent_comb pres Y
+  let ι : Y → X := Subtype.val
+  let R (k : Fin (n + 1)) : Matrix Y Y ℝ :=
+    (c k * Fintype.card X) • (D.projection k).submatrix ι ι
+  have hrank1 : (g • (1 : Matrix Y Y ℝ)).rank = Y.card := by
     rw [Matrix.smul_one_eq_diagonal, Matrix.rank_diagonal]
-    simp [hγ0]
+    simp [hg0]
   have hrankR (k : Fin (n + 1)) : (R k).rank ≤ (D.projection k).rank := by
     calc (R k).rank = ((c k * Fintype.card X) • (1 : Matrix Y Y ℝ) *
           (D.projection k).submatrix ι ι).rank := by
           simp only [R, Matrix.smul_mul, one_mul]
       _ ≤ ((D.projection k).submatrix ι ι).rank := Matrix.rank_mul_le_right _ _
       _ ≤ (D.projection k).rank := Matrix.rank_submatrix_le _ _ _
-  have hle : (Y.card : ℝ) ≤ ∑ k ∈ ball (n := n) #M, ((D.projection k).rank : ℝ) := by
-    have h1 := Matrix.rank_sum_le' (ball (n := n) #M) R
+  have hle : (Y.card : ℝ) ≤
+      ∑ k ∈ ball (n := n) (S.degree Y), ((D.projection k).rank : ℝ) := by
+    have h1 := Matrix.rank_sum_le' (ball (n := n) (S.degree Y)) R
     rw [hsumR, hrank1] at h1
-    have h2 : ∑ k ∈ ball (n := n) #M, (R k).rank ≤
-        ∑ k ∈ ball (n := n) #M, (D.projection k).rank :=
+    have h2 : ∑ k ∈ ball (n := n) (S.degree Y), (R k).rank ≤
+        ∑ k ∈ ball (n := n) (S.degree Y), (D.projection k).rank :=
       Finset.sum_le_sum fun k _ => hrankR k
     exact_mod_cast h1.trans h2
-  rw [hs]
   simpa only [← D.multiplicity_eq_rank] using hle
 
 /-- **Original Theorem 5.21, first half (tight designs).** If a `2e`-design attains
