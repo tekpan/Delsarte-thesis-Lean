@@ -108,7 +108,7 @@ mathematical assertion in the dissertation.
 *
   * 3.10: Projection characterization of designs
   * Partial
-  * Projection characterization with explicit spectral data; construction of the canonical scheme projections remains pending.
+  * Projection characterization for any spectral data, and for symmetric schemes with the minimal projections constructed from the scheme axioms. The complex case is pending.
 *
   * 3.11: The design LP bound
   * Partial
@@ -322,12 +322,12 @@ mathematical assertion in the dissertation.
   * Proved for an arbitrary function of the weight, which covers every polynomial of degree at most n, together with the explicit identity of the remark following the corollary.
 *
   * 6.9: Dimensions of the restricted span and algebra
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * The interpolation argument: a span of linearly independent functions containing the constants is closed under products exactly when its dimension equals the number of distinct value vectors, together with the identification of the restricted adjacency matrices with their eigenvalue functions. The dimension formulas themselves are not stated separately.
 *
   * 6.10: Criterion for a restricted scheme
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Verified
+  * For an additive code over any Abelian alphabet with an inner product: the restriction of the Hamming distance relations is an association scheme if and only if the cosets of the dual code have exactly as many distinct weight distributions as the code has weights.
 *
   * 6.11: Duality of restricted and coset schemes
   * Pending

@@ -6,6 +6,7 @@ import Delsarte.Hamming.Duality
 import Delsarte.Hamming.Cosets
 import Delsarte.Hamming.Perfect
 import Delsarte.Hamming.CosetCharacters
+import Delsarte.Hamming.RestrictedScheme
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Characters and additive codes" =>
@@ -223,3 +224,40 @@ coefficients $`\langle y, -x_0 \rangle` vanishes on every word of weight at
 most $`k`.
 
 {docstring Delsarte.Hamming.InnerProduct.linearIndependent_rows_iff}
+
+# When an additive code carries a scheme
+
+Restrict the Hamming distance to an additive code $`Y`: two codewords are in
+relation $`k` when their difference has weight $`k`. There is one relation for
+each weight occurring in $`Y`, so $`s + 1` of them for an $`s`-weight code. The
+relations always satisfy the first two axioms, and their adjacency matrices
+commute, but products need not stay in their span.
+
+By Theorem 6.7 the adjacency matrix of class $`k` acts on the character column
+$`\omega_x` as multiplication by
+$`\lambda_k(x) = \sum_{y \in Y, w(y) = k} \langle y, x \rangle`. The characters
+span all functions on $`Y`, so a matrix is determined by its eigenvalues, and
+the span of the adjacency matrices becomes the span of the functions
+$`\lambda_k`, with products computed pointwise.
+
+{docstring Delsarte.Hamming.InnerProduct.codeRel}
+{docstring Delsarte.Hamming.InnerProduct.acts_relAdj}
+{docstring Delsarte.Hamming.InnerProduct.Acts.eq}
+{docstring Delsarte.Hamming.InnerProduct.isScheme_iff_lam}
+
+The interpolation argument of Lemma 6.9 decides when such a span of functions
+is closed under products. If it is, it contains the constants, and products of
+the factors $`(\lambda_k - c)/(d - c)` produce the indicator of every fibre of
+$`x \mapsto (\lambda_k(x))_k`, so the number of fibres is at most the dimension.
+Conversely, when the two numbers agree, the span is every function constant on
+the fibres.
+
+{docstring Delsarte.FunctionAlgebra.mul_mem_span_iff_card}
+{docstring Delsarte.Hamming.InnerProduct.isScheme_iff_card_lam}
+
+Finally, $`\lambda(x)` and the weight distribution of the coset of $`x` modulo
+$`Y^{\perp}` determine each other: one direction is Corollary 6.8, and the other
+is the Krawtchouk identity of the remark after it. This gives Theorem 6.10.
+
+{docstring Delsarte.Hamming.InnerProduct.lam_eq_iff_cosetWeight}
+{docstring Delsarte.Hamming.InnerProduct.isScheme_iff_card_cosetWeight}

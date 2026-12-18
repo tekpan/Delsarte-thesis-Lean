@@ -221,9 +221,10 @@
     "title": "Projection characterization of designs",
     "status": "partial",
     "declarations": [
-      "Delsarte.AssociationScheme.isDesign_iff_projection"
+      "Delsarte.AssociationScheme.isDesign_iff_projection",
+      "Delsarte.AssociationScheme.constructed_design_iff"
     ],
-    "note": "Projection characterization with explicit spectral data; construction of the canonical scheme projections remains pending."
+    "note": "Projection characterization for any spectral data, and for symmetric schemes with the minimal projections constructed from the scheme axioms. The complex case is pending."
   },
   {
     "result": "3.11",
@@ -760,16 +761,25 @@
   {
     "result": "6.9",
     "title": "Dimensions of the restricted span and algebra",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.FunctionAlgebra.mul_mem_span_iff_card",
+      "Delsarte.Hamming.InnerProduct.lam_linearIndependent",
+      "Delsarte.Hamming.InnerProduct.Acts.eq"
+    ],
+    "note": "The interpolation argument: a span of linearly independent functions containing the constants is closed under products exactly when its dimension equals the number of distinct value vectors, together with the identification of the restricted adjacency matrices with their eigenvalue functions. The dimension formulas themselves are not stated separately."
   },
   {
     "result": "6.10",
     "title": "Criterion for a restricted scheme",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "verified",
+    "declarations": [
+      "Delsarte.Hamming.InnerProduct.isScheme_iff_card_cosetWeight",
+      "Delsarte.Hamming.InnerProduct.isScheme_iff_card_lam",
+      "Delsarte.Hamming.InnerProduct.isScheme_iff_lam",
+      "Delsarte.Hamming.InnerProduct.lam_eq_iff_cosetWeight"
+    ],
+    "note": "For an additive code over any Abelian alphabet with an inner product: the restriction of the Hamming distance relations is an association scheme if and only if the cosets of the dual code have exactly as many distinct weight distributions as the code has weights."
   },
   {
     "result": "6.11",
