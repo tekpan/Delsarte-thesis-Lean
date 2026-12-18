@@ -38,6 +38,14 @@ The abstract statement behind this is a small lemma about fibres:
 {docstring Delsarte.Johnson.scheme}
 {docstring Delsarte.Johnson.scheme_isSymmetric}
 
+# Valencies
+
+A neighbour $`y` of $`x` at index $`i` is determined by the pair
+$`(x \cap y, \; y \setminus x)`, an $`(n-i)`-subset of $`x` and an $`i`-subset of
+its complement. Hence $`v_i = \binom{n}{i} \binom{v-n}{i}`.
+
+{docstring Delsarte.Johnson.valency_eq}
+
 Since the scheme is symmetric, every result of
 {ref "spectral"}[the chapter on eigenmatrices] and
 {ref "subsets"}[the chapter on outer distributions] applies to $`J(n, v)`.

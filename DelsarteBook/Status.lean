@@ -111,8 +111,8 @@ mathematical assertion in the dissertation.
   * Projection characterization with explicit spectral data; construction of the canonical scheme projections remains pending.
 *
   * 3.11: The design LP bound
-  * Pending
-  * No complete Lean proof is claimed in this version.
+  * Partial
+  * For a T-design the normalized transformed distribution is a program of (P, N minus T) with objective |X|/|Y|, giving the design LP bound in dual-certificate form; proved for symmetric schemes.
 *
   * 3.12: Characteristic-matrix design criterion
   * Pending

@@ -190,9 +190,14 @@
   {
     "result": "3.11",
     "title": "The design LP bound",
-    "status": "pending",
-    "declarations": [],
-    "note": "No complete Lean proof is claimed in this version."
+    "status": "partial",
+    "declarations": [
+      "Delsarte.AssociationScheme.design_isProgram",
+      "Delsarte.AssociationScheme.constructed_design_isProgram",
+      "Delsarte.AssociationScheme.design_bound",
+      "Delsarte.AssociationScheme.designDistribution"
+    ],
+    "note": "For a T-design the normalized transformed distribution is a program of (P, N minus T) with objective |X|/|Y|, giving the design LP bound in dual-certificate form; proved for symmetric schemes."
   },
   {
     "result": "3.12",

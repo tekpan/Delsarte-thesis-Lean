@@ -64,5 +64,22 @@ theorem constructed_design_isProgram (hS : S.IsSymmetric) (Y : Finset X) (T : Fi
       (Fintype.card X : ℝ) / Y.card :=
   S.design_isProgram (S.canonicalSpectralData hS) Y T hne hY
 
+/-- **The LP bound for designs** (original (3.29)), in dual-certificate form: if
+`β_0 = 1`, `β ≥ 0` and `∑_k β_k P_k(j) ≤ 0` for every `j ∉ T`, `j ≠ 0`, then every
+`T`-design satisfies `|X| / |Y| ≤ ∑_k β_k P_k(0) = ∑_k β_k v_k`. -/
+theorem design_bound (D : S.CanonicalSpectralData) (Y : Finset X) (T : Finset I)
+    (hne : Y.Nonempty) (hY : S.IsDesign D.toSpectralData Y T) (β : I → ℝ)
+    (hβ0 : β 0 = 1) (hβ : ∀ k, 0 ≤ β k)
+    (hcert : ∀ j, j ∉ T → j ≠ 0 → Delsarte.LinearProgramming.dualValue D.P β j ≤ 0) :
+    (Fintype.card X : ℝ) / Y.card ≤ Delsarte.LinearProgramming.dualValue D.P β 0 := by
+  obtain ⟨hprog, hg⟩ := S.design_isProgram D Y T hne hY
+  rw [← hg]
+  refine Delsarte.LinearProgramming.weak_duality D.P _ β (fun i => D.P_zero i)
+    hprog.atZero hβ0 hβ hprog.transformed ?_
+  intro j hj
+  by_cases hjT : j ∈ T
+  · rw [hprog.supported j (by simp [hjT]), zero_mul]
+  · exact mul_nonpos_of_nonneg_of_nonpos (hprog.nonnegative j) (hcert j hjT hj)
+
 end
 end Delsarte.AssociationScheme

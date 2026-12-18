@@ -194,6 +194,85 @@ noncomputable def scheme (hn : 2 * n ≤ Fintype.card α) :
 theorem scheme_isSymmetric (hn : 2 * n ≤ Fintype.card α) : (scheme α n hn).IsSymmetric :=
   AssociationScheme.ofHomogeneous_isSymmetric _
 
+/-- **The valencies of `J(n, v)`**: `v_i = (n choose i)(v - n choose i)`. A neighbour
+`y` of `x` at index `i` is determined by `x ∩ y` (an `(n - i)`-subset of `x`) and
+`y \ x` (an `i`-subset of the complement). -/
+theorem valency_eq (hn : 2 * n ≤ Fintype.card α) (i : Fin (n + 1)) :
+    (scheme α n hn).valency i = n.choose i * (Fintype.card α - n).choose i := by
+  obtain ⟨x, -, -⟩ := exists_relIndex_eq hn 0
+  rw [← (scheme α n hn).valency_count i x]
+  have hi := i.isLt
+  have hprod : n.choose i * (Fintype.card α - n).choose i =
+      ((x.1.powersetCard (n - i)) ×ˢ (x.1ᶜ.powersetCard i)).card := by
+    rw [Finset.card_product, Finset.card_powersetCard, Finset.card_powersetCard, x.2,
+      Finset.card_compl, x.2, Nat.choose_symm (by omega)]
+  rw [hprod]
+  have hmem : ∀ p ∈ (x.1.powersetCard (n - i)) ×ˢ (x.1ᶜ.powersetCard i),
+      (∀ a ∈ p.1, a ∈ x.1) ∧ p.1.card = n - i ∧ (∀ a ∈ p.2, a ∉ x.1) ∧ p.2.card = i := by
+    intro p hp
+    simp only [Finset.mem_product, Finset.mem_powersetCard] at hp
+    exact ⟨fun a ha => hp.1.1 ha, hp.1.2, fun a ha => Finset.mem_compl.mp (hp.2.1 ha),
+      hp.2.2⟩
+  have hunion : ∀ p ∈ (x.1.powersetCard (n - i)) ×ˢ (x.1ᶜ.powersetCard i),
+      (p.1 ∪ p.2).card = n := by
+    intro p hp
+    obtain ⟨hA, hAc, hB, hBc⟩ := hmem p hp
+    rw [Finset.card_union_of_disjoint (Finset.disjoint_left.mpr fun a ha hb => hB a hb (hA a ha)),
+      hAc, hBc]
+    omega
+  have hinter : ∀ p ∈ (x.1.powersetCard (n - i)) ×ˢ (x.1ᶜ.powersetCard i),
+      x.1 ∩ (p.1 ∪ p.2) = p.1 ∧ (p.1 ∪ p.2) \ x.1 = p.2 := by
+    intro p hp
+    obtain ⟨hA, -, hB, -⟩ := hmem p hp
+    constructor
+    · ext a
+      simp only [Finset.mem_inter, Finset.mem_union]
+      constructor
+      · rintro ⟨hx, ha | hb⟩
+        · exact ha
+        · exact absurd hx (hB a hb)
+      · intro ha
+        exact ⟨hA a ha, Or.inl ha⟩
+    · ext a
+      simp only [Finset.mem_sdiff, Finset.mem_union]
+      constructor
+      · rintro ⟨ha | hb, hx⟩
+        · exact absurd (hA a ha) hx
+        · exact hb
+      · intro hb
+        exact ⟨Or.inr hb, hB a hb⟩
+  have hrel : ∀ y : Point α n, relIndex x y = i ↔ (x.1 ∩ y.1).card = n - i := by
+    intro y
+    have := card_inter_le x y
+    constructor
+    · intro h
+      have h' : n - (x.1 ∩ y.1).card = i := congrArg Fin.val h
+      omega
+    · intro h
+      exact Fin.ext (by simp only [relIndex]; omega)
+  refine Finset.card_bij' (fun y _ => (x.1 ∩ y.1, y.1 \ x.1))
+    (fun p hp => ⟨p.1 ∪ p.2, hunion p hp⟩) ?_ ?_ ?_ ?_
+  · intro y hy
+    have hc := (hrel y).mp (Finset.mem_filter.mp hy).2
+    have h1 := Finset.card_sdiff_add_card_inter y.1 x.1
+    rw [Finset.inter_comm, hc, y.2] at h1
+    simp only [Finset.mem_product, Finset.mem_powersetCard]
+    refine ⟨⟨Finset.inter_subset_left, hc⟩, ⟨fun a ha => ?_, by omega⟩⟩
+    exact Finset.mem_compl.mpr (Finset.mem_sdiff.mp ha).2
+  · intro p hp
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    change relIndex x _ = i
+    rw [hrel]
+    simp only
+    rw [(hinter p hp).1, (hmem p hp).2.1]
+  · intro y _
+    apply Subtype.ext
+    ext a
+    by_cases ha : a ∈ x.1 <;> simp [ha]
+  · intro p hp
+    simp only
+    rw [(hinter p hp).1, (hinter p hp).2]
+
 end Johnson
 
 end Delsarte
