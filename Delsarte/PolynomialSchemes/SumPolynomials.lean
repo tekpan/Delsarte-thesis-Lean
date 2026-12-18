@@ -25,7 +25,8 @@ polynomials on the `n` nodes `z_1, …, z_n`, so the general theory of
 `Delsarte.OrthogonalZeros` applies: `Ψ_e` has `e` distinct zeros strictly inside
 the range of the nodes (original Theorem 5.3, `sumPoly_roots`), and their
 Christoffel numbers give a Gaussian quadrature of degree `2e - 1` (original
-Theorem 5.4, `sumPoly_quadrature`).
+Theorem 5.4, `sumPoly_quadrature`), with the Christoffel formula
+`w_k⁻¹ = Σ_{j < e} Ψ_j(p_k)² / σ'_j²` (`sumPoly_christoffel`).
 -/
 
 namespace Delsarte.PolynomialTheory
@@ -374,6 +375,59 @@ theorem eq_christoffel (e : ℕ) (he : e < n) (β : Fin n → ℝ)
   · by_contra h
     exact hroot (hβ i h)
 
+omit horth in
+/-- The norms `σ'_j² = Σ_{i ≥ 1} z_i ω_i Ψ_j(z_i)²`, `j < n`, are positive. -/
+theorem sumPoly_sq_pos (j : ℕ) (hj : j < n) :
+    0 < ∑ i : Fin n,
+      pres.node i.succ * ω i.succ * (pres.sumPoly j).eval (pres.node i.succ) ^ 2 := by
+  have hinj : Function.Injective fun i : Fin n => pres.node i.succ :=
+    fun i j h => Fin.succ_injective _ (pres.node_injective h)
+  have hex : ∃ i : Fin n, (pres.sumPoly j).eval (pres.node i.succ) ≠ 0 := by
+    by_contra h
+    push Not at h
+    refine pres.sumPoly_ne_zero j hj.le ?_
+    exact eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ hinj h
+      (by rw [pres.sumPoly_natDegree j hj.le, Fintype.card_fin]; exact hj)
+  obtain ⟨i, hi⟩ := hex
+  have hw : ∀ k : Fin n, 0 < pres.node k.succ * ω k.succ := fun k =>
+    mul_pos (pres.node_pos _ (Fin.succ_ne_zero k)) (hω _ (Fin.succ_ne_zero k))
+  exact Finset.sum_pos' (fun k _ => mul_nonneg (hw k).le (sq_nonneg _))
+    ⟨i, Finset.mem_univ _, mul_pos (hw i) (by positivity)⟩
+
+/-- **Original Theorem 5.4, Christoffel formula (5.9).** For `e < n`, the Christoffel
+number `w_k` of a zero `p_k` of `Ψ_e` satisfies
+`w_k⁻¹ = Σ_{j < e} Ψ_j(p_k)² / σ'_j²`, where `σ'_j² = Σ_{i ≥ 1} z_i ω_i Ψ_j(z_i)²`. -/
+theorem sumPoly_christoffel (e : ℕ) (he : e < n) (x : ℝ)
+    (hx : x ∈ (pres.sumPoly e).roots.toFinset) :
+    christoffel (fun i : Fin n => pres.node i.succ)
+        (fun i => pres.node i.succ * ω i.succ) (pres.sumPoly e).roots.toFinset x *
+      ∑ j : Fin e, (pres.sumPoly j).eval x ^ 2 /
+        ∑ i : Fin n, pres.node i.succ * ω i.succ *
+          (pres.sumPoly j).eval (pres.node i.succ) ^ 2 = 1 := by
+  classical
+  obtain ⟨h1, h2, -⟩ := pres.sumPoly_roots ω c horth hω e he
+  have hP : #(pres.sumPoly e).roots.toFinset = e := by
+    rw [Multiset.toFinset_card_of_nodup h2, h1]
+  have hroot : ∀ x ∈ (pres.sumPoly e).roots.toFinset, (pres.sumPoly e).eval x = 0 := by
+    intro x hx
+    rw [Multiset.mem_toFinset, mem_roots (pres.sumPoly_ne_zero e he.le)] at hx
+    exact hx
+  have horth' := fun q hq => pres.sumPoly_orthogonal_lt ω c horth e he.le q hq
+  have hpair : ∀ j k : ℕ, j < k → k < e →
+      ∑ i : Fin n, pres.node i.succ * ω i.succ * (pres.sumPoly k).eval (pres.node i.succ) *
+        (pres.sumPoly j).eval (pres.node i.succ) = 0 := by
+    intro j k hjk hk
+    exact pres.sumPoly_orthogonal_lt ω c horth k (by omega) _
+      ((pres.sumPoly_natDegree_le j).trans_lt hjk)
+  refine christoffel_mul_sum _ _ _ (pres.sumPoly_ne_zero e he.le) e
+    (pres.sumPoly_natDegree e he.le) horth' _ hP hroot (fun j => pres.sumPoly j)
+    (fun j => (pres.sumPoly_natDegree_le j).trans_lt j.isLt) (fun j l hjl => ?_)
+    (fun j => (pres.sumPoly_sq_pos ω hω j (by omega)).ne') x hx
+  rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hjl) with h | h
+  · rw [← hpair j l h l.isLt]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  · exact hpair l j h j.isLt
+
 end Presentation
 end
 end Delsarte.PolynomialTheory
@@ -441,6 +495,20 @@ theorem lloyd_quadrature (pres : D.PPolynomial) (e : ℕ) (he : e < n)
         (D.lloyd pres e).roots.toFinset x * f.eval x =
       ∑ i : Fin n, pres.node i.succ * D.multiplicity i.succ * f.eval (pres.node i.succ) :=
   (pres.sumPoly_quadrature _ _ D.orthogonal_P (fun i _ => D.multiplicity_pos i) e he).1 f hf
+
+/-- **Original Theorem 5.4, Christoffel formula (5.9)** for a P-polynomial scheme: the
+Christoffel number `w_k` of a zero `p_k` of the Lloyd polynomial `Ψ_e`, `e < n`,
+satisfies `w_k⁻¹ = Σ_{j < e} Ψ_j(p_k)² / σ'_j²` with
+`σ'_j² = Σ_{i ≥ 1} z_i μ_i Ψ_j(z_i)²`. -/
+theorem lloyd_christoffel (pres : D.PPolynomial) (e : ℕ) (he : e < n) (x : ℝ)
+    (hx : x ∈ (D.lloyd pres e).roots.toFinset) :
+    christoffel (fun i : Fin n => pres.node i.succ)
+        (fun i => pres.node i.succ * D.multiplicity i.succ)
+        (D.lloyd pres e).roots.toFinset x *
+      ∑ j : Fin e, (D.lloyd pres j).eval x ^ 2 /
+        ∑ i : Fin n, pres.node i.succ * D.multiplicity i.succ *
+          (D.lloyd pres j).eval (pres.node i.succ) ^ 2 = 1 :=
+  pres.sumPoly_christoffel _ _ D.orthogonal_P (fun i _ => D.multiplicity_pos i) e he x hx
 
 /-- **Original Theorem 5.8 (distance distribution of a perfect code).** Let `Y` be a
 code with minimum distance at least `2e + 1`, `2e < n`, attaining the Hamming bound in

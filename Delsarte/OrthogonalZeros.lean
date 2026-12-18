@@ -4,6 +4,7 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.RingTheory.Polynomial.Basic
 
 @[expose] public section
 
@@ -400,5 +401,124 @@ theorem sum_regroup {ι : Type*} [Fintype ι] (z : ι → ℝ) (P : Finset ℝ) 
   · by_cases hb : β i = 0
     · rw [hb, zero_mul]
     · exact absurd (hβ i hb) h
+
+/-- **The Christoffel formula** (original (5.9)). Let `p` be as in `quadrature`, and
+let `ψ_0, …, ψ_{e-1}` be mutually orthogonal for the weights `w`, with
+`deg ψ_j < e` and `σ_j = Σ_i w_i ψ_j(z_i)² ≠ 0`. Then for every zero `x` of `p`,
+`w'_x⁻¹ = Σ_j ψ_j(x)² / σ_j`. -/
+theorem christoffel_mul_sum {ι : Type*} [Fintype ι] (z w : ι → ℝ) (p : ℝ[X]) (hp : p ≠ 0)
+    (e : ℕ) (hdeg : p.natDegree = e)
+    (horth : ∀ q : ℝ[X], q.natDegree < e → ∑ i, w i * p.eval (z i) * q.eval (z i) = 0)
+    (P : Finset ℝ) (hP : #P = e) (hroot : ∀ x ∈ P, p.eval x = 0)
+    (ψ : Fin e → ℝ[X]) (hψdeg : ∀ j, (ψ j).natDegree < e)
+    (hψorth : ∀ j l, j ≠ l → ∑ i, w i * (ψ j).eval (z i) * (ψ l).eval (z i) = 0)
+    (hσ : ∀ j, ∑ i, w i * (ψ j).eval (z i) ^ 2 ≠ 0) (x : ℝ) (hx : x ∈ P) :
+    christoffel z w P x * ∑ j, (ψ j).eval x ^ 2 / ∑ i, w i * (ψ j).eval (z i) ^ 2 = 1 := by
+  classical
+  set σ : Fin e → ℝ := fun j => ∑ i, w i * (ψ j).eval (z i) ^ 2 with hσdef
+  have hpair : ∀ j l, ∑ i, w i * (ψ j).eval (z i) * (ψ l).eval (z i) =
+      if j = l then σ j else 0 := by
+    intro j l
+    split_ifs with h
+    · subst h
+      exact Finset.sum_congr rfl fun i _ => by ring
+    · exact hψorth j l h
+  -- the `ψ_j` span the polynomials of degree less than `e`
+  have hind : LinearIndependent ℝ ψ := by
+    rw [Fintype.linearIndependent_iff]
+    intro c hc l
+    have h := congrArg (fun f : ℝ[X] => ∑ i, w i * f.eval (z i) * (ψ l).eval (z i)) hc
+    simp only [eval_finsetSum, eval_smul, smul_eq_mul, eval_zero, mul_zero, zero_mul,
+      Finset.sum_const_zero, Finset.mul_sum, Finset.sum_mul] at h
+    rw [Finset.sum_comm] at h
+    have h' : ∀ j, ∑ i, w i * (c j * (ψ j).eval (z i)) * (ψ l).eval (z i) =
+        c j * (if j = l then σ j else 0) := fun j => by
+      rw [← hpair, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp only [h', mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] at h
+    exact (mul_eq_zero.mp h).resolve_right (hσ l)
+  have : Module.Finite ℝ (degreeLT ℝ e) := Module.Finite.equiv (degreeLTEquiv ℝ e).symm
+  have hspan : Submodule.span ℝ (Set.range ψ) = degreeLT ℝ e := by
+    apply Submodule.eq_of_le_of_finrank_le
+    · rw [Submodule.span_le]
+      rintro _ ⟨j, rfl⟩
+      rw [SetLike.mem_coe, mem_degreeLT]
+      by_cases h0 : ψ j = 0
+      · rw [h0, degree_zero]; exact WithBot.bot_lt_coe _
+      · exact (natDegree_lt_iff_degree_lt h0).mp (hψdeg j)
+    · rw [finrank_span_eq_card hind, Fintype.card_fin, (degreeLTEquiv ℝ e).finrank_eq,
+        Module.finrank_fin_fun]
+  -- the Lagrange basis polynomial at `x`
+  have hinj : Set.InjOn (id : ℝ → ℝ) P := Function.injective_id.injOn
+  set L := Lagrange.basis P id x with hL
+  have he : 1 ≤ e := hP ▸ Finset.card_pos.mpr ⟨x, hx⟩
+  have hLdeg : L.natDegree < e := by
+    rw [hL, Lagrange.natDegree_basis hinj hx, hP]; omega
+  have hLmem : L ∈ Submodule.span ℝ (Set.range ψ) := by
+    rw [hspan, mem_degreeLT]
+    by_cases h0 : L = 0
+    · rw [h0, degree_zero]; exact WithBot.bot_lt_coe _
+    · exact (natDegree_lt_iff_degree_lt h0).mp hLdeg
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp hLmem
+  -- the kernel polynomial `K(y) = Σ_j ψ_j(x) ψ_j(y) / σ_j`
+  set K : ℝ[X] := ∑ j, C ((ψ j).eval x / σ j) * ψ j with hK
+  have hKdeg : K.natDegree < e := by
+    have := natDegree_sum_le_of_forall_le (s := univ)
+      (f := fun j => C ((ψ j).eval x / σ j) * ψ j) (n := e - 1)
+      (fun j _ => (natDegree_C_mul_le _ _).trans (by have := hψdeg j; omega))
+    rw [hK]
+    omega
+  -- the reproducing property `Σ_i w_i K(z_i) L(z_i) = L(x) = 1`
+  have hLx : L.eval x = 1 := by
+    have := Lagrange.eval_basis_self (v := id) hinj hx
+    simpa using this
+  have hLz : ∀ y, L.eval y = ∑ l, c l * (ψ l).eval y := by
+    intro y
+    rw [← hc]
+    simp [eval_finsetSum]
+  have hKz : ∀ y, K.eval y = ∑ j, (ψ j).eval x / σ j * (ψ j).eval y := by
+    intro y
+    simp [hK, eval_finsetSum]
+  have hexp : ∀ i, w i * (K * L).eval (z i) = ∑ j, ∑ l,
+      ((ψ j).eval x / σ j * c l) * (w i * (ψ j).eval (z i) * (ψ l).eval (z i)) := by
+    intro i
+    rw [eval_mul, hKz, hLz, Finset.sum_mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun l _ => by ring
+  have hrep : ∑ i, w i * (K * L).eval (z i) = 1 := by
+    calc ∑ i, w i * (K * L).eval (z i)
+        = ∑ i, ∑ j, ∑ l, ((ψ j).eval x / σ j * c l) *
+            (w i * (ψ j).eval (z i) * (ψ l).eval (z i)) :=
+          Finset.sum_congr rfl fun i _ => hexp i
+      _ = ∑ j, ∑ i, ∑ l, ((ψ j).eval x / σ j * c l) *
+            (w i * (ψ j).eval (z i) * (ψ l).eval (z i)) := Finset.sum_comm
+      _ = ∑ j, ∑ l, ∑ i, ((ψ j).eval x / σ j * c l) *
+            (w i * (ψ j).eval (z i) * (ψ l).eval (z i)) :=
+          Finset.sum_congr rfl fun j _ => Finset.sum_comm
+      _ = ∑ j, ∑ l, ((ψ j).eval x / σ j * c l) * (if j = l then σ j else 0) :=
+          Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun l _ => by
+            rw [← Finset.mul_sum, hpair]
+      _ = ∑ j, c j * (ψ j).eval x := by
+          simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+          refine Finset.sum_congr rfl fun j _ => ?_
+          have hσj : σ j ≠ 0 := hσ j
+          field_simp
+      _ = 1 := by rw [← hLz, hLx]
+  have hquad := quadrature z w p hp e hdeg horth P hP hroot (K * L) (by
+    refine natDegree_mul_le.trans_lt ?_
+    omega)
+  rw [hrep, Finset.sum_eq_single x] at hquad
+  · rw [eval_mul, hLx, mul_one] at hquad
+    rw [← hquad]
+    congr 1
+    simp only [hK, eval_finsetSum, eval_mul, eval_C]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  · intro y hy hyx
+    have : L.eval y = 0 := by
+      have := Lagrange.eval_basis_of_ne (v := id) (Ne.symm hyx) hy
+      simpa using this
+    rw [eval_mul, this, mul_zero, mul_zero]
+  · intro h; exact absurd hx h
 
 end Delsarte.PolynomialTheory

@@ -189,8 +189,8 @@ mathematical assertion in the dissertation.
   * A polynomial of degree e less than N, orthogonal for positive weights on N distinct nodes to all lower-degree polynomials, has e distinct real zeros strictly between the smallest and largest node. The proof counts root multiplicities at the nodes and uses the intermediate value theorem only for the root-free factor. Applied to the Lloyd and Wilson polynomials.
 *
   * 5.4: Gaussian quadrature
-  * Partial
-  * Gaussian quadrature of degree 2e - 1 on the zeros of the sum polynomial, with Christoffel numbers defined through the Lagrange basis of the zeros; they are positive and the unique solution. The expression (5.9) of the Christoffel numbers through the normalized sum polynomials is not formalized.
+  * Verified
+  * Gaussian quadrature of degree 2e - 1 on the zeros of the sum polynomial, with Christoffel numbers defined through the Lagrange basis of the zeros; they are positive and the unique solution. The formula (5.9), the reciprocal of a Christoffel number as the sum over j less than e of the squared values of the normalized sum polynomials, is proved through the reproducing kernel.
 *
   * 5.5: The MacWilliams parameter inequality
   * Verified
