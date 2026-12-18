@@ -9,6 +9,7 @@ import Delsarte.PolynomialSchemes.SumPolynomials
 import Delsarte.OrthogonalZeros
 import Delsarte.PolynomialSchemes.Strength
 import Delsarte.PolynomialSchemes.Subscheme
+import Delsarte.PolynomialSchemes.Ideal
 open Verso.Genre Manual InlineLean
 
 #doc (Manual) "Polynomial schemes and annihilators" =>
@@ -26,7 +27,7 @@ in Q-polynomial schemes it covers the Krein characterization (5.16), the strengt
 read off the characteristic matrices (5.18), the Rao–Wilson and absolute bounds with
 the characterization and inner distribution of tight designs (5.19–5.22), the
 annihilator coefficients (5.23(i)), regularity (5.24), the subscheme theorem
-(5.25) and its eigenmatrix (5.26). The ideal characterization (5.17) and the
+(5.25) and its eigenmatrix (5.26), and the ideal characterization (5.17). The
 linear-programming parts of 5.15 and 5.23 still require proofs.
 
 # Polynomial presentations
@@ -277,6 +278,27 @@ $`|i - j| \le k`.
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.QPolynomial.kreinConditions}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.KreinConditions.nonempty_qPolynomial}
 {docstring Delsarte.AssociationScheme.CanonicalSpectralData.nonempty_qPolynomial_iff}
+
+Theorem 5.17 gives a second characterization, in terms of the algebra alone. Fix
+distinct numbers $`z_0, \dots, z_n`. A polynomial $`f` of degree at most $`n`
+gives the matrix $`D^{(f)} = \sum_i f(z_i) D_i`, and the matrix product turns
+$`\mathbb{R}_n[z]` into an algebra.
+
+{docstring Delsarte.AssociationScheme.polyMat}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.DegreeIdeal}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.IsQPolynomialWrt}
+
+Let $`\varphi_j` be the polynomial that interpolates $`Q_j(z_i)`. Then
+$`D^{(\varphi_j)} = |X| J_j`. Under the degree condition, if $`D^{(f)}` has a
+nonzero component on $`J_j`, then $`J_j` lies in the ideal $`A_d` of
+polynomials of degree at most $`d = \deg f`. So $`A_d` is spanned by the
+$`\varphi_j` of degree at most $`d`. A dimension count shows that exactly
+$`d + 1` of them qualify, so the degrees of the $`\varphi_j` are a permutation
+of $`0, \dots, n`.
+
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.isQPolynomialWrt_of_degreeIdeal}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.degreeIdeal_of_isQPolynomialWrt}
+{docstring Delsarte.AssociationScheme.CanonicalSpectralData.isQPolynomialWrt_iff}
 
 # Designs in Q-polynomial schemes
 

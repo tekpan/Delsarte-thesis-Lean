@@ -8,8 +8,8 @@ The textbook is built by GitHub Actions and published with GitHub Pages
 (repository Settings → Pages → Source: **GitHub Actions**).
 
 **The formalization is not finished.** Of the 69 numbered results in Chapters 2–6,
-30 are verified, 26 are proved in an explicitly stated special case or partial form
-(mostly: for symmetric schemes), and 13 are pending. `coverage.json` is the source
+31 are verified, 26 are proved in an explicitly stated special case or partial form
+(mostly: for symmetric schemes), and 12 are pending. `coverage.json` is the source
 of truth; the textbook's coverage chapter is generated from it.
 
 ## Highlights
@@ -56,6 +56,8 @@ of truth; the textbook's coverage chapter is generated from it.
   the range of the nodes (5.3), with a Gaussian quadrature on them (5.4); this gives
   the distance distribution of perfect codes (5.8) and the inner distribution of
   tight designs (5.22).
+- Q-polynomial schemes characterized by the degree condition
+  `deg(f * g) ≤ min(deg f, deg g)` in the Bose–Mesner algebra (Theorem 5.17).
 - A design of degree `s` and strength at least `2s - 2` in a Q-polynomial scheme
   is itself an association scheme with `s` classes (Theorem 5.25), and its
   second eigenmatrix comes from `Φ_k`, the annihilator and `Ψ_{s-1}` (5.26).
